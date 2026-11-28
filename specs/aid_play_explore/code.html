@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;font-family:'Inter',sans-serif;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"tertiary-container":"#b25d00","secondary":"#44ddbc","secondary-fixed":"#68fad8","on-primary-fixed-variant":"#481ac7","surface-container-low":"#1a1b21","tertiary-fixed-dim":"#ffb781","on-tertiary":"#4e2600","on-surface":"#e2e2e9","surface":"#111318","surface-container-highest":"#33353a","surface-dim":"#111318","background":"#111318","on-error":"#690005","tertiary-fixed":"#ffdcc4","surface-container-high":"#282a2f","secondary-fixed-dim":"#44ddbc","on-secondary":"#00382d","outline":"#938ea1","on-primary-container":"#fffaff","surface-variant":"#33353a","primary-container":"#7657f6","tertiary":"#ffb781","inverse-on-surface":"#2e3036","on-error-container":"#ffdad6","on-secondary-fixed-variant":"#005142","primary-fixed-dim":"#cabeff","inverse-primary":"#603edf","on-primary":"#31009a","on-tertiary-fixed":"#2f1400","on-background":"#e2e2e9","on-secondary-fixed":"#002019","primary":"#cabeff","on-tertiary-container":"#fffaf8","outline-variant":"#484555","primary-fixed":"#e6deff","surface-tint":"#cabeff","error":"#ffb4ab","inverse-surface":"#e2e2e9","on-surface-variant":"#c9c4d8","on-primary-fixed":"#1c0062","error-container":"#93000a","secondary-container":"#00be9f","on-secondary-container":"#004639","on-tertiary-fixed-variant":"#6f3800","surface-bright":"#37393f","surface-container-lowest":"#0c0e13","surface-container":"#1e1f25"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"margin":"1rem","space-xl":"2rem","space-xs":"0.25rem","space-md":"1rem","gutter":"1rem","space-sm":"0.5rem","space-lg":"1.5rem"},"fontFamily":{"headline-md":["Inter"],"title-md":["Inter"],"body-md":["Inter"],"title-lg":["Inter"],"body-lg":["Inter"],"headline-lg":["Inter"],"metadata":["Inter"],"display-lg":["Inter"],"caption":["Inter"],"display-lg-mobile":["Inter"],"label-lg":["Inter"]},"fontSize":{"headline-md":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"title-md":["16px",{"lineHeight":"22px","letterSpacing":"0em","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"400"}],"title-lg":["18px",{"lineHeight":"24px","letterSpacing":"-0.005em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"400"}],"headline-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"700"}],"metadata":["11px",{"lineHeight":"14px","letterSpacing":"0.02em","fontWeight":"500"}],"display-lg":["36px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"700"}],"caption":["12px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"500"}],"display-lg-mobile":["28px",{"lineHeight":"34px","letterSpacing":"-0.02em","fontWeight":"700"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}]}}}};</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><img alt="AID Play Logo" class="h-8 w-auto object-contain shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpE7SnFotSTMNQ7xPGQ9c6DMlSUCAXbgji3J2GOMqIJOOOH2oLkVahph_vg5XY-Vj1c8_ZLOxuaHeDt-FaKEhSOQ3npMV4kiDYLpTcZyy6zEtuZ37Llp5cN-t6JMqHFzkYEVLgXGT46TQnKaKwD0NxChTsE4sOTSTkuIjxX7bD-tzjVy5C-R2wlA6XW2mS-mr3lvAtelrndMVOeG9NKtAqETPd9nNPfF-Mp9HTgEk"/><span class="font-title-lg text-title-lg text-on-surface truncate">Explore</span></div><div class="flex items-center gap-space-xs shrink-0"><a aria-label="Search" class="w-11 h-11 flex items-center justify-center rounded-xl text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" data-path="explore" href="#"><span class="material-symbols-outlined">search</span></a><a aria-label="Profile" class="w-11 h-11 flex items-center justify-center rounded-full" data-path="profile" href="#"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-77PDR3C1ESXyxhtcd9f46RfegJ8ImDwtAB6yCS7GlNQNy5oCzYsqj-AbYIsn_9s7U7VPhhfzuAGhiIYZKiSbcOfWNlRXX7vTrqytjJf8t0mH-VMvnQi7Q10ZXFHpa4UFJmf17vdqbCyzXsXkD3kaLqnygd5WnXNm91SFLyaCSnqlk71vyBSf-oO_YeRSINgkbDFea44Gt1gbUTy8_Jek1Z0G-IdAeaZyn-_drn4"/></a></div></div></header><main class="flex flex-col relative w-full pt-16 pb-24 px-margin bg-surface flex-1"><div class="flex flex-col w-full gap-space-md pb-space-md">
+<!-- Search Bar -->
+<div class="relative flex items-center w-full bg-surface-container-low rounded-xl shadow-sm px-space-md h-12">
+<span class="material-symbols-outlined text-on-surface-variant mr-space-sm shrink-0">search</span>
+<input class="w-full bg-transparent text-on-surface placeholder-on-surface-variant font-body-md text-body-md focus:outline-none min-w-0" id="explore-search-input" placeholder="Search live channels, countries, or categories..." type="text"/>
+<button aria-label="Clear search" class="hidden w-9 h-9 items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors shrink-0" id="clear-search-btn" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+<button aria-label="Voice search" class="w-9 h-9 flex items-center justify-center rounded-full text-primary hover:bg-surface-container-high transition-colors shrink-0 ml-space-xs" id="voice-search-btn" type="button">
+<span class="material-symbols-outlined text-[20px]">mic</span>
+</button>
+</div>
+<!-- Multi-row Filter Chips -->
+<div class="flex flex-col gap-space-sm">
+<!-- Categories -->
+<div class="flex items-center gap-space-sm overflow-x-auto pb-space-xs">
+<span class="font-metadata text-metadata text-on-surface-variant uppercase tracking-wider shrink-0 mr-space-xs">Category</span>
+<div class="flex items-center gap-space-sm shrink-0" id="category-chips">
+<button class="filter-chip active h-8 px-space-md rounded-full font-caption text-caption bg-primary-container text-on-primary-container transition-all shrink-0" data-filter-type="category" data-value="All" type="button">All</button>
+<button class="filter-chip h-8 px-space-md rounded-full font-caption text-caption bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-all shrink-0" data-filter-type="category" data-value="News" type="button">News</button>
+<button class="filter-chip h-8 px-space-md rounded-full font-caption text-caption bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-all shrink-0" data-filter-type="category" data-value="Sports" type="button">Sports</button>
+<button class="filter-chip h-8 px-space-md rounded-full font-caption text-caption bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-all shrink-0" data-filter-type="category" data-value="Entertainment" type="button">Entertainment</button>
+<button class="filter-chip h-8 px-space-md rounded-full font-caption text-caption bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-all shrink-0" data-filter-type="category" data-value="Music" type="button">Music</button>
+<button class="filter-chip h-8 px-space-md rounded-full font-caption text-caption bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-all shrink-0" data-filter-type="category" data-value="Science" type="button">Science</button>
+</div>
+</div>
+<!-- Countries -->
+<div class="flex items-center gap-space-sm overflow-x-auto pb-space-xs">
+<span class="font-metadata text-metadata text-on-surface-variant uppercase tracking-wider shrink-0 mr-space-xs">Country</span>
+<div class="flex items-center gap-space-sm shrink-0" id="country-chips">
+<button class="filter-chip active h-8 px-space-md rounded-full font-caption text-caption bg-primary-container text-on-primary-container transition-all shrink-0" data-filter-type="country" data-value="All" type="button">All</button>
+<button class="filter-chip h-8 px-space-md rounded-full font-caption text-caption bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-all shrink-0" data-filter-type="country" data-value="Brazil" type="button">🇧🇷 Brazil</button>
+<button class="filter-chip h-8 px-space-md rounded-full font-caption text-caption bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-all shrink-0" data-filter-type="country" data-value="USA" type="button">🇺🇸 USA</button>
+<button class="filter-chip h-8 px-space-md rounded-full font-caption text-caption bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-all shrink-0" data-filter-type="country" data-value="UK" type="button">🇬🇧 UK</button>
+<button class="filter-chip h-8 px-space-md rounded-full font-caption text-caption bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-all shrink-0" data-filter-type="country" data-value="Japan" type="button">🇯🇵 Japan</button>
+<button class="filter-chip h-8 px-space-md rounded-full font-caption text-caption bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-all shrink-0" data-filter-type="country" data-value="Spain" type="button">🇪🇸 Spain</button>
+</div>
+</div>
+<!-- Languages -->
+<div class="flex items-center gap-space-sm overflow-x-auto pb-space-xs">
+<span class="font-metadata text-metadata text-on-surface-variant uppercase tracking-wider shrink-0 mr-space-xs">Language</span>
+<div class="flex items-center gap-space-sm shrink-0" id="language-chips">
+<button class="filter-chip active h-8 px-space-md rounded-full font-caption text-caption bg-primary-container text-on-primary-container transition-all shrink-0" data-filter-type="language" data-value="All" type="button">All</button>
+<button class="filter-chip h-8 px-space-md rounded-full font-caption text-caption bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-all shrink-0" data-filter-type="language" data-value="English" type="button">English</button>
+<button class="filter-chip h-8 px-space-md rounded-full font-caption text-caption bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-all shrink-0" data-filter-type="language" data-value="Portuguese" type="button">Portuguese</button>
+<button class="filter-chip h-8 px-space-md rounded-full font-caption text-caption bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-all shrink-0" data-filter-type="language" data-value="Spanish" type="button">Spanish</button>
+<button class="filter-chip h-8 px-space-md rounded-full font-caption text-caption bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-all shrink-0" data-filter-type="language" data-value="French" type="button">French</button>
+</div>
+</div>
+</div>
+<!-- Results Header & Sort Selector -->
+<div class="flex items-center justify-between gap-space-sm pt-space-xs">
+<span class="font-caption text-caption text-on-surface-variant" id="results-count">6 live channels</span>
+<div class="relative">
+<button class="flex items-center gap-space-xs h-9 px-space-md rounded-full bg-surface-container-low text-on-surface font-caption text-caption hover:bg-surface-container-high transition-colors shadow-sm" id="sort-toggle-btn" type="button">
+<span class="material-symbols-outlined text-[16px] text-primary">sort</span>
+<span id="current-sort-label">Most Popular</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">expand_more</span>
+</button>
+<div class="hidden absolute right-0 mt-space-xs w-44 rounded-xl bg-surface-container-high shadow-xl py-space-xs z-30" id="sort-menu">
+<button class="sort-option w-full text-left px-space-md py-space-sm font-caption text-caption text-primary bg-surface-container-highest/50 hover:bg-surface-container-highest transition-colors" data-sort="popular" type="button">Most Popular</button>
+<button class="sort-option w-full text-left px-space-md py-space-sm font-caption text-caption text-on-surface hover:bg-surface-container-highest transition-colors" data-sort="rating" type="button">Highest Rated</button>
+<button class="sort-option w-full text-left px-space-md py-space-sm font-caption text-caption text-on-surface hover:bg-surface-container-highest transition-colors" data-sort="az" type="button">A–Z</button>
+</div>
+</div>
+</div>
+<!-- 2-Column Channel Grid -->
+<div class="grid grid-cols-2 gap-gutter w-full" id="channel-grid">
+<!-- Globo News -->
+<a class="channel-card group flex flex-col w-full bg-surface-container-low rounded-xl overflow-hidden shadow-sm hover:bg-surface-container transition-all" data-category="News" data-country="Brazil" data-language="Portuguese" data-name="Globo News" data-popularity="98" data-rating="4.8" href="#">
+<div class="relative w-full aspect-video bg-surface-container-lowest overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Modern Brazilian broadcast newsroom studio with sleek dark charcoal desks, glowing violet and teal accent lighting, large curved digital world map screens in the background, cinematic wide angle, ultra sharp 4k television production aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA50yDoJCgVf9dAu8f4C6ftcvfUFHncdweKp-3UwRaFVUcRU9QvwyUcUWrWtOElr5R7HvDI21LzcAoGXGKAu9jAtwfzB9unqizVXsmrHQNdLTQZB0qTpagunoZCzYWQhW4SPCnEp1YaQLRb1ByAk9Td4omzo7LQ-16JlnvBEUngXVYE2vq3S3hP50N3t6PAdUIYNR4QXdtG37mlnB_puWZtGcIVS6pWL6U_1I-tUlk"/>
+<div class="absolute top-space-sm left-space-sm flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary text-on-secondary font-metadata text-metadata shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-on-secondary animate-pulse"></span>
+<span>LIVE</span>
+</div>
+<div class="absolute bottom-space-sm right-space-sm px-1.5 py-0.5 rounded bg-surface/80 backdrop-blur-md text-on-surface font-metadata text-metadata">HD</div>
+</div>
+<div class="flex flex-col p-3 gap-1">
+<div class="flex items-center justify-between gap-space-xs">
+<h3 class="font-title-md text-title-md text-on-surface truncate">Globo News</h3>
+<span aria-label="Brazil" class="text-sm shrink-0">🇧🇷</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-caption text-caption">
+<span class="truncate">News</span>
+<span class="flex items-center gap-0.5 text-tertiary font-metadata text-metadata shrink-0">
+<span>4.8</span>
+<span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</span>
+</div>
+</div>
+</a>
+<!-- ESPN Live -->
+<a class="channel-card group flex flex-col w-full bg-surface-container-low rounded-xl overflow-hidden shadow-sm hover:bg-surface-container transition-all" data-category="Sports" data-country="USA" data-language="English" data-name="ESPN Live" data-popularity="100" data-rating="4.9" href="#">
+<div class="relative w-full aspect-video bg-surface-container-lowest overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Electrifying night stadium sports broadcast view with dramatic floodlights, vibrant emerald green turf, dynamic motion blur of athletes, sleek dark-mode broadcast graphics overlay, high contrast cinematic sports photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuChvN2g8BwEdWpbhDytFeUThGa9ACAMjTYXkuJ4CLor9ZYFikABrBdYsXRJ-HFnhIZ16CqHqoHfWj2nzmWfu0fzVn1Ko-trUoqL0AvpAlntKzz00Q2VwCoqifDEDWWHsKmNjfuKxuvDng8VsUWMXAnermSFMU4khClMLR9tKbzsM3RJ7H-cKOOs1rqjiX-2nlDMJ56G9CXOR9z-jZwUxlNpr6SgM381dcIF0U1cwrE"/>
+<div class="absolute top-space-sm left-space-sm flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary text-on-secondary font-metadata text-metadata shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-on-secondary animate-pulse"></span>
+<span>LIVE</span>
+</div>
+<div class="absolute bottom-space-sm right-space-sm px-1.5 py-0.5 rounded bg-surface/80 backdrop-blur-md text-on-surface font-metadata text-metadata">4K</div>
+</div>
+<div class="flex flex-col p-3 gap-1">
+<div class="flex items-center justify-between gap-space-xs">
+<h3 class="font-title-md text-title-md text-on-surface truncate">ESPN Live</h3>
+<span aria-label="USA" class="text-sm shrink-0">🇺🇸</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-caption text-caption">
+<span class="truncate">Sports</span>
+<span class="flex items-center gap-0.5 text-tertiary font-metadata text-metadata shrink-0">
+<span>4.9</span>
+<span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</span>
+</div>
+</div>
+</a>
+<!-- Euronews -->
+<a class="channel-card group flex flex-col w-full bg-surface-container-low rounded-xl overflow-hidden shadow-sm hover:bg-surface-container transition-all" data-category="News" data-country="UK" data-language="English" data-name="Euronews" data-popularity="88" data-rating="4.6" href="#">
+<div class="relative w-full aspect-video bg-surface-container-lowest overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Minimalist European international news studio with deep slate-navy architectural walls, subtle purple and teal light strips, crisp glass anchor desk, clean modern broadcast aesthetic, editorial photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC84weTpGhSKtEcP5oSN9ENEah35ObJPPVPk0dwINN0tiMjHiqlA7_RJMgLDGRZT8ikdsKURG2_N8-OFcWrstQ4gSsxzwUzXCoaYPWqIqFYtGV56p-d45m-mt_u766T8ZWRcM5ezJYOBINb8yRbgPIKlK4Y_04NmWIm7PbpbWEmKzeNEy3hLIDJI5X63c8K_EFhFia4EwJaTfm61o8Ec-RoEly5c5fiJjZwyTBe81Y"/>
+<div class="absolute top-space-sm left-space-sm flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary text-on-secondary font-metadata text-metadata shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-on-secondary animate-pulse"></span>
+<span>LIVE</span>
+</div>
+<div class="absolute bottom-space-sm right-space-sm px-1.5 py-0.5 rounded bg-surface/80 backdrop-blur-md text-on-surface font-metadata text-metadata">HD</div>
+</div>
+<div class="flex flex-col p-3 gap-1">
+<div class="flex items-center justify-between gap-space-xs">
+<h3 class="font-title-md text-title-md text-on-surface truncate">Euronews</h3>
+<span aria-label="Europe" class="text-sm shrink-0">🇪🇺</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-caption text-caption">
+<span class="truncate">News</span>
+<span class="flex items-center gap-0.5 text-tertiary font-metadata text-metadata shrink-0">
+<span>4.6</span>
+<span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</span>
+</div>
+</div>
+</a>
+<!-- CNN International -->
+<a class="channel-card group flex flex-col w-full bg-surface-container-low rounded-xl overflow-hidden shadow-sm hover:bg-surface-container transition-all" data-category="News" data-country="USA" data-language="English" data-name="CNN International" data-popularity="94" data-rating="4.7" href="#">
+<div class="relative w-full aspect-video bg-surface-container-lowest overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Global breaking news control room at night, rows of glowing monitors displaying world cities, deep obsidian and charcoal tones with subtle electric violet highlights, cinematic documentary style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_7oYoPPbVIVa_1GdW-MqFc1pSdK3dnoT12fskJTeYUQC7ScR2Ryd1cYecCvLYrSmQXfz9iOAWGXH7eGHoIjq4vAz83YuksfI84ykcHAI8UisVrVJQ-yN0xAR1H_PXyWHPO1DeWlY0XfGmm3JYGbgQsoWP9UNQr2R0Dfr0-hHmc2c0oUXe_TATh_0l-Fdl2Tau2jKsvrvIYl0qPeUcx1F70kTeBSb2GpRRMQgPPag"/>
+<div class="absolute top-space-sm left-space-sm flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary text-on-secondary font-metadata text-metadata shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-on-secondary animate-pulse"></span>
+<span>LIVE</span>
+</div>
+<div class="absolute bottom-space-sm right-space-sm px-1.5 py-0.5 rounded bg-surface/80 backdrop-blur-md text-on-surface font-metadata text-metadata">HD</div>
+</div>
+<div class="flex flex-col p-3 gap-1">
+<div class="flex items-center justify-between gap-space-xs">
+<h3 class="font-title-md text-title-md text-on-surface truncate">CNN International</h3>
+<span aria-label="USA" class="text-sm shrink-0">🇺🇸</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-caption text-caption">
+<span class="truncate">News</span>
+<span class="flex items-center gap-0.5 text-tertiary font-metadata text-metadata shrink-0">
+<span>4.7</span>
+<span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</span>
+</div>
+</div>
+</a>
+<!-- Arte TV -->
+<a class="channel-card group flex flex-col w-full bg-surface-container-low rounded-xl overflow-hidden shadow-sm hover:bg-surface-container transition-all" data-category="Science" data-country="Spain" data-language="French" data-name="Arte TV" data-popularity="85" data-rating="4.8" href="#">
+<div class="relative w-full aspect-video bg-surface-container-lowest overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Artistic European cultural documentary scene showing a dramatic deep space nebula and architectural museum interior, warm amber and cool indigo contrast, refined cinema-grade color grading, 4k still frame." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKiN-gvmS_RUtQAhmE0b-vtfFX2L54qoiM50wDaGzQrQPMWy6zoACxq6Rvphj0VEoe6eBvlHcBEcS7eTvOubH7eStfjKaLVcierKPtSxXky1XqhopYe9rT3OKoYhtrE8LyerDgWDpS9n5sYU7tEL3V3LFpN_3O6hN4m3NTUjsf0MiBC_7uqNFlNUlf9MgV8dqtTOIzK9ZoEOxmjLT1REc75QA9FSNCLZMpTQ7nOvI"/>
+<div class="absolute top-space-sm left-space-sm flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary text-on-secondary font-metadata text-metadata shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-on-secondary animate-pulse"></span>
+<span>LIVE</span>
+</div>
+<div class="absolute bottom-space-sm right-space-sm px-1.5 py-0.5 rounded bg-surface/80 backdrop-blur-md text-on-surface font-metadata text-metadata">4K</div>
+</div>
+<div class="flex flex-col p-3 gap-1">
+<div class="flex items-center justify-between gap-space-xs">
+<h3 class="font-title-md text-title-md text-on-surface truncate">Arte TV</h3>
+<span aria-label="France" class="text-sm shrink-0">🇫🇷</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-caption text-caption">
+<span class="truncate">Science</span>
+<span class="flex items-center gap-0.5 text-tertiary font-metadata text-metadata shrink-0">
+<span>4.8</span>
+<span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</span>
+</div>
+</div>
+</a>
+<!-- Crunchyroll Live -->
+<a class="channel-card group flex flex-col w-full bg-surface-container-low rounded-xl overflow-hidden shadow-sm hover:bg-surface-container transition-all" data-category="Entertainment" data-country="Japan" data-language="English" data-name="Crunchyroll Live" data-popularity="96" data-rating="4.9" href="#">
+<div class="relative w-full aspect-video bg-surface-container-lowest overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Vibrant cyberpunk Tokyo skyline at night in sleek anime art style, glowing neon violet and mint-teal signs reflecting on rain-slicked streets, atmospheric depth, modern Japanese animation aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuANwLuty4O5ZwPK3t4NPLt8kPIXxUrDMu2GPITm1YvE_gv6DxF_ZUYT6p3k0MSjVFw6ndNKk_I2Ywax-UH9aGYLk2mSmHXQ3PF2OGBtEvmoAd-8sFHJmZ8ocQ3xJYJlWbUm-tsBtr_LT0Bnw4FK_BsEvOPOV-3F4Jo_zNYqabe45L8xeBIRo94_yDHiJfY24uUD2ipqpHbU0-5bAKfWrCAYLuwKR-28my1wbhH_GR8"/>
+<div class="absolute top-space-sm left-space-sm flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary text-on-secondary font-metadata text-metadata shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-on-secondary animate-pulse"></span>
+<span>LIVE</span>
+</div>
+<div class="absolute bottom-space-sm right-space-sm px-1.5 py-0.5 rounded bg-surface/80 backdrop-blur-md text-on-surface font-metadata text-metadata">4K</div>
+</div>
+<div class="flex flex-col p-3 gap-1">
+<div class="flex items-center justify-between gap-space-xs">
+<h3 class="font-title-md text-title-md text-on-surface truncate">Crunchyroll Live</h3>
+<span aria-label="Japan" class="text-sm shrink-0">🇯🇵</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-caption text-caption">
+<span class="truncate">Entertainment</span>
+<span class="flex items-center gap-0.5 text-tertiary font-metadata text-metadata shrink-0">
+<span>4.9</span>
+<span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</span>
+</div>
+</div>
+</a>
+</div>
+<!-- Empty State -->
+<div class="hidden flex-col items-center justify-center text-center py-space-xl px-space-md bg-surface-container-low rounded-xl gap-space-sm" id="empty-state">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">tv_off</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface">No live channels found</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xs">Try adjusting your search or clearing one of your active filters.</p>
+<button class="mt-space-xs h-10 px-space-lg rounded-xl bg-primary-container text-on-primary-container font-label-lg text-label-lg hover:opacity-90 transition-opacity" id="reset-filters-btn" type="button">
+      Reset Filters
+    </button>
+</div>
+</div>
+<script>
+  (function () {
+    const searchInput = document.getElementById('explore-search-input');
+    const clearBtn = document.getElementById('clear-search-btn');
+    const voiceBtn = document.getElementById('voice-search-btn');
+    const grid = document.getElementById('channel-grid');
+    const cards = Array.from(document.querySelectorAll('.channel-card'));
+    const emptyState = document.getElementById('empty-state');
+    const resultsCount = document.getElementById('results-count');
+    const resetBtn = document.getElementById('reset-filters-btn');
+    const sortToggleBtn = document.getElementById('sort-toggle-btn');
+    const sortMenu = document.getElementById('sort-menu');
+    const currentSortLabel = document.getElementById('current-sort-label');
+    const sortOptions = document.querySelectorAll('.sort-option');
+    const filterChips = document.querySelectorAll('.filter-chip');
+
+    const state = {
+      search: '',
+      category: 'All',
+      country: 'All',
+      language: 'All',
+      sort: 'popular'
+    };
+
+    function updateGrid() {
+      const query = state.search.trim().toLowerCase();
+      let visibleCards = cards.filter((card) => {
+        const name = card.dataset.name.toLowerCase();
+        const cat = card.dataset.category;
+        const country = card.dataset.country;
+        const lang = card.dataset.language;
+
+        const matchesSearch =
+          !query ||
+          name.includes(query) ||
+          cat.toLowerCase().includes(query) ||
+          country.toLowerCase().includes(query) ||
+          lang.toLowerCase().includes(query);
+
+        const matchesCat = state.category === 'All' || cat === state.category;
+        const matchesCountry = state.country === 'All' || country === state.country;
+        const matchesLang = state.language === 'All' || lang === state.language;
+
+        return matchesSearch && matchesCat && matchesCountry && matchesLang;
+      });
+
+      visibleCards.sort((a, b) => {
+        if (state.sort === 'rating') {
+          return parseFloat(b.dataset.rating) - parseFloat(a.dataset.rating);
+        }
+        if (state.sort === 'az') {
+          return a.dataset.name.localeCompare(b.dataset.name);
+        }
+        return parseInt(b.dataset.popularity, 10) - parseInt(a.dataset.popularity, 10);
+      });
+
+      cards.forEach((c) => c.classList.add('hidden'));
+      visibleCards.forEach((c) => {
+        c.classList.remove('hidden');
+        grid.appendChild(c);
+      });
+
+      const count = visibleCards.length;
+      resultsCount.textContent = `${count} live channel${count === 1 ? '' : 's'}`;
+
+      if (count === 0) {
+        grid.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        emptyState.classList.add('flex');
+      } else {
+        grid.classList.remove('hidden');
+        emptyState.classList.add('hidden');
+        emptyState.classList.remove('flex');
+      }
+    }
+
+    searchInput.addEventListener('input', (e) => {
+      state.search = e.target.value;
+      if (state.search.length > 0) {
+        clearBtn.classList.remove('hidden');
+        clearBtn.classList.add('flex');
+      } else {
+        clearBtn.classList.add('hidden');
+        clearBtn.classList.remove('flex');
+      }
+      updateGrid();
+    });
+
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      state.search = '';
+      clearBtn.classList.add('hidden');
+      clearBtn.classList.remove('flex');
+      searchInput.focus();
+      updateGrid();
+    });
+
+    voiceBtn.addEventListener('click', () => {
+      voiceBtn.classList.add('animate-pulse');
+      setTimeout(() => voiceBtn.classList.remove('animate-pulse'), 1200);
+    });
+
+    filterChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const type = chip.dataset.filterType;
+        const value = chip.dataset.value;
+        state[type] = value;
+
+        document.querySelectorAll(`.filter-chip[data-filter-type="${type}"]`).forEach((btn) => {
+          btn.classList.remove('bg-primary-container', 'text-on-primary-container');
+          btn.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+        });
+
+        chip.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+        chip.classList.add('bg-primary-container', 'text-on-primary-container');
+        updateGrid();
+      });
+    });
+
+    sortToggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      sortMenu.classList.toggle('hidden');
+    });
+
+    sortOptions.forEach((opt) => {
+      opt.addEventListener('click', () => {
+        state.sort = opt.dataset.sort;
+        currentSortLabel.textContent = opt.textContent;
+        sortOptions.forEach((o) => {
+          o.classList.remove('text-primary', 'bg-surface-container-highest/50');
+          o.classList.add('text-on-surface');
+        });
+        opt.classList.remove('text-on-surface');
+        opt.classList.add('text-primary', 'bg-surface-container-highest/50');
+        sortMenu.classList.add('hidden');
+        updateGrid();
+      });
+    });
+
+    document.addEventListener('click', () => {
+      if (!sortMenu.classList.contains('hidden')) {
+        sortMenu.classList.add('hidden');
+      }
+    });
+
+    resetBtn.addEventListener('click', () => {
+      state.search = '';
+      state.category = 'All';
+      state.country = 'All';
+      state.language = 'All';
+      searchInput.value = '';
+      clearBtn.classList.add('hidden');
+      clearBtn.classList.remove('flex');
+
+      ['category', 'country', 'language'].forEach((type) => {
+        document.querySelectorAll(`.filter-chip[data-filter-type="${type}"]`).forEach((btn) => {
+          if (btn.dataset.value === 'All') {
+            btn.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+            btn.classList.add('bg-primary-container', 'text-on-primary-container');
+          } else {
+            btn.classList.remove('bg-primary-container', 'text-on-primary-container');
+            btn.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+          }
+        });
+      });
+
+      updateGrid();
+    });
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-container-low/90 backdrop-blur-xl shadow-[0_-1px_8px_rgba(0,0,0,0.04)]" data-active-classes="text-primary-container"><div class="flex justify-around items-center h-20 px-space-sm"><a class="flex flex-col items-center justify-center gap-space-xs min-w-[44px] min-h-[44px] px-space-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="home" href="#"><span class="material-symbols-outlined">home</span><span class="font-metadata text-metadata">Home</span></a><a aria-current="page" class="flex flex-col items-center justify-center gap-space-xs min-w-[44px] min-h-[44px] px-space-sm transition-colors text-primary-container" data-path="explore" href="#"><span class="material-symbols-outlined">explore</span><span class="font-metadata text-metadata">Explore</span></a><a class="flex flex-col items-center justify-center gap-space-xs min-w-[44px] min-h-[44px] px-space-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="favorites" href="#"><span class="material-symbols-outlined">favorite</span><span class="font-metadata text-metadata">Favorites</span></a><a class="flex flex-col items-center justify-center gap-space-xs min-w-[44px] min-h-[44px] px-space-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="history" href="#"><span class="material-symbols-outlined">history</span><span class="font-metadata text-metadata">History</span></a><a class="flex flex-col items-center justify-center gap-space-xs min-w-[44px] min-h-[44px] px-space-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="profile" href="#"><span class="material-symbols-outlined">person</span><span class="font-metadata text-metadata">Profile</span></a></div></nav></body></html>

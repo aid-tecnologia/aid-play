@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;font-family:'Inter',sans-serif;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"tertiary-container":"#b25d00","secondary":"#44ddbc","secondary-fixed":"#68fad8","on-primary-fixed-variant":"#481ac7","surface-container-low":"#1a1b21","tertiary-fixed-dim":"#ffb781","on-tertiary":"#4e2600","on-surface":"#e2e2e9","surface":"#111318","surface-container-highest":"#33353a","surface-dim":"#111318","background":"#111318","on-error":"#690005","tertiary-fixed":"#ffdcc4","surface-container-high":"#282a2f","secondary-fixed-dim":"#44ddbc","on-secondary":"#00382d","outline":"#938ea1","on-primary-container":"#fffaff","surface-variant":"#33353a","primary-container":"#7657f6","tertiary":"#ffb781","inverse-on-surface":"#2e3036","on-error-container":"#ffdad6","on-secondary-fixed-variant":"#005142","primary-fixed-dim":"#cabeff","inverse-primary":"#603edf","on-primary":"#31009a","on-tertiary-fixed":"#2f1400","on-background":"#e2e2e9","on-secondary-fixed":"#002019","primary":"#cabeff","on-tertiary-container":"#fffaf8","outline-variant":"#484555","primary-fixed":"#e6deff","surface-tint":"#cabeff","error":"#ffb4ab","inverse-surface":"#e2e2e9","on-surface-variant":"#c9c4d8","on-primary-fixed":"#1c0062","error-container":"#93000a","secondary-container":"#00be9f","on-secondary-container":"#004639","on-tertiary-fixed-variant":"#6f3800","surface-bright":"#37393f","surface-container-lowest":"#0c0e13","surface-container":"#1e1f25"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"margin":"1rem","space-xl":"2rem","space-xs":"0.25rem","space-md":"1rem","gutter":"1rem","space-sm":"0.5rem","space-lg":"1.5rem"},"fontFamily":{"headline-md":["Inter"],"title-md":["Inter"],"body-md":["Inter"],"title-lg":["Inter"],"body-lg":["Inter"],"headline-lg":["Inter"],"metadata":["Inter"],"display-lg":["Inter"],"caption":["Inter"],"display-lg-mobile":["Inter"],"label-lg":["Inter"]},"fontSize":{"headline-md":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"title-md":["16px",{"lineHeight":"22px","letterSpacing":"0em","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"400"}],"title-lg":["18px",{"lineHeight":"24px","letterSpacing":"-0.005em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"400"}],"headline-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"700"}],"metadata":["11px",{"lineHeight":"14px","letterSpacing":"0.02em","fontWeight":"500"}],"display-lg":["36px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"700"}],"caption":["12px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"500"}],"display-lg-mobile":["28px",{"lineHeight":"34px","letterSpacing":"-0.02em","fontWeight":"700"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}]}}}};</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><button aria-label="Back" class="w-11 h-11 flex items-center justify-center rounded-xl text-on-surface hover:bg-surface-container-high transition-colors shrink-0" onclick="history.back()"><span class="material-symbols-outlined">arrow_back_ios_new</span></button><img alt="AID Play Logo" class="h-8 w-auto object-contain shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpE7SnFotSTMNQ7xPGQ9c6DMlSUCAXbgji3J2GOMqIJOOOH2oLkVahph_vg5XY-Vj1c8_ZLOxuaHeDt-FaKEhSOQ3npMV4kiDYLpTcZyy6zEtuZ37Llp5cN-t6JMqHFzkYEVLgXGT46TQnKaKwD0NxChTsE4sOTSTkuIjxX7bD-tzjVy5C-R2wlA6XW2mS-mr3lvAtelrndMVOeG9NKtAqETPd9nNPfF-Mp9HTgEk"/><h1 class="font-title-lg text-title-lg text-on-surface truncate">Channel Details</h1></div><div class="flex items-center gap-space-xs shrink-0"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-77PDR3C1ESXyxhtcd9f46RfegJ8ImDwtAB6yCS7GlNQNy5oCzYsqj-AbYIsn_9s7U7VPhhfzuAGhiIYZKiSbcOfWNlRXX7vTrqytjJf8t0mH-VMvnQi7Q10ZXFHpa4UFJmf17vdqbCyzXsXkD3kaLqnygd5WnXNm91SFLyaCSnqlk71vyBSf-oO_YeRSINgkbDFea44Gt1gbUTy8_Jek1Z0G-IdAeaZyn-_drn4"/></div></div></header><main class="flex flex-col relative w-full pt-16 pb-safe px-margin bg-surface flex-1"><div class="flex flex-col w-full gap-space-lg pb-space-xl">
+<!-- Hero Banner & Centered Channel Identity -->
+<div class="relative w-full rounded-xl overflow-hidden bg-surface-container shadow-xl">
+<div class="w-full h-52 bg-cover bg-center relative" data-alt="Modern high-tech broadcast news studio in London at night, glowing deep slate-navy and violet-tinted glass screens displaying global world maps, sleek architectural lines, subtle cinematic bokeh lights, dark-mode minimalist broadcast aesthetic, ultra-sharp editorial photography" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAScf1VYrPsToLo9HUjHfgPW7FxbuIUBGhymcWQfENl23fwkaVz3RIsCetuLhngpc_Xh-d00iNaj2VwjrN0gc7aGA8KqaaQhJ7g7QyAZkaKGhg6Du2KSJurVJPwXy7xC15LbOWQUtt2forimMyyvyvt6kAASxka9VSyyRe0zfCd71A8FYkK6UyBkLEnTAeN_fNwNZjkS1LeyXVbKbWFFcDdDSbnU-etFWrV1xpk5Q8')">
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-surface-container/60 to-transparent"></div>
+<!-- Top Floating Controls (Share & Verified Live) -->
+<div class="absolute top-space-md left-space-md right-space-md flex items-center justify-between">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface/80 backdrop-blur-md shadow-sm">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-metadata text-metadata text-secondary uppercase tracking-wider">LIVE</span>
+<span class="material-symbols-outlined text-secondary text-[14px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<button aria-label="Share channel" class="w-10 h-10 rounded-full bg-surface/80 backdrop-blur-md text-on-surface flex items-center justify-center hover:bg-surface-container-high active:scale-95 transition-all shadow-sm" id="share-btn" type="button">
+<span class="material-symbols-outlined text-[20px]">ios_share</span>
+</button>
+</div>
+</div>
+<!-- Centered Channel Logo & Title -->
+<div class="relative px-space-md pb-space-lg -mt-12 flex flex-col items-center text-center">
+<div class="w-24 h-24 rounded-xl bg-surface-container-high p-1.5 shadow-lg mb-space-sm">
+<img alt="BBC World News Logo" class="w-full h-full rounded-lg object-cover" data-alt="Clean minimalist broadcast television network emblem for BBC World News, crisp white geometric globe and bold modern sans-serif typography on a deep crimson and charcoal gradient square badge, high-contrast studio-grade icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8EapVmxvne4ixANQiulWJ1IR8Obl4eext1a3m_EBGXftq61hZDKqWFWDjFCl4NkcaROk2XSyd7EpgqcdnEd9uULfl8u67keuA3j2RistmGSz2oDZokYPA7L9dHYGjdUs3Pu9xv3RN4kxOjR3bGQ7qN47hEQ_bmNKQmxBKkDRXS7TYK1bq2R2rOYOP9InK7K2VmMa-m8N2EzA3cimGQcNXwATqa0ClPXVsWx_E37M"/>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">BBC World News</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">
+        24/7 International News &amp; Global Affairs
+      </p>
+<!-- Metadata Pills -->
+<div class="flex flex-wrap items-center justify-center gap-space-sm mt-space-md">
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface font-caption text-caption">
+<span>🇬🇧</span>
+<span>United Kingdom</span>
+</span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface font-caption text-caption">
+<span class="material-symbols-outlined text-[15px] text-primary">translate</span>
+<span>English</span>
+</span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface font-caption text-caption">
+<span class="material-symbols-outlined text-[15px] text-secondary">public</span>
+<span>News</span>
+</span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface font-caption text-caption">
+<span>World Affairs</span>
+</span>
+</div>
+<!-- Primary & Secondary Action Row -->
+<div class="flex items-center gap-space-sm w-full mt-space-lg">
+<button class="flex-1 h-12 rounded-xl bg-primary-container text-on-primary-container font-label-lg text-label-lg flex items-center justify-center gap-space-sm shadow-md hover:opacity-95 active:scale-[0.98] transition-all" id="watch-live-btn" type="button">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+<span>Watch Live</span>
+</button>
+<button aria-label="Toggle favorite" aria-pressed="false" class="w-12 h-12 rounded-xl bg-surface-container-high text-on-surface flex items-center justify-center hover:bg-surface-container-highest active:scale-95 transition-all shrink-0" id="favorite-btn" type="button">
+<span class="material-symbols-outlined text-[22px]" id="favorite-icon">favorite</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Toast Notification (Hidden by default) -->
+<div class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-surface-container-highest text-on-surface font-caption text-caption shadow-xl items-center gap-2" id="action-toast">
+<span class="material-symbols-outlined text-[16px] text-secondary">check_circle</span>
+<span id="action-toast-text">Link copied to clipboard</span>
+</div>
+<!-- Ratings & 5-Star Breakdown Card -->
+<section class="bg-surface-container rounded-xl p-space-md shadow-sm">
+<div class="flex items-center justify-between mb-space-md">
+<h3 class="font-title-md text-title-md text-on-surface">Viewer Ratings</h3>
+<span class="font-caption text-caption text-on-surface-variant">1,248 ratings</span>
+</div>
+<div class="flex items-center gap-space-lg">
+<!-- Average Score -->
+<div class="flex flex-col items-center justify-center shrink-0 pr-space-sm">
+<div class="flex items-baseline gap-1">
+<span class="font-display-lg-mobile text-display-lg-mobile text-on-surface">4.8</span>
+<span class="material-symbols-outlined text-tertiary text-[22px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="font-metadata text-metadata text-on-surface-variant mt-1">out of 5.0</span>
+</div>
+<!-- 5-Star Breakdown Bars -->
+<div class="flex-1 flex flex-col gap-1.5 min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-metadata text-metadata text-on-surface-variant w-3 text-right">5</span>
+<div class="flex-1 h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 84%;"></div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-metadata text-metadata text-on-surface-variant w-3 text-right">4</span>
+<div class="flex-1 h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 11%;"></div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-metadata text-metadata text-on-surface-variant w-3 text-right">3</span>
+<div class="flex-1 h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 3%;"></div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-metadata text-metadata text-on-surface-variant w-3 text-right">2</span>
+<div class="flex-1 h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 1%;"></div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-metadata text-metadata text-on-surface-variant w-3 text-right">1</span>
+<div class="flex-1 h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 1%;"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Community Reviews Section -->
+<section class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<h3 class="font-title-md text-title-md text-on-surface">Community Reviews</h3>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-high text-primary font-caption text-caption hover:bg-surface-container-highest transition-colors" id="toggle-review-btn" type="button">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+<span>Write a Review</span>
+</button>
+</div>
+<!-- Inline Write a Review Composer (Hidden by default) -->
+<div class="hidden bg-surface-container rounded-xl p-space-md shadow-md flex-col gap-space-sm" id="review-composer">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-on-surface">Your Rating</span>
+<div class="flex items-center gap-1" id="composer-stars">
+<button class="composer-star text-tertiary p-0.5" data-star="1" type="button"><span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">star</span></button>
+<button class="composer-star text-tertiary p-0.5" data-star="2" type="button"><span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">star</span></button>
+<button class="composer-star text-tertiary p-0.5" data-star="3" type="button"><span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">star</span></button>
+<button class="composer-star text-tertiary p-0.5" data-star="4" type="button"><span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">star</span></button>
+<button class="composer-star text-tertiary p-0.5" data-star="5" type="button"><span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">star</span></button>
+</div>
+</div>
+<textarea class="w-full rounded-xl bg-surface-container-low p-3 text-on-surface placeholder:text-on-surface-variant font-body-md text-body-md focus:outline-none" id="review-input" placeholder="Share your thoughts on stream quality and coverage..." rows="2"></textarea>
+<div class="flex justify-end gap-space-sm">
+<button class="px-4 py-2 rounded-xl bg-surface-container-high text-on-surface font-caption text-caption" id="cancel-review-btn" type="button">Cancel</button>
+<button class="px-4 py-2 rounded-xl bg-primary-container text-on-primary-container font-caption text-caption" id="submit-review-btn" type="button">Post Review</button>
+</div>
+</div>
+<!-- Review Cards List -->
+<div class="flex flex-col gap-space-sm" id="reviews-list">
+<!-- Review 1 -->
+<article class="bg-surface-container rounded-xl p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<img alt="Oliver Bennett" class="w-9 h-9 rounded-full object-cover shrink-0" data-alt="Portrait of a young British man in his late 20s wearing minimalist glasses and a dark charcoal sweater, warm studio lighting, clean neutral dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9KfZrUH1j2YAmLpl3n5CmKkoN90p2CBMq27uUUvJksH0f_7TQRXrMjT75g5bWUrpZD_lm59broUzu8C9bGQYOnjK9IPW10AMCqbWR9MJS9bnElqXUedDuZr_wEbxREtXV2rTPdYSo5XrZK-3mkOcbAL-bopj-EkMSB7foFje6nMomqDD5IW3whhQAhiqScppJxIocR5bhHPJxIy2nPh9f_UiEHPC2MEa8BvOUJTQ"/>
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate">Oliver Bennett</p>
+<p class="font-metadata text-metadata text-on-surface-variant">2 hours ago</p>
+</div>
+</div>
+<div class="flex items-center gap-0.5 text-tertiary shrink-0">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Crystal clear 1080p stream with zero buffering. My go-to channel for breaking global news and morning briefings.
+        </p>
+</article>
+<!-- Review 2 -->
+<article class="bg-surface-container rounded-xl p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<img alt="Priya Sharma" class="w-9 h-9 rounded-full object-cover shrink-0" data-alt="Portrait of a smiling South Asian woman in her 30s with dark hair in a modern blazer, soft rim lighting, dark slate background, editorial headshot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDl8bAZF5p_zYNK0IewLIsRoWui_6m_zEZzOh3MrSKaB8sAIV8ddsNQ8vrubLSyNrrZgpBtMeqeazJBgHmyeiEcGRqY58mVN-eoyesappR7RSq0vdZdeGpelzaTNcocJgYBwtwcIJnq9No0UbbOTSDcHLLRrjKjBCrXyItdwQ5l_87VsEQYga9h3Y3M3K13ZrPlZp0ur5kyb3DGHAeTOeG7yZigOJYRjuzGFrSwWYI"/>
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate">Priya Sharma</p>
+<p class="font-metadata text-metadata text-on-surface-variant">Yesterday</p>
+</div>
+</div>
+<div class="flex items-center gap-0.5 text-tertiary shrink-0">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Audio sync is spot on and the live-edge latency is super low. Love how fast it loads on mobile data.
+        </p>
+</article>
+<!-- Review 3 -->
+<article class="bg-surface-container rounded-xl p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<img alt="Marcus Lindqvist" class="w-9 h-9 rounded-full object-cover shrink-0" data-alt="Portrait of a European man in his 40s with short beard and casual navy shirt, subtle studio lighting, dark charcoal background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaWOVOCT37qfPzZ0Cz0A5rIdbIUNjFJmm9RP0dDIxUNiHrJ2rE0y7dO1yfm5TsGuilrG3ewAqY-1lpoCnOeQ4M4Hhth_vIcvedMgIj1uATnvt6g7q3F9LUMJ1lbE2522g_t8xoafKqUkJC0RkkYHj-69N2NbrktvLBQcj8lDS12ZRRNqoIDnC0I1gCrEOkRCwQ1WwgX_vD3IvfyCAZdbkZZPM6Ero_b22nRwZ2TD8"/>
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate">Marcus Lindqvist</p>
+<p class="font-metadata text-metadata text-on-surface-variant">3 days ago</p>
+</div>
+</div>
+<div class="flex items-center gap-0.5 text-tertiary shrink-0">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">star</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Reliable international coverage and great documentary segments over the weekend.
+        </p>
+</article>
+</div>
+</section>
+<!-- Similar Channels Horizontal Scroll Rail -->
+<section class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<h3 class="font-title-md text-title-md text-on-surface">Similar Channels</h3>
+<span class="font-caption text-caption text-primary">See all</span>
+</div>
+<div class="flex gap-space-sm overflow-x-auto pb-1 -mx-margin px-margin">
+<!-- France 24 -->
+<div class="w-40 shrink-0 bg-surface-container rounded-xl overflow-hidden shadow-sm">
+<div class="relative h-24 w-full">
+<img alt="France 24" class="w-full h-full object-cover" data-alt="Sleek broadcast news studio desk in Paris with vibrant cobalt blue and white accents, modern glass backdrop, dark-mode minimalist aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHa7DQXNs10Xeua5SVsoP4VXQ2JGQXbww4ohNJHvDPIsC-Du6lMGlqkp5voRdsgWuKRUMuPmt2R_He89PdtE7uQG5I3qV2wETEqpL1VuXzMgU2b-XLs-BhH-2BbN8ZmxD-6qzNy0TrJulU-NWdhHng_YosSFyK5SS4FqrdNtMX-E3spz2MVyRPDgSxqVEhFfVZNp5AKO-wIGv74VfNzhVVIGrR65ylLKHn_X2PJaE"/>
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-secondary text-on-secondary font-metadata text-metadata">LIVE</span>
+</div>
+<div class="p-3">
+<p class="font-title-md text-title-md text-on-surface truncate">France 24</p>
+<p class="font-caption text-caption text-on-surface-variant truncate">International News</p>
+</div>
+</div>
+<!-- Al Jazeera English -->
+<div class="w-40 shrink-0 bg-surface-container rounded-xl overflow-hidden shadow-sm">
+<div class="relative h-24 w-full">
+<img alt="Al Jazeera English" class="w-full h-full object-cover" data-alt="Modern global newsroom studio with warm amber and deep charcoal lighting, sleek curved LED screens showing world map" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOF-_tFJ963CsQj3uEBVUQO4m6L0KKbDwCjgnK7TbM3n3nELEZo5l26puxRZy7HaA2eiwXAw7MAmQvcePmHV2UbloEkR_-VWXddCX7uOUUYxxN4OxOk40OQrzrjs7QWbRJdrMxUhCJWJS0e8Iwz8YxEEoAqG3ovQ8qImbrNUhqewcQy6ICcEQcYKieoBFZiFotkthuQaqozDhzFQ2hXStmyxe_o0G_ke3nfhttMp4"/>
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-secondary text-on-secondary font-metadata text-metadata">LIVE</span>
+</div>
+<div class="p-3">
+<p class="font-title-md text-title-md text-on-surface truncate">Al Jazeera English</p>
+<p class="font-caption text-caption text-on-surface-variant truncate">World Affairs</p>
+</div>
+</div>
+<!-- DW News -->
+<div class="w-40 shrink-0 bg-surface-container rounded-xl overflow-hidden shadow-sm">
+<div class="relative h-24 w-full">
+<img alt="DW News" class="w-full h-full object-cover" data-alt="Contemporary German television news studio with crisp teal and slate-navy lighting, minimalist broadcast graphics" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAP40V2gRd9gaqkMXTy98CSgFJKdOXHza1yIO40nuMQP0GzXQH1biPf_md3YpX9shKv1vD1yjC4tK3OVc8i7gywMz0QZyd5uLISLXXABzDC33w6ZvqK9rLYP_O-tB2dF-myfivPsgIoCYuVZfSTEaWjZvhoVVmBWMBIebE3ssQzMacQ5alIGo09FDcrkm1KXBdN1gCP_HCduQZPIg4nBhbILRrH3WufGpFrZPOds78"/>
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-secondary text-on-secondary font-metadata text-metadata">LIVE</span>
+</div>
+<div class="p-3">
+<p class="font-title-md text-title-md text-on-surface truncate">DW News</p>
+<p class="font-caption text-caption text-on-surface-variant truncate">Europe &amp; Global</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+<script>
+  (function () {
+    const toast = document.getElementById('action-toast');
+    const toastText = document.getElementById('action-toast-text');
+    let toastTimer;
+
+    function showToast(message) {
+      toastText.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2200);
+    }
+
+    const shareBtn = document.getElementById('share-btn');
+    shareBtn.addEventListener('click', () => {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(window.location.href).catch(() => {});
+      }
+      showToast('Channel link copied');
+    });
+
+    const favBtn = document.getElementById('favorite-btn');
+    const favIcon = document.getElementById('favorite-icon');
+    favBtn.addEventListener('click', () => {
+      const isFav = favBtn.getAttribute('aria-pressed') === 'true';
+      const next = !isFav;
+      favBtn.setAttribute('aria-pressed', String(next));
+      if (next) {
+        favIcon.style.fontVariationSettings = "'FILL' 1";
+        favBtn.classList.add('text-error');
+        showToast('Added to Favorites');
+      } else {
+        favIcon.style.fontVariationSettings = "'FILL' 0";
+        favBtn.classList.remove('text-error');
+        showToast('Removed from Favorites');
+      }
+    });
+
+    const watchBtn = document.getElementById('watch-live-btn');
+    watchBtn.addEventListener('click', () => {
+      showToast('Starting BBC World News Live...');
+    });
+
+    const toggleReviewBtn = document.getElementById('toggle-review-btn');
+    const composer = document.getElementById('review-composer');
+    const cancelReviewBtn = document.getElementById('cancel-review-btn');
+    const submitReviewBtn = document.getElementById('submit-review-btn');
+    const reviewInput = document.getElementById('review-input');
+    const reviewsList = document.getElementById('reviews-list');
+    const composerStars = document.querySelectorAll('.composer-star');
+    let selectedRating = 5;
+
+    function updateStars(rating) {
+      selectedRating = rating;
+      composerStars.forEach((btn) => {
+        const val = Number(btn.getAttribute('data-star'));
+        const icon = btn.querySelector('.material-symbols-outlined');
+        if (val <= rating) {
+          btn.classList.add('text-tertiary');
+          btn.classList.remove('text-on-surface-variant');
+          icon.style.fontVariationSettings = "'FILL' 1";
+        } else {
+          btn.classList.remove('text-tertiary');
+          btn.classList.add('text-on-surface-variant');
+          icon.style.fontVariationSettings = "'FILL' 0";
+        }
+      });
+    }
+
+    composerStars.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        updateStars(Number(btn.getAttribute('data-star')));
+      });
+    });
+
+    toggleReviewBtn.addEventListener('click', () => {
+      composer.classList.toggle('hidden');
+      composer.classList.toggle('flex');
+    });
+
+    cancelReviewBtn.addEventListener('click', () => {
+      composer.classList.add('hidden');
+      composer.classList.remove('flex');
+    });
+
+    submitReviewBtn.addEventListener('click', () => {
+      const text = reviewInput.value.trim();
+      if (!text) return;
+
+      const starsHtml = Array.from({ length: 5 }, (_, i) => {
+        const filled = i < selectedRating;
+        return `<span class="material-symbols-outlined text-[16px] ${filled ? '' : 'text-on-surface-variant'}" style="font-variation-settings: 'FILL' ${filled ? 1 : 0};">star</span>`;
+      }).join('');
+
+      const card = document.createElement('article');
+      card.className = 'bg-surface-container rounded-xl p-space-md flex flex-col gap-space-sm';
+      card.innerHTML = `
+        <div class="flex items-center justify-between gap-space-sm">
+          <div class="flex items-center gap-space-sm min-w-0">
+            <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label-lg text-label-lg shrink-0">Y</div>
+            <div class="min-w-0">
+              <p class="font-label-lg text-label-lg text-on-surface truncate">You</p>
+              <p class="font-metadata text-metadata text-on-surface-variant">Just now</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-0.5 text-tertiary shrink-0">${starsHtml}</div>
+        </div>
+        <p class="font-body-md text-body-md text-on-surface-variant"></p>
+      `;
+      card.querySelector('p.font-body-md').textContent = text;
+      reviewsList.prepend(card);
+
+      reviewInput.value = '';
+      composer.classList.add('hidden');
+      composer.classList.remove('flex');
+      showToast('Review posted');
+    });
+  })();
+</script></main></body></html>

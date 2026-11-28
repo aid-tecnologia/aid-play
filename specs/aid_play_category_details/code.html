@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface-container":"#1e1f25","secondary":"#44ddbc","on-primary-fixed-variant":"#481ac7","surface-tint":"#cabeff","surface-container-high":"#282a2f","on-secondary-container":"#004639","surface-dim":"#111318","surface-container-lowest":"#0c0e13","tertiary-fixed-dim":"#ffb781","on-tertiary-fixed":"#2f1400","on-secondary-fixed":"#002019","secondary-container":"#00be9f","surface":"#111318","on-secondary-fixed-variant":"#005142","primary":"#cabeff","inverse-surface":"#e2e2e9","on-tertiary-container":"#fffaf8","primary-fixed-dim":"#cabeff","on-background":"#e2e2e9","tertiary-container":"#b25d00","error":"#ffb4ab","on-tertiary":"#4e2600","secondary-fixed":"#68fad8","outline":"#938ea1","on-tertiary-fixed-variant":"#6f3800","tertiary-fixed":"#ffdcc4","background":"#111318","surface-container-low":"#1a1b21","inverse-primary":"#603edf","on-surface":"#e2e2e9","on-primary":"#31009a","on-primary-container":"#fffaff","surface-variant":"#33353a","error-container":"#93000a","on-error-container":"#ffdad6","primary-container":"#7657f6","primary-fixed":"#e6deff","inverse-on-surface":"#2e3036","on-error":"#690005","on-primary-fixed":"#1c0062","secondary-fixed-dim":"#44ddbc","tertiary":"#ffb781","surface-bright":"#37393f","outline-variant":"#484555","on-secondary":"#00382d","on-surface-variant":"#c9c4d8","surface-container-highest":"#33353a"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"margin":"1rem","space-md":"1rem","space-xs":"0.25rem","space-xl":"2rem","space-lg":"1.5rem","gutter":"1rem","space-sm":"0.5rem"},fontFamily:{"body-md":["Inter"],"headline-md":["Inter"],"display-lg-mobile":["Inter"],"title-md":["Inter"],"title-lg":["Inter"],"caption":["Inter"],"headline-lg":["Inter"],"body-lg":["Inter"],"metadata":["Inter"],"label-lg":["Inter"],"display-lg":["Inter"]},fontSize:{"body-md":["14px",{lineHeight:"20px",letterSpacing:"0em",fontWeight:"400"}],"headline-md":["20px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"600"}],"display-lg-mobile":["28px",{lineHeight:"34px",letterSpacing:"-0.02em",fontWeight:"700"}],"title-md":["16px",{lineHeight:"22px",letterSpacing:"0em",fontWeight:"600"}],"title-lg":["18px",{lineHeight:"24px",letterSpacing:"-0.005em",fontWeight:"600"}],"caption":["12px",{lineHeight:"16px",letterSpacing:"0.01em",fontWeight:"500"}],"headline-lg":["24px",{lineHeight:"32px",letterSpacing:"-0.015em",fontWeight:"700"}],"body-lg":["16px",{lineHeight:"24px",letterSpacing:"0em",fontWeight:"400"}],"metadata":["11px",{lineHeight:"14px",letterSpacing:"0.02em",fontWeight:"500"}],"label-lg":["14px",{lineHeight:"20px",letterSpacing:"0em",fontWeight:"600"}],"display-lg":["36px",{lineHeight:"44px",letterSpacing:"-0.02em",fontWeight:"700"}]}}}};</script><style>@layer base{html,body{width:100vw;min-height:100vh;margin:0;padding:0;background-color:#111318;}body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style></head><body class="bg-surface text-on-surface font-body-md text-body-md flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-space-md flex items-center justify-between"><div class="flex items-center gap-space-sm min-w-0"><button aria-label="Go back" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container-high transition-colors" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><h1 class="text-title-lg font-title-lg text-on-surface truncate">Category Details</h1></div><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-safe bg-surface"><div class="flex flex-col w-full pb-10">
+<!-- Interactive & Filter Controller Script -->
+<script>
+    function toggleFilter(btn, groupClass) {
+      document.querySelectorAll('.' + groupClass).forEach(el => {
+        el.classList.remove('bg-primary-container', 'text-on-primary-container');
+        el.classList.add('bg-surface-container', 'text-on-surface-variant');
+      });
+      btn.classList.remove('bg-surface-container', 'text-on-surface-variant');
+      btn.classList.add('bg-primary-container', 'text-on-primary-container');
+    }
+
+    function toggleFavorite(btn) {
+      const icon = btn.querySelector('.material-symbols-outlined');
+      const isFav = icon.getAttribute('data-fav') === 'true';
+      if (isFav) {
+        icon.setAttribute('data-fav', 'false');
+        icon.style.fontVariationSettings = "'FILL' 0";
+        icon.classList.remove('text-error');
+        icon.classList.add('text-on-surface-variant');
+      } else {
+        icon.setAttribute('data-fav', 'true');
+        icon.style.fontVariationSettings = "'FILL' 1";
+        icon.classList.remove('text-on-surface-variant');
+        icon.classList.add('text-error');
+      }
+    }
+  </script>
+<!-- Category Hero Banner -->
+<section class="relative w-full overflow-hidden bg-surface-container-lowest">
+<div class="w-full h-56 bg-cover bg-center relative flex flex-col justify-end p-space-md" data-alt="Cinematic wide stadium shot during a night sports match with intense floodlights, electric atmospheric purple and teal haze, energetic crowd silhouettes, high dynamic range digital broadcast style in dark moody navy palette" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDQee95bAHUyIWYpCgESOi4OHpWrPvEa5OuilopVwzrWmQCVE0MSZTl-cqoPs7zHEsykT2rwN4UbLW0WIBrB9dME8De1ofJ3MiTi1SYy-QX1iSsq3eQyR4CkR-dRNDiiyoBOAIJ83wA0HTcVNybdHjwcq4YdQZ5Hg0YZvLCvsN-2P8wrYuA2c51XonOOM__sc52aTY8fpWHK2gYNS5661hJWIoq0uo2tJJVDOMuPCg')">
+<!-- Gradient Scrim for readable high-contrast typography -->
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/75 to-transparent"></div>
+<div class="relative z-10 flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs bg-surface-container-high/90 backdrop-blur-md px-2.5 py-1 rounded-full">
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">sports_soccer</span>
+<span class="font-metadata text-metadata text-primary uppercase tracking-wider">Live Hub</span>
+</div>
+<div class="flex items-center gap-1.5 bg-secondary-container/20 px-3 py-1 rounded-full">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-caption text-caption text-secondary font-semibold">148 Channels Live</span>
+</div>
+</div>
+<h2 class="font-display-lg-mobile text-display-lg-mobile text-on-surface tracking-tight mt-1">Sports &amp; Live Events</h2>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">
+          Watch live football, basketball, motorsports and premium combat leagues in 4K &amp; FHD with real-time score updates.
+        </p>
+</div>
+</div>
+</section>
+<!-- Filter & Sort Panel -->
+<div class="sticky top-16 z-30 bg-surface/95 backdrop-blur-xl px-space-md py-3 flex flex-col gap-space-sm shadow-sm">
+<!-- Country Filter Carousel -->
+<div class="flex items-center gap-space-xs overflow-x-auto no-scrollbar py-0.5">
+<button class="country-chip whitespace-nowrap px-3.5 py-1.5 rounded-full font-label-lg text-caption bg-primary-container text-on-primary-container transition-all" onclick="toggleFilter(this, 'country-chip')">
+        All Regions
+      </button>
+<button class="country-chip whitespace-nowrap px-3.5 py-1.5 rounded-full font-label-lg text-caption bg-surface-container text-on-surface-variant hover:text-on-surface transition-all" onclick="toggleFilter(this, 'country-chip')">
+        USA
+      </button>
+<button class="country-chip whitespace-nowrap px-3.5 py-1.5 rounded-full font-label-lg text-caption bg-surface-container text-on-surface-variant hover:text-on-surface transition-all" onclick="toggleFilter(this, 'country-chip')">
+        United Kingdom
+      </button>
+<button class="country-chip whitespace-nowrap px-3.5 py-1.5 rounded-full font-label-lg text-caption bg-surface-container text-on-surface-variant hover:text-on-surface transition-all" onclick="toggleFilter(this, 'country-chip')">
+        Brazil
+      </button>
+<button class="country-chip whitespace-nowrap px-3.5 py-1.5 rounded-full font-label-lg text-caption bg-surface-container text-on-surface-variant hover:text-on-surface transition-all" onclick="toggleFilter(this, 'country-chip')">
+        Spain
+      </button>
+<button class="country-chip whitespace-nowrap px-3.5 py-1.5 rounded-full font-label-lg text-caption bg-surface-container text-on-surface-variant hover:text-on-surface transition-all" onclick="toggleFilter(this, 'country-chip')">
+        Germany
+      </button>
+</div>
+<!-- Secondary Filter Bar: Quality & Sort -->
+<div class="flex items-center justify-between gap-space-sm pt-1">
+<!-- Quality Toggle Segment -->
+<div class="flex items-center p-0.5 rounded-full bg-surface-container-low">
+<button class="quality-chip px-3 py-1 rounded-full font-caption text-caption bg-primary-container text-on-primary-container transition-all" onclick="toggleFilter(this, 'quality-chip')">
+          All
+        </button>
+<button class="quality-chip px-3 py-1 rounded-full font-caption text-caption bg-surface-container text-on-surface-variant hover:text-on-surface transition-all" onclick="toggleFilter(this, 'quality-chip')">
+          4K UHD
+        </button>
+<button class="quality-chip px-3 py-1 rounded-full font-caption text-caption bg-surface-container text-on-surface-variant hover:text-on-surface transition-all" onclick="toggleFilter(this, 'quality-chip')">
+          1080p HD
+        </button>
+</div>
+<!-- Sort Selection -->
+<div class="relative flex items-center">
+<div class="flex items-center gap-1.5 bg-surface-container-low px-3 py-1.5 rounded-xl">
+<span class="material-symbols-outlined text-[16px] text-outline">sort</span>
+<select class="bg-transparent font-caption text-caption text-on-surface font-medium outline-none cursor-pointer pr-1 appearance-none">
+<option class="bg-surface-container text-on-surface" value="popular">Most Popular</option>
+<option class="bg-surface-container text-on-surface" value="rated">Top Rated</option>
+<option class="bg-surface-container text-on-surface" value="name">A – Z</option>
+</select>
+<span class="material-symbols-outlined text-[14px] text-outline pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Channel Grid (2 Columns on Mobile) -->
+<div class="px-space-md mt-4 grid grid-cols-2 gap-space-md">
+<!-- Channel Card 1: Sky Sports F1 -->
+<div class="bg-surface-container rounded-xl overflow-hidden shadow-sm flex flex-col group transition-transform active:scale-[0.98]">
+<div class="relative w-full aspect-video bg-surface-container-highest">
+<img class="w-full h-full object-cover" data-alt="Formula 1 high-speed race on a slick asphalt track with illuminated neon wet curves, sharp track markers, cinematic sports broadcast visuals in dark violet tone" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmhreiG3rWrvchNMDsNf5SRtx6YgBZRE_NhOvAKjsTtsRwo_UJXwWIeiWrFJCkQ6s4mdKLJrMtEoxuSW6NTpdwEl6w3CCKNot38UP5JAXIRY5vABRoqrmDMQEOGqUmbUk85jw1uRA8undsrrFh0c85TxH2Bp8L33lhwmdtNuUTxHZqD9kX9jgp_5P7nGMa3GzKiSLpEm9jSLS0U2wH3BUnHxR-CAOe54D8rHl0rWM"/>
+<!-- Live Badge -->
+<div class="absolute top-2 left-2 flex items-center gap-1 bg-surface-dim/80 backdrop-blur-md px-2 py-0.5 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-ping"></span>
+<span class="font-metadata text-metadata text-secondary font-bold tracking-wider">LIVE</span>
+</div>
+<!-- Resolution Badge -->
+<div class="absolute top-2 right-2 bg-surface-container-high/80 backdrop-blur-md px-1.5 py-0.5 rounded text-on-surface font-metadata text-metadata">
+          4K
+        </div>
+<!-- Quick Favorite Heart -->
+<button aria-label="Favorite channel" class="absolute bottom-2 right-2 w-8 h-8 rounded-full bg-surface-dim/75 backdrop-blur-md flex items-center justify-center text-on-surface-variant hover:text-error transition-colors" onclick="toggleFavorite(this)">
+<span class="material-symbols-outlined text-[18px]" data-fav="false">favorite</span>
+</button>
+</div>
+<!-- Channel Info -->
+<div class="p-3 flex flex-col flex-1 justify-between gap-2.5">
+<div>
+<div class="flex items-center justify-between gap-1">
+<h3 class="font-title-md text-title-md text-on-surface truncate">Sky Sports F1</h3>
+<div class="flex items-center gap-0.5 shrink-0 text-tertiary">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-metadata text-metadata text-on-surface font-semibold">4.9</span>
+</div>
+</div>
+<p class="font-caption text-caption text-on-surface-variant truncate mt-0.5">Monaco GP • Qualifying Live</p>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-metadata text-metadata text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">visibility</span>
+            42.8k
+          </span>
+<button class="bg-primary-container text-on-primary-container px-3 py-1.5 rounded-lg font-label-lg text-caption flex items-center gap-1 shadow-sm active:opacity-90">
+<span>Watch</span>
+<span class="material-symbols-outlined text-[14px]">play_arrow</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Channel Card 2: ESPN Premier -->
+<div class="bg-surface-container rounded-xl overflow-hidden shadow-sm flex flex-col group transition-transform active:scale-[0.98]">
+<div class="relative w-full aspect-video bg-surface-container-highest">
+<img class="w-full h-full object-cover" data-alt="Intense Premier League football match moment under vibrant stadium stadium lights, high contrast dynamic sports broadcast action shot with deep stadium shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXzCDwtE6bctO28GysKwetaMHDGbBNj5_HjFeqyTqg2SGM0hyJ6CW098uoriUv4VSFonHR9ObgFIcCWka9a0ULa01BIq5EmSJjudVqoC-7jYIsJspq7p3gvv8Bh-VVKDh4-wcSdKYthAPNsgkknYGkFSoHYW2mpORNWUFO-cdB-NvJzfPKdRABvHjvtBJoRkChbq9csZTJIfLQJcaVysUkR7wpvXNYzo2N_ZJjIHE"/>
+<div class="absolute top-2 left-2 flex items-center gap-1 bg-surface-dim/80 backdrop-blur-md px-2 py-0.5 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-ping"></span>
+<span class="font-metadata text-metadata text-secondary font-bold tracking-wider">LIVE</span>
+</div>
+<div class="absolute top-2 right-2 bg-surface-container-high/80 backdrop-blur-md px-1.5 py-0.5 rounded text-on-surface font-metadata text-metadata">
+          4K
+        </div>
+<button aria-label="Favorite channel" class="absolute bottom-2 right-2 w-8 h-8 rounded-full bg-surface-dim/75 backdrop-blur-md flex items-center justify-center text-on-surface-variant hover:text-error transition-colors" onclick="toggleFavorite(this)">
+<span class="material-symbols-outlined text-[18px]" data-fav="false">favorite</span>
+</button>
+</div>
+<div class="p-3 flex flex-col flex-1 justify-between gap-2.5">
+<div>
+<div class="flex items-center justify-between gap-1">
+<h3 class="font-title-md text-title-md text-on-surface truncate">ESPN Premier</h3>
+<div class="flex items-center gap-0.5 shrink-0 text-tertiary">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-metadata text-metadata text-on-surface font-semibold">4.8</span>
+</div>
+</div>
+<p class="font-caption text-caption text-on-surface-variant truncate mt-0.5">Arsenal vs Liverpool • 2nd Half</p>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-metadata text-metadata text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">visibility</span>
+            89.1k
+          </span>
+<button class="bg-primary-container text-on-primary-container px-3 py-1.5 rounded-lg font-label-lg text-caption flex items-center gap-1 shadow-sm active:opacity-90">
+<span>Watch</span>
+<span class="material-symbols-outlined text-[14px]">play_arrow</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Channel Card 3: DAZN Combat Live -->
+<div class="bg-surface-container rounded-xl overflow-hidden shadow-sm flex flex-col group transition-transform active:scale-[0.98]">
+<div class="relative w-full aspect-video bg-surface-container-highest">
+<img class="w-full h-full object-cover" data-alt="Championship boxing fight in a grand arena with dramatic spotlights, airborne chalk dust, dramatic silhouettes, dynamic sports cinematic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxesjhm9W11AsX3iA_wUkq7ZUk_EN-aRw6sBkiSFl4RrAEzDyZLz-Oz1MU5i-gCx_zqsX92PDF80k7JcqLIPWgutjOOic_UIuCVi6nFCrTIyBNAxQmXQvthVLevOU0FcuGocDYosH6KjAybTHPBlpAFESL3ViiSSdQt1pgYnHPHR5WSzILmaZ0QvypG0dxgJ1qs7UVQlV-wTKwiChFA2dypS5e_18AmkHQNwugVIw"/>
+<div class="absolute top-2 left-2 flex items-center gap-1 bg-surface-dim/80 backdrop-blur-md px-2 py-0.5 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-ping"></span>
+<span class="font-metadata text-metadata text-secondary font-bold tracking-wider">LIVE</span>
+</div>
+<div class="absolute top-2 right-2 bg-surface-container-high/80 backdrop-blur-md px-1.5 py-0.5 rounded text-on-surface font-metadata text-metadata">
+          FHD
+        </div>
+<button aria-label="Favorite channel" class="absolute bottom-2 right-2 w-8 h-8 rounded-full bg-surface-dim/75 backdrop-blur-md flex items-center justify-center text-on-surface-variant hover:text-error transition-colors" onclick="toggleFavorite(this)">
+<span class="material-symbols-outlined text-[18px]" data-fav="false">favorite</span>
+</button>
+</div>
+<div class="p-3 flex flex-col flex-1 justify-between gap-2.5">
+<div>
+<div class="flex items-center justify-between gap-1">
+<h3 class="font-title-md text-title-md text-on-surface truncate">DAZN Live</h3>
+<div class="flex items-center gap-0.5 shrink-0 text-tertiary">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-metadata text-metadata text-on-surface font-semibold">4.7</span>
+</div>
+</div>
+<p class="font-caption text-caption text-on-surface-variant truncate mt-0.5">Heavyweight Main Card</p>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-metadata text-metadata text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">visibility</span>
+            34.2k
+          </span>
+<button class="bg-primary-container text-on-primary-container px-3 py-1.5 rounded-lg font-label-lg text-caption flex items-center gap-1 shadow-sm active:opacity-90">
+<span>Watch</span>
+<span class="material-symbols-outlined text-[14px]">play_arrow</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Channel Card 4: Eurosport 1 HD -->
+<div class="bg-surface-container rounded-xl overflow-hidden shadow-sm flex flex-col group transition-transform active:scale-[0.98]">
+<div class="relative w-full aspect-video bg-surface-container-highest">
+<img class="w-full h-full object-cover" data-alt="Pro cycling peloton racing through picturesque mountain pass scenery under intense dramatic sky, crisp television broadcast perspective" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiPXpYRKq4j8Bis9kxrWvXCNqPsk8AistIXrDfDWa2jkwFT7_H4ltg2EMA5c-0MaejbmSVw1eeqQNfaxRkSHfIPCCqUsLKQNeCNywWj5DbmFjMyAAsVmW8SiZltiAB1xyNzdcN-rOVqbyWn4fzsKGVeQt3NlWr4JbcWkPYR0ajZh53KdRef8wLZECOpOjfonDbzZlEM8lYoXQtOIa19BCcvx2V8Y_7wIv8RJa3CAA"/>
+<div class="absolute top-2 left-2 flex items-center gap-1 bg-surface-dim/80 backdrop-blur-md px-2 py-0.5 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-ping"></span>
+<span class="font-metadata text-metadata text-secondary font-bold tracking-wider">LIVE</span>
+</div>
+<div class="absolute top-2 right-2 bg-surface-container-high/80 backdrop-blur-md px-1.5 py-0.5 rounded text-on-surface font-metadata text-metadata">
+          HD
+        </div>
+<button aria-label="Favorite channel" class="absolute bottom-2 right-2 w-8 h-8 rounded-full bg-surface-dim/75 backdrop-blur-md flex items-center justify-center text-on-surface-variant hover:text-error transition-colors" onclick="toggleFavorite(this)">
+<span class="material-symbols-outlined text-[18px]" data-fav="false">favorite</span>
+</button>
+</div>
+<div class="p-3 flex flex-col flex-1 justify-between gap-2.5">
+<div>
+<div class="flex items-center justify-between gap-1">
+<h3 class="font-title-md text-title-md text-on-surface truncate">Eurosport 1</h3>
+<div class="flex items-center gap-0.5 shrink-0 text-tertiary">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-metadata text-metadata text-on-surface font-semibold">4.6</span>
+</div>
+</div>
+<p class="font-caption text-caption text-on-surface-variant truncate mt-0.5">Tour de France • Stage 14</p>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-metadata text-metadata text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">visibility</span>
+            19.4k
+          </span>
+<button class="bg-primary-container text-on-primary-container px-3 py-1.5 rounded-lg font-label-lg text-caption flex items-center gap-1 shadow-sm active:opacity-90">
+<span>Watch</span>
+<span class="material-symbols-outlined text-[14px]">play_arrow</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Channel Card 5: TNT Sports -->
+<div class="bg-surface-container rounded-xl overflow-hidden shadow-sm flex flex-col group transition-transform active:scale-[0.98]">
+<div class="relative w-full aspect-video bg-surface-container-highest">
+<img class="w-full h-full object-cover" data-alt="Indoor pro basketball arena match mid-air slam dunk action with motion blur and sharp court reflections in deep purple and amber arena lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDp0Sqqm7qdREOCs8xBU3Ids3pfQiT2t8KmSZLyp0hAeIkRvObAib8K2PYDVvdZ8fm5zn6V7uPV7F8gb-UwvkuzDZeC954rxEJb6v8xjchZ3b-AoWBOhfCZicxm9RhRKiVla3riJ3yzZNqnAx_66ZUJZafeA-5Um9B5nfadaa0xMWBycN0u0ngMTOye0fon-eXkeZH64zlgaB4Cg0NC2TCOSxLN8rl9t8JfaBRKg9A"/>
+<div class="absolute top-2 left-2 flex items-center gap-1 bg-surface-dim/80 backdrop-blur-md px-2 py-0.5 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-ping"></span>
+<span class="font-metadata text-metadata text-secondary font-bold tracking-wider">LIVE</span>
+</div>
+<div class="absolute top-2 right-2 bg-surface-container-high/80 backdrop-blur-md px-1.5 py-0.5 rounded text-on-surface font-metadata text-metadata">
+          4K
+        </div>
+<button aria-label="Favorite channel" class="absolute bottom-2 right-2 w-8 h-8 rounded-full bg-surface-dim/75 backdrop-blur-md flex items-center justify-center text-on-surface-variant hover:text-error transition-colors" onclick="toggleFavorite(this)">
+<span class="material-symbols-outlined text-[18px]" data-fav="false">favorite</span>
+</button>
+</div>
+<div class="p-3 flex flex-col flex-1 justify-between gap-2.5">
+<div>
+<div class="flex items-center justify-between gap-1">
+<h3 class="font-title-md text-title-md text-on-surface truncate">TNT Sports</h3>
+<div class="flex items-center gap-0.5 shrink-0 text-tertiary">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-metadata text-metadata text-on-surface font-semibold">4.9</span>
+</div>
+</div>
+<p class="font-caption text-caption text-on-surface-variant truncate mt-0.5">NBA Finals • Game 5</p>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-metadata text-metadata text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">visibility</span>
+            56.0k
+          </span>
+<button class="bg-primary-container text-on-primary-container px-3 py-1.5 rounded-lg font-label-lg text-caption flex items-center gap-1 shadow-sm active:opacity-90">
+<span>Watch</span>
+<span class="material-symbols-outlined text-[14px]">play_arrow</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Channel Card 6: Globo SporTV -->
+<div class="bg-surface-container rounded-xl overflow-hidden shadow-sm flex flex-col group transition-transform active:scale-[0.98]">
+<div class="relative w-full aspect-video bg-surface-container-highest">
+<img class="w-full h-full object-cover" data-alt="South American football stadium packed with chanting fans, fireworks smoke, vivid grass pitch illuminated by high-intensity broadcast floodlights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWIHHYRZD64mLoSgDVQKYuhiGlqosuZTOKjkvxi9_C74lb_EmWlaFwFg1PmyRjDrAwYF96azuB2ZnpIWni9jvhS9YaMN0LIzLNTMFGqMuNRUnYWUv8GZaC6oMX3Ksz2crovS1gIV9WER87RhHMTPSOOLlzvlPUPj8wjCK2wZNgEyFoCapWEiHIoFVrWyQCtB7GY0lbx3aXOQIxQa--p7zhv0ZZgMd42RIYkCtgpnc"/>
+<div class="absolute top-2 left-2 flex items-center gap-1 bg-surface-dim/80 backdrop-blur-md px-2 py-0.5 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-ping"></span>
+<span class="font-metadata text-metadata text-secondary font-bold tracking-wider">LIVE</span>
+</div>
+<div class="absolute top-2 right-2 bg-surface-container-high/80 backdrop-blur-md px-1.5 py-0.5 rounded text-on-surface font-metadata text-metadata">
+          FHD
+        </div>
+<button aria-label="Favorite channel" class="absolute bottom-2 right-2 w-8 h-8 rounded-full bg-surface-dim/75 backdrop-blur-md flex items-center justify-center text-on-surface-variant hover:text-error transition-colors" onclick="toggleFavorite(this)">
+<span class="material-symbols-outlined text-[18px]" data-fav="false">favorite</span>
+</button>
+</div>
+<div class="p-3 flex flex-col flex-1 justify-between gap-2.5">
+<div>
+<div class="flex items-center justify-between gap-1">
+<h3 class="font-title-md text-title-md text-on-surface truncate">Globo SporTV</h3>
+<div class="flex items-center gap-0.5 shrink-0 text-tertiary">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-metadata text-metadata text-on-surface font-semibold">4.8</span>
+</div>
+</div>
+<p class="font-caption text-caption text-on-surface-variant truncate mt-0.5">Brasileirão Série A Live</p>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-metadata text-metadata text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">visibility</span>
+            61.3k
+          </span>
+<button class="bg-primary-container text-on-primary-container px-3 py-1.5 rounded-lg font-label-lg text-caption flex items-center gap-1 shadow-sm active:opacity-90">
+<span>Watch</span>
+<span class="material-symbols-outlined text-[14px]">play_arrow</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Ambient Guide Prompt at Bottom -->
+<div class="mx-space-md mt-6 p-4 rounded-xl bg-surface-container-low flex items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">calendar_month</span>
+</div>
+<div>
+<h4 class="font-title-md text-title-md text-on-surface">Upcoming Match Schedule</h4>
+<p class="font-caption text-caption text-on-surface-variant">Set reminders for 28 games kicking off today</p>
+</div>
+</div>
+<button class="w-9 h-9 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface hover:bg-surface-bright transition-colors shrink-0">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</div></main></body></html>

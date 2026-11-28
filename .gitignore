@@ -1,0 +1,35 @@
+# Dart / Flutter
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+coverage/
+
+# Testes e artefatos de build
+*.apk
+*.aab
+*.ipa
+*.log
+
+# IDE e editores
+.idea/
+.vscode/
+*.iml
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Segredos e ambientes
+.env
+.env.*
+!.env.example
+
+# Supabase local
+.supabase/
+
+# Gerados pelo importador de catálogo (quando aplicável)
+catalog/generated/tmp/

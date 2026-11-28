@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface-container":"#1e1f25","secondary":"#44ddbc","on-primary-fixed-variant":"#481ac7","surface-tint":"#cabeff","surface-container-high":"#282a2f","on-secondary-container":"#004639","surface-dim":"#111318","surface-container-lowest":"#0c0e13","tertiary-fixed-dim":"#ffb781","on-tertiary-fixed":"#2f1400","on-secondary-fixed":"#002019","secondary-container":"#00be9f","surface":"#111318","on-secondary-fixed-variant":"#005142","primary":"#cabeff","inverse-surface":"#e2e2e9","on-tertiary-container":"#fffaf8","primary-fixed-dim":"#cabeff","on-background":"#e2e2e9","tertiary-container":"#b25d00","error":"#ffb4ab","on-tertiary":"#4e2600","secondary-fixed":"#68fad8","outline":"#938ea1","on-tertiary-fixed-variant":"#6f3800","tertiary-fixed":"#ffdcc4","background":"#111318","surface-container-low":"#1a1b21","inverse-primary":"#603edf","on-surface":"#e2e2e9","on-primary":"#31009a","on-primary-container":"#fffaff","surface-variant":"#33353a","error-container":"#93000a","on-error-container":"#ffdad6","primary-container":"#7657f6","primary-fixed":"#e6deff","inverse-on-surface":"#2e3036","on-error":"#690005","on-primary-fixed":"#1c0062","secondary-fixed-dim":"#44ddbc","tertiary":"#ffb781","surface-bright":"#37393f","outline-variant":"#484555","on-secondary":"#00382d","on-surface-variant":"#c9c4d8","surface-container-highest":"#33353a"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"margin":"1rem","space-md":"1rem","space-xs":"0.25rem","space-xl":"2rem","space-lg":"1.5rem","gutter":"1rem","space-sm":"0.5rem"},fontFamily:{"body-md":["Inter"],"headline-md":["Inter"],"display-lg-mobile":["Inter"],"title-md":["Inter"],"title-lg":["Inter"],"caption":["Inter"],"headline-lg":["Inter"],"body-lg":["Inter"],"metadata":["Inter"],"label-lg":["Inter"],"display-lg":["Inter"]},fontSize:{"body-md":["14px",{lineHeight:"20px",letterSpacing:"0em",fontWeight:"400"}],"headline-md":["20px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"600"}],"display-lg-mobile":["28px",{lineHeight:"34px",letterSpacing:"-0.02em",fontWeight:"700"}],"title-md":["16px",{lineHeight:"22px",letterSpacing:"0em",fontWeight:"600"}],"title-lg":["18px",{lineHeight:"24px",letterSpacing:"-0.005em",fontWeight:"600"}],"caption":["12px",{lineHeight:"16px",letterSpacing:"0.01em",fontWeight:"500"}],"headline-lg":["24px",{lineHeight:"32px",letterSpacing:"-0.015em",fontWeight:"700"}],"body-lg":["16px",{lineHeight:"24px",letterSpacing:"0em",fontWeight:"400"}],"metadata":["11px",{lineHeight:"14px",letterSpacing:"0.02em",fontWeight:"500"}],"label-lg":["14px",{lineHeight:"20px",letterSpacing:"0em",fontWeight:"600"}],"display-lg":["36px",{lineHeight:"44px",letterSpacing:"-0.02em",fontWeight:"700"}]}}}};</script><style>@layer base{html,body{width:100vw;min-height:100vh;margin:0;padding:0;background-color:#111318;}body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style></head><body class="bg-surface text-on-surface font-body-md text-body-md flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-space-md flex items-center justify-between"><div class="flex items-center gap-space-sm min-w-0"><button aria-label="Go back" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container-high transition-colors" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><h1 class="text-title-lg font-title-lg text-on-surface truncate">Email Verification</h1></div><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-safe bg-surface"><div class="flex flex-col w-full px-space-md pb-space-xl">
+<!-- Visual Hero / Ambient Glowing Envelope & Shield Illustration -->
+<div class="relative w-full flex items-center justify-center pt-space-lg pb-space-md">
+<!-- Ambient Radial Glow Backdrops -->
+<div class="absolute w-44 h-44 rounded-full bg-primary-container/20 blur-3xl pointer-events-none -top-2"></div>
+<div class="absolute w-28 h-28 rounded-full bg-secondary/15 blur-2xl pointer-events-none"></div>
+<!-- Tiered Glowing Glass Icon Stack -->
+<div class="relative z-10 w-24 h-24 rounded-2xl bg-surface-container flex items-center justify-center shadow-xl shadow-primary-container/10">
+<!-- Outer Pulsing Halo -->
+<div class="absolute inset-0 rounded-2xl bg-gradient-to-tr from-primary-container/30 to-secondary/20 animate-pulse"></div>
+<!-- Inner Glass Core -->
+<div class="relative w-20 h-20 rounded-xl bg-surface-container-high/90 backdrop-blur-md flex items-center justify-center">
+<!-- Floating Primary Mail Envelope -->
+<span class="material-symbols-outlined text-[42px] text-primary" style="font-variation-settings: 'FILL' 1;">mark_email_unread</span>
+<!-- Floating Overlaid Security Shield Badge -->
+<div class="absolute -bottom-1.5 -right-1.5 w-8 h-8 rounded-full bg-surface-container-lowest flex items-center justify-center shadow-md">
+<div class="w-6 h-6 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[15px] text-on-secondary-container" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Editorial & Copy Intro -->
+<div class="flex flex-col items-center text-center mt-space-sm mb-space-lg px-space-xs">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high mb-space-sm shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-ping"></span>
+<span class="text-caption font-caption text-secondary">Step 2 of 2: Activation</span>
+</div>
+<h2 class="text-display-lg-mobile font-display-lg-mobile text-on-surface tracking-tight mb-space-xs">
+      Verify Your Email
+    </h2>
+<p class="text-body-md font-body-md text-on-surface-variant max-w-xs leading-relaxed">
+      We've sent a 6-digit confirmation code to <span class="text-on-surface font-title-md">elena.rostova@example.com</span>. Enter the code below to activate your AID Play account.
+    </p>
+</div>
+<!-- OTP 6-Digit Interaction Grid -->
+<div class="flex flex-col items-center w-full mb-space-lg">
+<!-- Screen Reader & Real Hidden Focus Target -->
+<input aria-label="6 digit verification code" autocomplete="one-time-code" class="sr-only" id="otp-master-input" inputmode="numeric" maxlength="6" type="text" value="482"/>
+<!-- Visual 6-Slot Boxes -->
+<div class="grid grid-cols-6 gap-2 w-full max-w-sm" id="otp-slots-container" role="presentation">
+<!-- Slot 1 (Filled: 4) -->
+<div class="otp-slot flex flex-col items-center justify-center h-14 rounded-xl bg-surface-container-high transition-all shadow-sm">
+<span class="text-headline-lg font-headline-lg text-on-surface">4</span>
+</div>
+<!-- Slot 2 (Filled: 8) -->
+<div class="otp-slot flex flex-col items-center justify-center h-14 rounded-xl bg-surface-container-high transition-all shadow-sm">
+<span class="text-headline-lg font-headline-lg text-on-surface">8</span>
+</div>
+<!-- Slot 3 (Filled: 2) -->
+<div class="otp-slot flex flex-col items-center justify-center h-14 rounded-xl bg-surface-container-high transition-all shadow-sm">
+<span class="text-headline-lg font-headline-lg text-on-surface">2</span>
+</div>
+<!-- Slot 4 (Active Focused Cursor with purple glow) -->
+<div class="otp-slot relative flex flex-col items-center justify-center h-14 rounded-xl bg-surface-container-highest shadow-[0_0_18px_rgba(118,87,246,0.38)] transition-all">
+<span class="w-0.5 h-6 rounded-full bg-primary-container animate-pulse"></span>
+</div>
+<!-- Slot 5 (Empty Dot) -->
+<div class="otp-slot flex flex-col items-center justify-center h-14 rounded-xl bg-surface-container transition-all">
+<span class="w-2.5 h-2.5 rounded-full bg-surface-bright"></span>
+</div>
+<!-- Slot 6 (Empty Dot) -->
+<div class="otp-slot flex flex-col items-center justify-center h-14 rounded-xl bg-surface-container transition-all">
+<span class="w-2.5 h-2.5 rounded-full bg-surface-bright"></span>
+</div>
+</div>
+<!-- Numerical Keypad Hint / Helper Message -->
+<div class="flex items-center gap-1.5 mt-space-sm text-caption font-caption text-on-surface-variant/80">
+<span class="material-symbols-outlined text-[16px] text-secondary">touch_app</span>
+<span>Tap anywhere on boxes to type or paste</span>
+</div>
+</div>
+<!-- Resend Timer & Dynamic Action Bar -->
+<div class="flex items-center justify-center gap-space-xs py-space-sm px-space-md rounded-xl bg-surface-container mb-space-lg mx-auto w-full max-w-sm">
+<span class="material-symbols-outlined text-[18px] text-primary" id="timer-icon">schedule</span>
+<span class="text-body-md font-body-md text-on-surface-variant flex items-center gap-1" id="countdown-wrapper">
+      Resend code in <span class="text-primary font-title-md" id="countdown-text">00:45</span>
+</span>
+<button class="hidden text-label-lg font-label-lg text-secondary hover:text-secondary-fixed transition-colors underline-offset-4 hover:underline" id="resend-btn" onclick="resetTimer()">
+      Resend now
+    </button>
+</div>
+<!-- Primary Confirmation Action -->
+<div class="w-full flex flex-col items-center gap-space-md">
+<button class="w-full max-w-sm h-12 px-space-lg rounded-xl bg-primary-container text-on-primary-container text-label-lg font-label-lg shadow-lg shadow-primary-container/25 flex items-center justify-center gap-2 active:scale-[0.98] transition-transform" id="verify-cta" type="button">
+<span>Verify Account</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+<!-- Secondary Links Bento Strip -->
+<div class="w-full max-w-sm grid grid-cols-2 gap-space-sm pt-space-xs">
+<!-- Change Email Option -->
+<button class="h-11 px-space-sm rounded-xl bg-surface-container hover:bg-surface-container-high transition-colors flex items-center justify-center gap-1.5 text-on-surface text-label-lg font-label-lg" type="button">
+<span class="material-symbols-outlined text-[18px] text-outline">edit</span>
+<span class="truncate">Change Email</span>
+</button>
+<!-- Contact Support Option -->
+<button class="h-11 px-space-sm rounded-xl bg-surface-container hover:bg-surface-container-high transition-colors flex items-center justify-center gap-1.5 text-on-surface text-label-lg font-label-lg" type="button">
+<span class="material-symbols-outlined text-[18px] text-outline">headset_mic</span>
+<span class="truncate">Support</span>
+</button>
+</div>
+</div>
+<!-- Live Cinematic Streaming Promo Snippet (Moments of Delight: Welcome Preview) -->
+<div class="w-full max-w-sm mx-auto mt-space-xl p-space-md rounded-2xl bg-surface-container-low shadow-sm">
+<div class="flex items-center gap-space-sm">
+<div class="relative w-12 h-12 rounded-lg bg-surface-container-high overflow-hidden shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-[26px] text-secondary">live_tv</span>
+<div class="absolute top-1 right-1 w-2 h-2 rounded-full bg-secondary-container"></div>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="text-caption font-caption text-secondary uppercase tracking-wider">Ready to Stream</span>
+<span class="text-metadata font-metadata px-1.5 py-0.2 rounded bg-surface-container-highest text-outline">4K HDR</span>
+</div>
+<p class="text-title-md font-title-md text-on-surface truncate">UEFA Champions League Live</p>
+<p class="text-caption font-caption text-on-surface-variant truncate">Instant access unlocked after OTP</p>
+</div>
+</div>
+</div>
+<!-- Security & Trust Badge Footer -->
+<div class="flex items-center justify-center gap-2 mt-space-lg text-caption font-caption text-outline">
+<span class="material-symbols-outlined text-[16px] text-secondary">encrypted</span>
+<span class="text-center">Secure encrypted verification powered by AID Tecnologia</span>
+</div>
+</div>
+<script>
+  (function () {
+    const input = document.getElementById('otp-master-input');
+    const container = document.getElementById('otp-slots-container');
+    const countdownText = document.getElementById('countdown-text');
+    const countdownWrapper = document.getElementById('countdown-wrapper');
+    const resendBtn = document.getElementById('resend-btn');
+    const timerIcon = document.getElementById('timer-icon');
+    const verifyCta = document.getElementById('verify-cta');
+
+    // Focus input on slot container click
+    if (container && input) {
+      container.addEventListener('click', () => {
+        input.focus();
+      });
+    }
+
+    // Interactive Slot Rendering on typing
+    function updateSlots(val) {
+      const slots = container.querySelectorAll('.otp-slot');
+      for (let i = 0; i < slots.length; i++) {
+        const slot = slots[i];
+        slot.className = 'otp-slot flex flex-col items-center justify-center h-14 rounded-xl transition-all shadow-sm';
+        slot.innerHTML = '';
+
+        if (i < val.length) {
+          slot.classList.add('bg-surface-container-high');
+          const span = document.createElement('span');
+          span.className = 'text-headline-lg font-headline-lg text-on-surface';
+          span.textContent = val[i];
+          slot.appendChild(span);
+        } else if (i === val.length) {
+          slot.classList.add('bg-surface-container-highest', 'shadow-[0_0_18px_rgba(118,87,246,0.38)]');
+          const cursor = document.createElement('span');
+          cursor.className = 'w-0.5 h-6 rounded-full bg-primary-container animate-pulse';
+          slot.appendChild(cursor);
+        } else {
+          slot.classList.add('bg-surface-container');
+          const dot = document.createElement('span');
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-surface-bright';
+          slot.appendChild(dot);
+        }
+      }
+
+      if (verifyCta) {
+        if (val.length === 6) {
+          verifyCta.classList.add('animate-bounce');
+        } else {
+          verifyCta.classList.remove('animate-bounce');
+        }
+      }
+    }
+
+    if (input) {
+      input.addEventListener('input', (e) => {
+        const clean = e.target.value.replace(/\D/g, '').slice(0, 6);
+        e.target.value = clean;
+        updateSlots(clean);
+      });
+    }
+
+    // Countdown Timer logic
+    let remaining = 45;
+    let timerInterval = null;
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        remaining--;
+        if (remaining <= 0) {
+          clearInterval(timerInterval);
+          if (countdownWrapper && resendBtn && timerIcon) {
+            countdownWrapper.classList.add('hidden');
+            resendBtn.classList.remove('hidden');
+            timerIcon.textContent = 'restart_alt';
+          }
+        } else {
+          const formatted = '00:' + (remaining < 10 ? '0' : '') + remaining;
+          if (countdownText) countdownText.textContent = formatted;
+        }
+      }, 1000);
+    }
+
+    window.resetTimer = function () {
+      remaining = 45;
+      if (countdownWrapper && resendBtn && timerIcon && countdownText) {
+        countdownText.textContent = '00:45';
+        countdownWrapper.classList.remove('hidden');
+        resendBtn.classList.add('hidden');
+        timerIcon.textContent = 'schedule';
+      }
+      startTimer();
+    };
+
+    startTimer();
+  })();
+</script></main></body></html>

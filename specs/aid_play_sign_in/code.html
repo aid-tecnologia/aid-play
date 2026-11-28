@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;font-family:'Inter',sans-serif;background-color:#111318;color:#e2e2e9;min-height:max(884px,100dvh);}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"tertiary-container":"#b25d00","secondary":"#44ddbc","secondary-fixed":"#68fad8","on-primary-fixed-variant":"#481ac7","surface-container-low":"#1a1b21","tertiary-fixed-dim":"#ffb781","on-tertiary":"#4e2600","on-surface":"#e2e2e9","surface":"#111318","surface-container-highest":"#33353a","surface-dim":"#111318","background":"#111318","on-error":"#690005","tertiary-fixed":"#ffdcc4","surface-container-high":"#282a2f","secondary-fixed-dim":"#44ddbc","on-secondary":"#00382d","outline":"#938ea1","on-primary-container":"#fffaff","surface-variant":"#33353a","primary-container":"#7657f6","tertiary":"#ffb781","inverse-on-surface":"#2e3036","on-error-container":"#ffdad6","on-secondary-fixed-variant":"#005142","primary-fixed-dim":"#cabeff","inverse-primary":"#603edf","on-primary":"#31009a","on-tertiary-fixed":"#2f1400","on-background":"#e2e2e9","on-secondary-fixed":"#002019","primary":"#cabeff","on-tertiary-container":"#fffaf8","outline-variant":"#484555","primary-fixed":"#e6deff","surface-tint":"#cabeff","error":"#ffb4ab","inverse-surface":"#e2e2e9","on-surface-variant":"#c9c4d8","on-primary-fixed":"#1c0062","error-container":"#93000a","secondary-container":"#00be9f","on-secondary-container":"#004639","on-tertiary-fixed-variant":"#6f3800","surface-bright":"#37393f","surface-container-lowest":"#0c0e13","surface-container":"#1e1f25"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"margin":"1rem","space-xl":"2rem","space-xs":"0.25rem","space-md":"1rem","gutter":"1rem","space-sm":"0.5rem","space-lg":"1.5rem"},"fontFamily":{"headline-md":["Inter"],"title-md":["Inter"],"body-md":["Inter"],"title-lg":["Inter"],"body-lg":["Inter"],"headline-lg":["Inter"],"metadata":["Inter"],"display-lg":["Inter"],"caption":["Inter"],"display-lg-mobile":["Inter"],"label-lg":["Inter"]},"fontSize":{"headline-md":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"title-md":["16px",{"lineHeight":"22px","letterSpacing":"0em","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"400"}],"title-lg":["18px",{"lineHeight":"24px","letterSpacing":"-0.005em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"400"}],"headline-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"700"}],"metadata":["11px",{"lineHeight":"14px","letterSpacing":"0.02em","fontWeight":"500"}],"display-lg":["36px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"700"}],"caption":["12px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"500"}],"display-lg-mobile":["28px",{"lineHeight":"34px","letterSpacing":"-0.02em","fontWeight":"700"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}]}}}};</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><button aria-label="Back" class="w-11 h-11 flex items-center justify-center rounded-xl text-on-surface hover:bg-surface-container-high active:scale-95 transition-all shrink-0" onclick="history.back()"><span class="material-symbols-outlined text-[22px]">arrow_back_ios_new</span></button><img alt="AID Play Logo" class="h-8 w-auto object-contain shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpE7SnFotSTMNQ7xPGQ9c6DMlSUCAXbgji3J2GOMqIJOOOH2oLkVahph_vg5XY-Vj1c8_ZLOxuaHeDt-FaKEhSOQ3npMV4kiDYLpTcZyy6zEtuZ37Llp5cN-t6JMqHFzkYEVLgXGT46TQnKaKwD0NxChTsE4sOTSTkuIjxX7bD-tzjVy5C-R2wlA6XW2mS-mr3lvAtelrndMVOeG9NKtAqETPd9nNPfF-Mp9HTgEk"/><h1 class="font-title-lg text-title-lg text-on-surface truncate">Aid Play — Sign In</h1></div><div class="flex items-center gap-space-xs shrink-0"><a aria-label="Help &amp; Support" class="w-11 h-11 flex items-center justify-center rounded-xl text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" href="#"><span class="material-symbols-outlined text-[22px]">help_outline</span></a></div></div></header><main class="flex flex-col relative w-full pt-16 pb-safe px-margin bg-surface flex-1"><div class="flex flex-col w-full pb-space-xl">
+<!-- Top Utility Bar: Skip Action -->
+<div class="flex items-center justify-between py-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="inline-flex w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-metadata text-metadata text-secondary tracking-wide uppercase">Streaming Node Ready</span>
+</div>
+<a class="font-label-lg text-label-lg text-primary hover:text-primary-fixed transition-colors py-1 px-2.5 rounded-full bg-surface-container-high/60 active:scale-95 duration-150" href="#">
+      Skip for now
+    </a>
+</div>
+<!-- Brand Visual & Welcoming Header -->
+<div class="flex flex-col items-center text-center mt-space-md mb-space-lg relative">
+<!-- Ambient Neon Flare behind Emblem -->
+<div class="absolute -top-6 w-36 h-36 bg-primary-container/25 rounded-full blur-2xl pointer-events-none"></div>
+<div class="absolute -top-2 w-20 h-20 bg-secondary/15 rounded-full blur-xl pointer-events-none"></div>
+<!-- Emblem Container with Layered Glass Effect -->
+<div class="relative w-16 h-16 rounded-2xl bg-gradient-to-tr from-surface-container-lowest via-surface-container to-surface-container-high p-0.5 shadow-xl flex items-center justify-center mb-space-md">
+<div class="w-full h-full rounded-[14px] bg-surface-container flex items-center justify-center relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-primary-container/30 to-transparent"></div>
+<span class="material-symbols-outlined text-[32px] text-primary relative z-10" style="font-variation-settings: 'FILL' 1;">
+          smart_display
+        </span>
+<div class="absolute bottom-1 right-1 w-2.5 h-2.5 rounded-full bg-secondary shadow-[0_0_8px_#44ddbc]"></div>
+</div>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-space-xs">
+      Welcome Back
+    </h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xs leading-relaxed">
+      Sign in to sync your favorite channels, custom playlists, and community ratings across all your devices.
+    </p>
+</div>
+<!-- Value Proposition Micro-Card -->
+<div class="flex items-center gap-space-sm p-space-sm rounded-xl bg-surface-container-low shadow-sm mb-space-lg">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0 text-secondary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">
+        cloud_sync
+      </span>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-on-surface truncate">AID Cloud Sync</span>
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+</div>
+<p class="font-caption text-caption text-on-surface-variant truncate">
+        Instant backup ready for 12+ live sports &amp; cinema feeds
+      </p>
+</div>
+</div>
+<!-- Input Form Container -->
+<form class="flex flex-col gap-space-md" id="signInForm" onsubmit="event.preventDefault();">
+<!-- Email Field -->
+<div class="flex flex-col gap-1.5">
+<label class="font-caption text-caption text-on-surface-variant px-1" for="emailInput">
+        Email Address
+      </label>
+<div class="relative flex items-center rounded-xl bg-surface-container-low focus-within:bg-surface-container transition-all shadow-sm">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] ml-space-md shrink-0 pointer-events-none">
+          alternate_email
+        </span>
+<input autocomplete="email" class="w-full h-12 bg-transparent text-on-surface font-body-md text-body-md px-space-sm outline-none placeholder:text-outline" id="emailInput" placeholder="name@example.com" required="" type="email" value="alex.rivera@aidplay.tv"/>
+<div class="mr-space-md shrink-0 text-secondary flex items-center">
+<span class="material-symbols-outlined text-[18px]">
+            check_circle
+          </span>
+</div>
+</div>
+</div>
+<!-- Password Field -->
+<div class="flex flex-col gap-1.5">
+<label class="font-caption text-caption text-on-surface-variant px-1" for="passwordInput">
+        Password
+      </label>
+<div class="relative flex items-center rounded-xl bg-surface-container-low focus-within:bg-surface-container transition-all shadow-sm">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] ml-space-md shrink-0 pointer-events-none">
+          lock_open
+        </span>
+<input autocomplete="current-password" class="w-full h-12 bg-transparent text-on-surface font-body-md text-body-md px-space-sm outline-none placeholder:text-outline" id="passwordInput" placeholder="Enter your password" required="" type="password" value="CinematicStream2025"/>
+<button aria-label="Toggle password visibility" class="mr-space-sm p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" id="togglePasswordBtn" type="button">
+<span class="material-symbols-outlined text-[20px]" id="pwdEyeIcon">
+            visibility
+          </span>
+</button>
+</div>
+</div>
+<!-- Preferences & Assistance Row -->
+<div class="flex items-center justify-between pt-1">
+<label class="flex items-center gap-space-sm cursor-pointer select-none group">
+<div class="relative flex items-center">
+<input checked="" class="peer sr-only" id="rememberDevice" type="checkbox"/>
+<div class="w-5 h-5 rounded-lg bg-surface-container-low peer-checked:bg-primary-container transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-on-primary-container scale-0 peer-checked:scale-100 transition-transform">
+              check
+            </span>
+</div>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant group-hover:text-on-surface transition-colors">
+          Remember device
+        </span>
+</label>
+<a class="font-label-lg text-label-lg text-primary hover:text-primary-fixed transition-colors" href="#">
+        Forgot password?
+      </a>
+</div>
+<!-- Main Submit Action -->
+<button class="mt-space-sm w-full h-12 rounded-xl bg-primary-container hover:bg-primary active:scale-[0.98] text-on-primary-container font-label-lg text-label-lg shadow-lg shadow-primary-container/20 flex items-center justify-center gap-space-xs transition-all duration-150" id="submitButton" type="submit">
+<span>Sign In to AID Play</span>
+<span class="material-symbols-outlined text-[20px]">
+        login
+      </span>
+</button>
+</form>
+<!-- Social & Cross-Platform Divider -->
+<div class="relative flex items-center justify-center my-space-lg">
+<div class="w-full h-px bg-surface-container-highest"></div>
+<span class="absolute px-space-md bg-surface font-caption text-caption text-on-surface-variant">
+      Or continue with
+    </span>
+</div>
+<!-- Social & TV Auth Matrix -->
+<div class="grid grid-cols-3 gap-space-sm">
+<!-- Google Auth Button -->
+<button class="flex flex-col items-center justify-center py-2.5 px-space-xs rounded-xl bg-surface-container-low hover:bg-surface-container active:scale-95 transition-all text-on-surface shadow-sm group" type="button">
+<svg class="w-5 h-5 mb-1" viewbox="0 0 24 24">
+<path d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.9C6.2 7.3 8.9 5 12 5z" fill="#EA4335"></path>
+<path d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.7l3.7 2.9c2.2-2 3.7-5 3.7-8.8z" fill="#4285F4"></path>
+<path d="M5.3 14.7c-.2-.7-.4-1.5-.4-2.4s.2-1.7.4-2.4L1.6 7c-.8 1.6-1.2 3.4-1.2 5.3s.4 3.7 1.2 5.3l3.7-2.9z" fill="#FBBC05"></path>
+<path d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5.1L1.6 16.1C3.5 20.1 7.4 23 12 23z" fill="#34A853"></path>
+</svg>
+<span class="font-metadata text-metadata text-on-surface-variant group-hover:text-on-surface">Google</span>
+</button>
+<!-- Apple Auth Button -->
+<button class="flex flex-col items-center justify-center py-2.5 px-space-xs rounded-xl bg-surface-container-low hover:bg-surface-container active:scale-95 transition-all text-on-surface shadow-sm group" type="button">
+<svg class="w-5 h-5 mb-1 fill-current text-on-surface" viewbox="0 0 170 170">
+<path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.69-3.04-7.6-7.85-11.75-14.44-6.41-10.23-11.45-22.18-15.11-35.86-3.66-13.68-5.49-26.17-5.49-37.47 0-14.28 3.52-26.04 10.57-35.29 7.05-9.24 15.93-13.98 26.64-14.2 4.35 0 9.4 1.18 15.15 3.53 5.75 2.36 9.4 3.58 10.96 3.58 1.34 0 5.23-1.32 11.66-3.95 6.43-2.63 11.96-3.77 16.58-3.41 12.56.88 22.36 5.56 29.39 14.04-10.93 6.64-16.28 15.95-16.06 27.93.22 9.58 3.91 17.58 11.08 24 7.17 6.42 15.54 10.12 25.11 11.11-2.24 7.21-5.17 14.54-8.8 21.99zM119.22 33.15c0-7.39 2.68-14.48 8.04-21.28 5.36-6.79 12.01-11.13 19.95-13 1.12 7.73-.89 14.93-6.03 21.58-5.14 6.66-11.8 11.03-19.98 13.12-.56-.14-.99-.21-1.3-.21-.45-.07-.68-.14-.68-.21z"></path>
+</svg>
+<span class="font-metadata text-metadata text-on-surface-variant group-hover:text-on-surface">Apple</span>
+</button>
+<!-- TV Code Pairing -->
+<button class="flex flex-col items-center justify-center py-2.5 px-space-xs rounded-xl bg-surface-container-low hover:bg-surface-container active:scale-95 transition-all text-on-surface shadow-sm group" onclick="alert('Open AID Play on your TV screen and select \'Pair with Phone\' to scan your instant pairing code.')" type="button">
+<span class="material-symbols-outlined text-[22px] mb-1 text-primary-fixed-dim">
+        qr_code_scanner
+      </span>
+<span class="font-metadata text-metadata text-on-surface-variant group-hover:text-on-surface">TV Code</span>
+</button>
+</div>
+<!-- Guest / Anonymous Browsing Feature Card -->
+<div class="mt-space-lg p-space-md rounded-2xl bg-gradient-to-r from-surface-container-low via-surface-container to-surface-container-low shadow-sm flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-xl bg-surface-container-highest flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px] text-secondary">
+          live_tv
+        </span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface truncate">Browse as Guest</span>
+<span class="font-caption text-caption text-on-surface-variant truncate">
+          Instant access to unencrypted broadcast channels
+        </span>
+</div>
+</div>
+<button class="shrink-0 px-3.5 py-2 rounded-xl bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-lg text-label-lg active:scale-95 transition-all" type="button">
+      Explore
+    </button>
+</div>
+<!-- Sign Up Redirection & Trust Badge -->
+<div class="mt-space-xl flex flex-col items-center gap-space-md text-center">
+<div class="flex items-center justify-center gap-1.5 font-body-md text-body-md text-on-surface-variant">
+<span>Don't have an account?</span>
+<a class="font-label-lg text-label-lg text-primary hover:text-primary-fixed underline transition-colors" href="#">
+        Sign Up
+      </a>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low/70">
+<span class="material-symbols-outlined text-[14px] text-secondary">
+        verified_user
+      </span>
+<span class="font-metadata text-metadata text-on-surface-variant">
+        Protected by AID Tecnologia Security &amp; Privacy Protocol
+      </span>
+</div>
+</div>
+</div>
+<script>
+  // Micro-interaction: Toggle Password Visibility
+  const toggleBtn = document.getElementById('togglePasswordBtn');
+  const pwdInput = document.getElementById('passwordInput');
+  const eyeIcon = document.getElementById('pwdEyeIcon');
+
+  if (toggleBtn && pwdInput && eyeIcon) {
+    toggleBtn.addEventListener('click', () => {
+      const isPassword = pwdInput.type === 'password';
+      pwdInput.type = isPassword ? 'text' : 'password';
+      eyeIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+    });
+  }
+
+  // Micro-interaction: Submission feedback
+  const signInForm = document.getElementById('signInForm');
+  const submitButton = document.getElementById('submitButton');
+
+  if (signInForm && submitButton) {
+    signInForm.addEventListener('submit', () => {
+      const originalContent = submitButton.innerHTML;
+      submitButton.disabled = true;
+      submitButton.innerHTML = `
+        <span class="inline-block w-4 h-4 border-2 border-on-primary-container border-t-transparent rounded-full animate-spin"></span>
+        <span class="ml-2 font-label-lg text-label-lg">Authorizing Stream Profile...</span>
+      `;
+      setTimeout(() => {
+        submitButton.innerHTML = `
+          <span class="material-symbols-outlined text-[20px]">check</span>
+          <span class="ml-1 font-label-lg text-label-lg">Connected</span>
+        `;
+        setTimeout(() => {
+          submitButton.disabled = false;
+          submitButton.innerHTML = originalContent;
+        }, 1200);
+      }, 1000);
+    });
+  }
+</script></main></body></html>
