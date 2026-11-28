@@ -1,0 +1,86 @@
+# AID Play
+
+Aplicativo de **televisão ao vivo pela internet (IPTV)** da **AID Tecnologia**. O produto permite descobrir canais por país, idioma e categoria, assistir a transmissões HLS, favoritar canais, avaliar emissoras e compartilhar comentários.
+
+> **Status:** fase de planejamento e design. Este repositório contém o plano de implementação, o sistema de design e os protótipos de tela. O código do aplicativo Flutter será criado na Fase 0 do plano.
+
+## Visão geral
+
+- **Catálogo** alimentado pelo [IPTV-org](https://github.com/iptv-org/iptv), publicado como JSON versionado e independente dos dados comunitários.
+- **Player HLS** com tela cheia, fontes alternativas e fallback automático. O aplicativo não hospeda nem retransmite vídeos.
+- **Uso livre sem cadastro** para assistir, favoritar e consultar histórico localmente.
+- **Conta opcional** (Supabase Auth) para sincronizar favoritos/histórico, avaliar, comentar e criar listas.
+- **Comunidade moderada** com denúncias, regra automática de ocultação e revisão administrativa.
+
+### Stack planejada
+
+| Camada | Tecnologia |
+|---|---|
+| Aplicativo | Flutter + Dart |
+| Estado / navegação | Riverpod / GoRouter |
+| Player | `video_player` (ExoPlayer/AVPlayer) atrás de `VideoPlayerPort` |
+| Persistência local | SQLite |
+| Backend | Supabase (Postgres, Auth, RLS, Edge Functions) |
+| Catálogo | IPTV-org → GitHub Actions → `manifest.json` + chunks |
+| CI | `flutter analyze`, `dart format`, `flutter test` |
+
+## Documentação
+
+| Documento | Conteúdo |
+|---|---|
+| [Plano de implementação](implementation-plan.md) | Escopo, arquitetura, banco de dados, telas, 9 fases com matrizes de atividades/validação/entregável e critérios do MVP |
+| [Design system](specs/aid_play/DESIGN.md) | Cores, tipografia, espaçamento, componentes e adaptação responsiva |
+| [Decisões arquiteturais](docs/architecture/decisions/README.md) | ADRs 001–009 (IDs de canal, catálogo, sincronização, moderação, player, i18n, telemetria, conformidade e identidade visual) |
+
+## Protótipos de tela
+
+Cada pasta contém `code.html` (protótipo navegável em Tailwind CSS) e `screen.png` (prévia). Abra o `code.html` no navegador — ele usa CDN do Tailwind e Google Fonts, portanto requer internet.
+
+**Primeiros passos**
+- [Splash screen](specs/aid_play_splash_screen/code.html)
+- [Onboarding](specs/aid_play_onboarding/code.html)
+- [Entrar](specs/aid_play_sign_in/code.html)
+- [Cadastro](specs/aid_play_sign_up_register/code.html)
+- [Esqueci a senha](specs/aid_play_forgot_password/code.html)
+- [Verificação de e-mail](specs/aid_play_email_verification/code.html)
+
+**Descoberta**
+- [Início](specs/aid_play_home/code.html)
+- [Explorar / buscar](specs/aid_play_explore/code.html)
+- [Detalhes da categoria](specs/aid_play_category_details/code.html)
+- [Detalhes do canal](specs/aid_play_channel_details/code.html)
+
+**Reprodução e comunidade**
+- [Player ao vivo](specs/aid_play_live_player/code.html)
+- [Avaliar e comentar](specs/aid_play_rate_review_modal/code.html)
+- [Avaliações e comentários](specs/aid_play_ratings_reviews/code.html)
+- [Histórico](specs/aid_play_history/code.html)
+
+**Conta**
+- [Perfil](specs/aid_play_profile/code.html)
+- [Configurações](specs/aid_play_settings/code.html)
+
+## Estrutura do repositório
+
+```text
+aid-play/
+├── README.md
+├── implementation-plan.md
+├── docs/
+│   └── architecture/
+│       └── decisions/        # ADRs 001–009
+├── specs/
+│   ├── aid_play/DESIGN.md
+│   └── aid_play_*/           # code.html + screen.png
+└── .github/
+```
+
+A estrutura planejada para a implementação (`app/`, `catalog/`, `supabase/`, `docs/product/`) está descrita na seção 9 do [plano de implementação](implementation-plan.md).
+
+## Como contribuir
+
+1. Leia o plano, o design system e os ADRs antes de propor mudanças.
+2. Cada atividade do plano define uma **validação objetiva** e um **entregável** — uma atividade só é concluída quando ambos são aceitos.
+3. Decisões arquiteturais devem ser registradas como um novo ADR, nunca apenas em conversas.
+4. Use os tokens do `DESIGN.md` como única fonte de cores, tipografia e espaçamento.
+5. Abra uma issue para discutir mudanças de escopo e envie pull requests com a validação correspondente executada.
