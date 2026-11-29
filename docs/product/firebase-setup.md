@@ -1,39 +1,54 @@
 # Configuração do Firebase (Fase 0)
 
-O aplicativo usa **Firebase Crashlytics + Analytics** conforme ADR-007. O código de inicialização já está em `app/lib/core/telemetry/app_telemetry.dart` e degrada gracefully quando o Firebase não está configurado.
+O aplicativo usa **Firebase Crashlytics + Analytics** (ADR-007). O código de inicialização já está em `app/lib/core/telemetry/app_telemetry.dart` e degrada sem quebrar o app enquanto o Firebase não estiver configurado.
 
-## Pendência
+## 1. Onde colocar o `google-services.json`
 
-Para ativar a telemetria no Android são necessários artefatos do projeto Firebase, que não são versionados:
+Como o app tem dois flavors com `applicationId` diferentes, o mais seguro é um arquivo por flavor:
 
-1. `app/android/app/google-services.json` — baixado em *Firebase Console → Configurações do projeto → Seus apps → Android*.
-2. `app/lib/firebase_options.dart` — gerado pelo FlutterFire CLI:
+```text
+app/android/app/src/dev/google-services.json   → com.aidtecnologia.aid_play.dev
+app/android/app/src/prod/google-services.json  → com.aidtecnologia.aid_play
+```
+
+Também funciona um único arquivo em `app/android/app/google-services.json`, desde que ele contenha um `client` para cada um dos dois package names acima.
+
+### Como obter no Firebase Console
+
+1. Crie/selecione o projeto em <https://console.firebase.google.com>.
+2. **Project Settings → Your apps → Android → Register app**.
+3. Registre **os dois** packages:
+   - `com.aidtecnologia.aid_play.dev` (desenvolvimento)
+   - `com.aidtecnologia.aid_play` (produção)
+4. Baixe o `google-services.json` gerado e coloque nos caminhos indicados acima.
+
+O arquivo não contém segredo — é configuração pública do Firebase — e pode ser versionado. Se preferir não versionar, adicione `google-services.json` ao `.gitignore`.
+
+## 2. Aplicar o plugin Gradle
+
+Em `app/android/settings.gradle.kts`, dentro de `plugins { ... }`:
+
+```kotlin
+id("com.google.gms.google-services") version "4.4.2" apply false
+```
+
+Em `app/android/app/build.gradle.kts`, no bloco `plugins { ... }`:
+
+```kotlin
+id("com.google.gms.google-services")
+```
+
+## 3. Inicialização no Dart
+
+Para Android, **`Firebase.initializeApp()` sem argumentos já funciona**: o plugin lê as opções do `google-services.json`. Não é obrigatório gerar `firebase_options.dart` neste momento.
+
+Se depois você adicionar iOS/Web, aí sim execute:
 
 ```bash
-flutterfire configure --project=<id-do-projeto-firebase> --platforms=android
+flutterfire configure --project=<id-do-projeto-firebase> --platforms=android,ios
 ```
 
-3. Aplicar o plugin Gradle do Google Services em `app/android/app/build.gradle.kts`:
-
-```kotlin
-plugins {
-    id("com.android.application")
-    id("dev.flutter.flutter-gradle-plugin")
-    id("com.google.gms.google-services")
-}
-```
-
-e adicionar o classpath em `app/android/build.gradle.kts`:
-
-```kotlin
-buildscript {
-    dependencies {
-        classpath("com.google.gms:google-services:4.4.2")
-    }
-}
-```
-
-4. Ajustar `bootstrap.dart` para passar as opções geradas:
+e troque em `app/lib/bootstrap.dart`:
 
 ```dart
 await Firebase.initializeApp(
@@ -41,6 +56,14 @@ await Firebase.initializeApp(
 );
 ```
 
-## Privacidade
+## 4. Validação
 
-Nenhum evento de Analytics contém PII, e-mail ou `user_id`. Apenas identificadores públicos de canal e métricas agregadas de reprodução, conforme ADR-007.
+```bash
+cd app
+flutter clean
+flutter pub get
+flutter run --flavor dev -t lib/main_dev.dart \
+  --dart-define-from-file=env.dev.json
+```
+
+Nos logs, a mensagem `Firebase indisponível; telemetria desativada` deve desaparecer. O aviso `Missing google_app_id` do Analytics também deve sumir, e os crashes passam a aparecer no painel do Crashlytics.
