@@ -15,7 +15,7 @@ final popularChannelIdsProvider = FutureProvider<List<String>>((ref) async {
       'get_popular_channels',
       params: {'p_limit': 30},
     );
-    return rows
+    return (rows as List<dynamic>)
         .map((row) => (row as Map<String, dynamic>)['channel_id'] as String)
         .toList();
   } catch (_) {
@@ -31,7 +31,7 @@ final topRatedChannelIdsProvider = FutureProvider<List<String>>((ref) async {
       'get_top_rated_channels',
       params: {'p_limit': 30},
     );
-    return rows
+    return (rows as List<dynamic>)
         .map((row) => (row as Map<String, dynamic>)['channel_id'] as String)
         .toList();
   } catch (_) {

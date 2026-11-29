@@ -35,6 +35,12 @@ Todas as telas do AID Play devem ser conferidas contra o protótipo corresponden
 | `aid_play_profile` | `ProfileScreen` | 4/5 | ✅/⚠️ | Avatar, contadores reais, seções e atalhos. Avaliações e conta entram na F5 |
 | `aid_play_settings` | `SettingsScreen` | 4 | ✅/⚠️ | Preferências locais persistentes e reconciliação manual. Conta/assinatura entram na F5 |
 
+### Spec adicional criada na Fase 6
+
+| Spec | Tela | Situação |
+|---|---|---|
+| `aid_play_create_list` | `CreateListSheet` + `ListsScreen` | ✅ protótipo em `specs/aid_play_create_list/code.html`, validado no aparelho |
+
 ## Checklist por tela (copiar para a validação da atividade)
 
 - [ ] Header/AppBar com os mesmos elementos do protótipo (logo, título, ações, avatar)

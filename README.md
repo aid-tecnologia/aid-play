@@ -2,7 +2,7 @@
 
 Aplicativo de **televisão ao vivo pela internet (IPTV)** da **AID Tecnologia**. O produto permite descobrir canais por país, idioma e categoria, assistir a transmissões HLS, favoritar canais, avaliar emissoras e compartilhar comentários.
 
-> **Status:** **Fases 0 a 5 validadas**. App com autenticação Supabase, favoritos/histórico sincronizados, avaliações, comentários e denúncias funcionando ponta a ponta. Próxima etapa: Fase 6 (descoberta e recursos sociais).
+> **Status:** **Fases 0 a 6 validadas**. App com autenticação, sincronização, avaliações, comentários, denúncias, rankings agregados, listas personalizadas, ordenação e moderação automática. Fase 7 (qualidade/disponibilidade) é a próxima.
 
 ## Visão geral
 

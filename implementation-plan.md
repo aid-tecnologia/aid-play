@@ -500,6 +500,8 @@ Objetivo: melhorar a experiência de descoberta.
 
 **Entregável consolidado da Fase 6:** experiência comunitária completa.
 
+> **Fase 6 validada em 29/11/2026:** 80 testes Dart aprovados (10 novos de listas); `flutter analyze` sem issues; build APK dev aprovado. Migration `0002_discovery.sql` aplicada. RPCs validadas via REST: `get_top_rated_channels` retornou RedeGlobo.br (5,0) e Globo.br (4,0); `get_popular_channels` retornou Globo.br (3 reproduções) e RedeGlobo.br (1). No aparelho: seção "Canais mais bem avaliados" exibiu canais vindos da RPC; telas "Minhas listas" e "Criar lista" funcionais (lista pública e privada criadas no app); ordenação A–Z/populares/avaliados no Explorar; botão "Adicionar à lista" e "Canais similares" nos detalhes. **Moderação:** 3 denúncias de usuários distintos ocultaram automaticamente um comentário e gravaram no `moderation_log`; `set_comment_status` negou acesso a não-admin (403). Reversão por administrador ainda não validada — requer promover um usuário de teste a `role='admin'`.
+
 ## Fase 7 — Qualidade e disponibilidade
 
 Objetivo: melhorar a confiabilidade.

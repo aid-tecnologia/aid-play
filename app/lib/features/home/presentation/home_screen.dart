@@ -26,13 +26,6 @@ class HomeScreen extends ConsumerWidget {
       AsyncData(:final value) => value,
       _ => const <String>[],
     };
-    final topPage = ref.watch(
-      catalogPageProvider(const CatalogQuery(limit: 100)),
-    );
-    final topChannels = switch (topPage) {
-      AsyncData(:final value) => value.items,
-      _ => const <CatalogChannel>[],
-    };
 
     return Scaffold(
       appBar: AppBar(
@@ -204,18 +197,8 @@ class HomeScreen extends ConsumerWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                       itemCount: topRated.take(8).length,
                       separatorBuilder: (_, _) => const SizedBox(width: 12),
-                      itemBuilder: (_, index) {
-                        final id = topRated[index];
-                        final channel = topChannels
-                            .where((item) => item.id == id)
-                            .toList();
-                        if (channel.isEmpty) return const SizedBox.shrink();
-                        return ChannelCard(
-                          channel: channel.first,
-                          width: 280,
-                          onTap: () => context.push('/channel/$id'),
-                        );
-                      },
+                      itemBuilder: (_, index) =>
+                          _TopRatedCard(channelId: topRated[index]),
                     ),
                   ),
               ],
@@ -224,5 +207,30 @@ class HomeScreen extends ConsumerWidget {
         },
       ),
     );
+  }
+}
+
+class _TopRatedCard extends ConsumerWidget {
+  const _TopRatedCard({required this.channelId});
+
+  final String channelId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final channel = ref.watch(channelDetailsProvider(channelId));
+    return switch (channel) {
+      AsyncData(:final value) when value != null => SizedBox(
+        width: 280,
+        child: ChannelCard(
+          channel: value,
+          width: 280,
+          onTap: () => context.push('/channel/$channelId'),
+        ),
+      ),
+      _ => const SizedBox(
+        width: 280,
+        child: Center(child: CircularProgressIndicator()),
+      ),
+    };
   }
 }
