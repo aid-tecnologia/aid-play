@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "304741695233",
+    "project_id": "aid-play",
+    "storage_bucket": "aid-play.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:304741695233:android:a62374f2c456b7d2a6a500",
+        "android_client_info": {
+          "package_name": "com.aidtecnologia.aid_play"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAKN5mVpgQSX8aoCaazX0XbU5CivGSUqUo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:304741695233:android:a62374f2c456b7d2a6a500",
+        "android_client_info": {
+          "package_name": "com.aidtecnologia.aid_play.dev"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAKN5mVpgQSX8aoCaazX0XbU5CivGSUqUo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

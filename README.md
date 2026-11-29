@@ -2,7 +2,7 @@
 
 Aplicativo de **televisão ao vivo pela internet (IPTV)** da **AID Tecnologia**. O produto permite descobrir canais por país, idioma e categoria, assistir a transmissões HLS, favoritar canais, avaliar emissoras e compartilhar comentários.
 
-> **Status:** **Fases 0 e 1 validadas**. O app Flutter em `app/` possui tema, flavors, CI, telemetria e catálogo IPTV-org com cache SQLite, paginação e filtros. Faltam apenas os artefatos do Firebase para ativar a telemetria. Próxima etapa: Fase 2 (interface e navegação).
+> **Status:** **Fases 0 e 1 validadas**. O app Flutter em `app/` possui tema, flavors, CI, telemetria Firebase ativa e catálogo IPTV-org com cache SQLite, paginação e filtros. Próxima etapa: Fase 2 (interface e navegação).
 
 ## Visão geral
 
@@ -84,7 +84,7 @@ A estrutura planejada para a implementação (`app/`, `catalog/`, `supabase/`, `
 
 Consulte [ambientes e comandos](docs/product/environment.md) para executar os flavors `dev`/`prod` e compilar APK/AAB. As credenciais do Supabase são passadas por `--dart-define-from-file` a partir de `app/env.dev.json` (modelo em `app/env.example.json`, ignorado pelo Git).
 
-A telemetria usa Firebase; a ativação no Android depende de `google-services.json` e `firebase_options.dart`, conforme [firebase-setup.md](docs/product/firebase-setup.md). Sem esses artefatos o aplicativo continua funcionando e a telemetria é desativada.
+A telemetria usa **Firebase Crashlytics + Analytics**, já ativada com `app/android/app/google-services.json` e o plugin Gradle do Google Services — veja [firebase-setup.md](docs/product/firebase-setup.md). `firebase_options.dart` só será necessário se iOS/Web entrarem no escopo.
 
 ## Como contribuir
 

@@ -4,14 +4,18 @@ O aplicativo usa **Firebase Crashlytics + Analytics** (ADR-007). O código de in
 
 ## 1. Onde colocar o `google-services.json`
 
-Como o app tem dois flavors com `applicationId` diferentes, o mais seguro é um arquivo por flavor:
+O projeto usa um único arquivo em:
 
 ```text
-app/android/app/src/dev/google-services.json   → com.aidtecnologia.aid_play.dev
-app/android/app/src/prod/google-services.json  → com.aidtecnologia.aid_play
+app/android/app/google-services.json
 ```
 
-Também funciona um único arquivo em `app/android/app/google-services.json`, desde que ele contenha um `client` para cada um dos dois package names acima.
+Ele contém um `client` para cada flavor:
+
+- `com.aidtecnologia.aid_play` (prod)
+- `com.aidtecnologia.aid_play.dev` (dev)
+
+Se preferir isolar por flavor, use `app/android/app/src/dev/google-services.json` e `app/android/app/src/prod/google-services.json` com um `client` cada.
 
 ### Como obter no Firebase Console
 
@@ -67,3 +71,5 @@ flutter run --flavor dev -t lib/main_dev.dart \
 ```
 
 Nos logs, a mensagem `Firebase indisponível; telemetria desativada` deve desaparecer. O aviso `Missing google_app_id` do Analytics também deve sumir, e os crashes passam a aparecer no painel do Crashlytics.
+
+**Validado em 29/11/2026** no dispositivo M8 4G (Android 10/API 29): `FirebaseCrashlytics: Initializing Firebase Crashlytics 21.1.0 for com.aidtecnologia.aid_play.dev` e `FA: App measurement initialized` — sem mensagens de indisponibilidade.

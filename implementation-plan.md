@@ -379,7 +379,7 @@ Objetivo: preparar os repositórios, ferramentas e ambientes.
 
 **Entregável consolidado da Fase 0:** projeto Flutter executável e infraestrutura inicial configurada.
 
-> Pendência da atividade 0.10: ativar a telemetria no Android exige `google-services.json` e `firebase_options.dart` do projeto Firebase (`docs/product/firebase-setup.md`). O código já implementado degrada sem quebrar o aplicativo enquanto esses artefatos não são fornecidos.
+> Atividade 0.10 concluída: `google-services.json` com os clients `prod` e `dev` em `app/android/app/`, plugin `com.google.gms.google-services` aplicado no Gradle. `firebase_options.dart` não é necessário no MVP Android — `Firebase.initializeApp()` lê as opções do recurso. Validado no dispositivo: Crashlytics 21.1.0 e Analytics inicializados (`docs/product/firebase-setup.md`).
 
 ## Fase 1 — Catálogo IPTV-org
 
@@ -537,7 +537,7 @@ Objetivo: melhorar a confiabilidade.
 | 7 — Qualidade | Fases 3 e 6 | KPIs instrumentados; streams inválidos identificados; testes em dispositivos definidos |
 | 8 — Publicação | Fase 7 | Checklist da Play Store aprovado; AAB assinado; política de privacidade publicada |
 
-Os marcos acima só são atingidos após a aprovação de todas as linhas da matriz da fase correspondente. **Fase 0 validada em 28/11/2026** com `dart format --set-exit-if-changed`, `flutter analyze`, `flutter test` e `flutter build apk --flavor dev -t lib/main_dev.dart`; pendência restrita aos artefatos do Firebase (atividade 0.10). Prazos e responsáveis devem ser definidos pelo time antes do início da Fase 1. As fases são sequenciais, com exceção de 3 e 4, que podem ser paralelas após a Fase 2.
+Os marcos acima só são atingidos após a aprovação de todas as linhas da matriz da fase correspondente. **Fase 0 validada em 28/11/2026 e telemetria ativada em 29/11/2026** com `dart format --set-exit-if-changed`, `flutter analyze`, `flutter test`, `flutter build apk --flavor dev -t lib/main_dev.dart` e inicialização de Crashlytics/Analytics no dispositivo. Prazos e responsáveis devem ser definidos pelo time antes do início da Fase 1. As fases são sequenciais, com exceção de 3 e 4, que podem ser paralelas após a Fase 2.
 
 ---
 
