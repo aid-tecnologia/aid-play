@@ -36,6 +36,36 @@ Em *Project Settings → API*:
 - **Nunca** coloque no aplicativo a *direct connection string* com senha do Postgres, nem a `service_role` key. A service_role fica apenas em Edge Functions e CI (ADR-004, ADR-008).
 - Para aplicar migrations na Fase 5: `supabase link --project-ref <ref>` e `supabase db push`.
 
+## Teste no dispositivo Android
+
+1. Ative *Opções do desenvolvedor* e *Depuração USB* no aparelho, conecte o cabo e aceite a autorização ADB.
+2. Confira a conexão:
+
+```bash
+adb devices -l
+flutter devices
+```
+
+3. Execute com o flavor e as variáveis do ambiente:
+
+```bash
+cd app
+flutter run -d <device-id> --flavor dev -t lib/main_dev.dart \
+  --dart-define-from-file=env.dev.json
+```
+
+Durante a sessão: `r` hot reload, `R` hot restart, `q` sair. Para instalar sem sessão interativa:
+
+```bash
+flutter build apk --debug --flavor dev -t lib/main_dev.dart \
+  --dart-define-from-file=env.dev.json
+adb install -r build/app/outputs/flutter-apk/app-dev-debug.apk
+adb shell monkey -p com.aidtecnologia.aid_play.dev \
+  -c android.intent.category.LAUNCHER 1
+```
+
+No primeiro acesso ao catálogo, o app baixa os chunks dos países padrão (`br`, `us`, `gb`, `pt`, `es`, `fr`, `de`, `it`, `jp`) — cerca de 8.900 canais — e os armazena em SQLite. A sincronização completa com `countries: {}` (todos os países) fica disponível para implementação futura.
+
 ## Validação local
 
 ```bash

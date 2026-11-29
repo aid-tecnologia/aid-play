@@ -26,7 +26,14 @@ class CatalogChecksumException implements Exception {
 
 class HttpCatalogRemoteSource implements CatalogRemoteSource {
   HttpCatalogRemoteSource({Dio? dio, this.baseUrl = defaultBaseUrl})
-    : _dio = dio ?? Dio();
+    : _dio =
+          dio ??
+          Dio(
+            BaseOptions(
+              connectTimeout: const Duration(seconds: 15),
+              receiveTimeout: const Duration(seconds: 30),
+            ),
+          );
 
   static const defaultBaseUrl =
       'https://raw.githubusercontent.com/aid-tecnologia/aid-play/main/catalog/generated';

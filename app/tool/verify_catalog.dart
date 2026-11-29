@@ -1,3 +1,4 @@
+// ignore_for_file: avoid_print
 // Verificação manual do cliente HTTP do catálogo (requer rede).
 // Executar: dart run tool/verify_catalog.dart
 import 'package:aid_play/features/catalog/data/catalog_remote_source.dart';

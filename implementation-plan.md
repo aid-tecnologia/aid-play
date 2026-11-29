@@ -402,7 +402,7 @@ Objetivo: disponibilizar o catálogo de canais.
 
 **Entregável consolidado da Fase 1:** catálogo navegável e atualizado automaticamente.
 
-> **Fase 1 validada em 29/11/2026:** 5 testes Python do importador e 5 testes Dart aprovados; `flutter analyze` sem issues; build APK dev aprovado. Catálogo gerado: **31.188 canais, 16.973 streams, 231 países e 641 aliases** (versão `bab5bbc12685453b`, ~3,4 MB em chunks gzip). GitHub Actions diário publicado em `.github/workflows/catalog.yml`. Cliente HTTP validado ponta a ponta via `dart run tool/verify_catalog.dart` com o repositório público — manifest, chunk `br` (820 canais) e aliases com checksum conferidos.
+> **Fase 1 validada em 29/11/2026:** 5 testes Python do importador e 6 testes Dart aprovados; `flutter analyze` sem issues; build APK dev aprovado. Catálogo gerado: **31.188 canais, 16.973 streams, 231 países e 641 aliases** (versão `bab5bbc12685453b`, ~3,4 MB em chunks gzip). GitHub Actions diário publicado em `.github/workflows/catalog.yml`. Cliente HTTP validado ponta a ponta via `dart run tool/verify_catalog.dart`. **Validação no dispositivo físico** (M8 4G, Android 10/API 29): app instalado via `adb`, catálogo carregado com 8.928 canais dos países padrão, logotipos e badges LIVE, e busca por "Globo" retornando 14 canais. Corrigido o contexto de navegação da home (extraída para `HomeScreen`) e limitado o download inicial aos países de interesse.
 
 ## Fase 2 — Interface e navegação
 

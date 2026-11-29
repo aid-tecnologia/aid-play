@@ -7,6 +7,20 @@ import 'catalog_remote_source.dart';
 class CatalogRepositoryImpl implements CatalogRepository {
   CatalogRepositoryImpl({required this.remote, required this.local});
 
+  /// Países carregados no primeiro uso — evita centenas de requisições (ADR-002).
+  /// Um conjunto vazio explícito em `sync` significa "todos os países".
+  static const defaultCountries = <String>{
+    'br',
+    'us',
+    'gb',
+    'pt',
+    'es',
+    'fr',
+    'de',
+    'it',
+    'jp',
+  };
+
   final CatalogRemoteSource remote;
   final CatalogLocalSource local;
 
@@ -20,6 +34,10 @@ class CatalogRepositoryImpl implements CatalogRepository {
     if (!force && cached == manifest.version) return manifest;
 
     final selected = countries == null
+        ? manifest.chunks
+              .where((chunk) => defaultCountries.contains(chunk.country))
+              .toList()
+        : countries.isEmpty
         ? manifest.chunks
         : manifest.chunks
               .where((chunk) => countries.contains(chunk.country))
