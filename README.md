@@ -2,7 +2,7 @@
 
 Aplicativo de **televisão ao vivo pela internet (IPTV)** da **AID Tecnologia**. O produto permite descobrir canais por país, idioma e categoria, assistir a transmissões HLS, favoritar canais, avaliar emissoras e compartilhar comentários.
 
-> **Status:** fase de planejamento e design. Este repositório contém o plano de implementação, o sistema de design e os protótipos de tela. O código do aplicativo Flutter será criado na Fase 0 do plano.
+> **Status:** **Fase 0 (preparação) validada** — `dart format`, `flutter analyze`, `flutter test` e `flutter build apk --flavor dev` aprovados. O projeto Flutter em `app/` já possui tema, flavors, CI e telemetria; falta apenas fornecer os artefatos do Firebase para ativar a telemetria. As funcionalidades de produto começam na Fase 1.
 
 ## Visão geral
 
@@ -22,7 +22,8 @@ Aplicativo de **televisão ao vivo pela internet (IPTV)** da **AID Tecnologia**.
 | Persistência local | SQLite |
 | Backend | Supabase (Postgres, Auth, RLS, Edge Functions) |
 | Catálogo | IPTV-org → GitHub Actions → `manifest.json` + chunks |
-| CI | `flutter analyze`, `dart format`, `flutter test` |
+| Telemetria | Firebase Crashlytics + Analytics |
+| CI | `flutter analyze`, `dart format`, `flutter test`, build APK dev |
 
 ## Documentação
 
@@ -76,6 +77,12 @@ aid-play/
 ```
 
 A estrutura planejada para a implementação (`app/`, `catalog/`, `supabase/`, `docs/product/`) está descrita na seção 9 do [plano de implementação](implementation-plan.md).
+
+## Executando o aplicativo
+
+Consulte [ambientes e comandos](docs/product/environment.md) para executar os flavors `dev`/`prod` e compilar APK/AAB. As credenciais do Supabase são passadas por `--dart-define` — veja `app/env.example`.
+
+A telemetria usa Firebase; a ativação no Android depende de `google-services.json` e `firebase_options.dart`, conforme [firebase-setup.md](docs/product/firebase-setup.md). Sem esses artefatos o aplicativo continua funcionando e a telemetria é desativada.
 
 ## Como contribuir
 

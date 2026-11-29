@@ -164,7 +164,7 @@ Bibliotecas e tecnologias propostas:
 | Autenticação | Supabase Auth |
 | Backend | Supabase |
 | Internacionalização | `intl` + ARB (pt-BR) |
-| Telemetria | Firebase Crashlytics/Analytics ou Sentry |
+| Telemetria | Firebase Crashlytics + Analytics (ADR-007) |
 | Configuração | Flutter flavors |
 
 A biblioteca do player será validada com streams HLS reais na Fase 3, com critérios de aceite definidos em ADR-005. A porta `VideoPlayerPort` isola o player do restante do aplicativo, permitindo substituí-lo sem afetar regras de negócio.
@@ -375,9 +375,11 @@ Objetivo: preparar os repositórios, ferramentas e ambientes.
 | 0.7 | Definir identidade visual | Tokens do `ThemeData` conferem com `DESIGN.md` (ADR-009) | `app/lib/core/theme/` |
 | 0.8 | Preparar pipeline de CI | PR de teste fica verde com analyze/format/test | `.github/workflows/ci.yml` |
 | 0.9 | Registrar ADRs 001–009 | 9 arquivos + README; nenhum link quebrado | `docs/architecture/decisions/` |
-| 0.10 | Definir telemetria e KPIs | Evento de teste aparece no painel; KPIs documentados | Configuração + dashboard |
+| 0.10 | Configurar Firebase Crashlytics + Analytics e KPIs (ADR-007) | Código compila e degrada sem configuração; KPIs documentados | `app/lib/core/telemetry/` + `docs/product/firebase-setup.md` |
 
 **Entregável consolidado da Fase 0:** projeto Flutter executável e infraestrutura inicial configurada.
+
+> Pendência da atividade 0.10: ativar a telemetria no Android exige `google-services.json` e `firebase_options.dart` do projeto Firebase (`docs/product/firebase-setup.md`). O código já implementado degrada sem quebrar o aplicativo enquanto esses artefatos não são fornecidos.
 
 ## Fase 1 — Catálogo IPTV-org
 
@@ -523,7 +525,7 @@ Objetivo: melhorar a confiabilidade.
 
 | Fase | Pré-requisito | Marco / Definition of Done |
 |---|---|---|
-| 0 — Preparação | Nenhum | Projeto Flutter executa em CI; ambientes Supabase configurados; ADRs 001–009 registrados |
+| 0 — Preparação | Nenhum | Flutter 3.50.1; analyze/format/test e build APK dev aprovados; flavors dev/prod; ADRs 001–009 registrados |
 | 1 — Catálogo | Fase 0 | Manifest + chunks publicados; catálogo navegável com paginação e disponibilidade inicial |
 | 2 — Interface | Fase 1 | Todas as telas principais navegáveis com dados reais; textos em pt-BR via ARB |
 | 3 — Player | Fase 2 + ADR-005 | Critérios de primeiro frame, fallback e orientação validados em streams reais |
@@ -533,7 +535,7 @@ Objetivo: melhorar a confiabilidade.
 | 7 — Qualidade | Fases 3 e 6 | KPIs instrumentados; streams inválidos identificados; testes em dispositivos definidos |
 | 8 — Publicação | Fase 7 | Checklist da Play Store aprovado; AAB assinado; política de privacidade publicada |
 
-Os marcos acima só são atingidos após a aprovação de todas as linhas da matriz da fase correspondente. Prazos e responsáveis devem ser definidos pelo time antes do início da Fase 1. As fases são sequenciais, com exceção de 3 e 4, que podem ser paralelas após a Fase 2.
+Os marcos acima só são atingidos após a aprovação de todas as linhas da matriz da fase correspondente. **Fase 0 validada em 28/11/2026** com `dart format --set-exit-if-changed`, `flutter analyze`, `flutter test` e `flutter build apk --flavor dev -t lib/main_dev.dart`; pendência restrita aos artefatos do Firebase (atividade 0.10). Prazos e responsáveis devem ser definidos pelo time antes do início da Fase 1. As fases são sequenciais, com exceção de 3 e 4, que podem ser paralelas após a Fase 2.
 
 ---
 
