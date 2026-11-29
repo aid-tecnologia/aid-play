@@ -27,6 +27,8 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+app/env.*.json
+!app/env.example.json
 
 # Supabase local
 .supabase/

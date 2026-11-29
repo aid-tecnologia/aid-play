@@ -370,8 +370,8 @@ Objetivo: preparar os repositórios, ferramentas e ambientes.
 | 0.2 | Configurar Flutter | `flutter doctor -v` sem erros | `app/` compilável |
 | 0.3 | Configurar análise estática e formatação | `flutter analyze` e `dart format --set-exit-if-changed` aprovados | `analysis_options.yaml` |
 | 0.4 | Definir arquitetura de pastas | Estrutura confere com a seção 9 | `app/lib/{core,features,shared}` + doc de arquitetura |
-| 0.5 | Criar projeto Supabase | Projetos dev/prod acessíveis; chaves apenas em secrets | `supabase/config.toml` + secrets configurados |
-| 0.6 | Configurar ambientes dev/prod | `flutter build --flavor dev` e `--flavor prod` sem erro | Flavors + `.env.example` |
+| 0.5 | Conectar projeto Supabase | URL + publishable key válidas; nenhuma senha de banco no app | `supabase/config.toml` + `env.dev.json` (local) |
+| 0.6 | Configurar ambientes dev/prod | `flutter build --flavor dev` sem erro; `prod` preparado | Flavors + `env.example.json` |
 | 0.7 | Definir identidade visual | Tokens do `ThemeData` conferem com `DESIGN.md` (ADR-009) | `app/lib/core/theme/` |
 | 0.8 | Preparar pipeline de CI | PR de teste fica verde com analyze/format/test | `.github/workflows/ci.yml` |
 | 0.9 | Registrar ADRs 001–009 | 9 arquivos + README; nenhum link quebrado | `docs/architecture/decisions/` |

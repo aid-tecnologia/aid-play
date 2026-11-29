@@ -80,7 +80,7 @@ A estrutura planejada para a implementação (`app/`, `catalog/`, `supabase/`, `
 
 ## Executando o aplicativo
 
-Consulte [ambientes e comandos](docs/product/environment.md) para executar os flavors `dev`/`prod` e compilar APK/AAB. As credenciais do Supabase são passadas por `--dart-define` — veja `app/env.example`.
+Consulte [ambientes e comandos](docs/product/environment.md) para executar os flavors `dev`/`prod` e compilar APK/AAB. As credenciais do Supabase são passadas por `--dart-define-from-file` a partir de `app/env.dev.json` (modelo em `app/env.example.json`, ignorado pelo Git).
 
 A telemetria usa Firebase; a ativação no Android depende de `google-services.json` e `firebase_options.dart`, conforme [firebase-setup.md](docs/product/firebase-setup.md). Sem esses artefatos o aplicativo continua funcionando e a telemetria é desativada.
 
