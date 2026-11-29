@@ -1,0 +1,123 @@
+"""Testes do importador — validação objetiva das atividades 1.1 a 1.11."""
+
+from __future__ import annotations
+
+import gzip
+import hashlib
+import json
+import tempfile
+import unittest
+from datetime import datetime, timezone
+from pathlib import Path
+
+from catalog_importer.generate import _digest, generate
+from catalog_importer.parse import (
+    Report,
+    load_feeds,
+    load_logos,
+    load_lookups,
+    parse_channels,
+    parse_streams,
+    resolve_alias,
+)
+
+FIXTURES = Path(__file__).parent / "fixtures"
+NOW = datetime(2026, 11, 29, tzinfo=timezone.utc)
+
+
+def _read(path: Path) -> dict | list:
+    with gzip.open(path, "rt", encoding="utf-8") as handle:
+        return json.load(handle)
+
+
+def _build(output: Path, extra_streams: list[dict] | None = None) -> tuple[dict, Report]:
+    report = Report()
+    countries, languages, categories = load_lookups(FIXTURES)
+    logos, primary_logos = load_logos(FIXTURES)
+    channels, aliases = parse_channels(
+        FIXTURES, report, feed_languages=load_feeds(FIXTURES), primary_logos=primary_logos
+    )
+    streams = parse_streams(FIXTURES / "streams", report, {item["id"] for item in channels})
+    streams.extend(extra_streams or [])
+    manifest = generate(
+        output=output,
+        channels=channels,
+        streams=streams,
+        aliases=aliases,
+        lookups=(countries, languages, categories),
+        logos=logos,
+        report=report,
+        now=NOW,
+    )
+    return manifest, report
+
+
+class ParseTests(unittest.TestCase):
+    def test_canais_validos_e_aliases(self) -> None:
+        report = Report()
+        channels, aliases = parse_channels(FIXTURES, report)
+        self.assertEqual([c["id"] for c in channels], ["Globo.br", "Old.br", "Closed.uk"])
+        self.assertEqual(aliases, {"Old.br": "Globo.br"})
+        self.assertEqual(report.channels_read, 6)
+        self.assertEqual(report.channels_valid, 3)
+        self.assertEqual(report.channels_rejected, 3)
+        self.assertEqual(report.blocklisted, 1)
+        self.assertEqual(report.nsfw_skipped, 1)
+        self.assertEqual(report.reasons["invalid_id_or_name"], 1)
+
+    def test_streams_duplicados_e_invalidos_sao_rejeitados(self) -> None:
+        report = Report()
+        valid_ids = {item["id"] for item in parse_channels(FIXTURES, report)[0]}
+        streams = parse_streams(FIXTURES / "streams", report, valid_ids)
+        self.assertEqual(len(streams), 1)
+        self.assertEqual(streams[0]["channelId"], "Globo.br")
+        self.assertEqual(report.streams_read, 4)
+        self.assertEqual(report.streams_valid, 1)
+        self.assertEqual(report.streams_rejected, 3)
+
+    def test_resolucao_de_alias_com_ciclo(self) -> None:
+        # Ciclos não têm canônico: o importador preserva o ID original para não corromper referências.
+        aliases = {"A.tv": "B.tv", "B.tv": "A.tv"}
+        self.assertEqual(resolve_alias("A.tv", aliases), "A.tv")
+        self.assertEqual(resolve_alias("Old.br", {"Old.br": "Globo.br"}), "Globo.br")
+
+
+class GenerateTests(unittest.TestCase):
+    def test_manifest_chunks_checksum_e_disponibilidade(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp)
+            manifest, _ = _build(output)
+
+            self.assertRegex(manifest["version"], r"^[0-9a-f]{16}$")
+            self.assertEqual(manifest["counts"]["channels"], 3)
+            self.assertEqual(manifest["counts"]["streams"], 1)
+
+            br = _read(output / "channels" / "br.json.gz")
+            by_id = {channel["id"]: channel for channel in br}
+            self.assertTrue(by_id["Globo.br"]["active"])
+            self.assertFalse(by_id["Old.br"]["active"])
+            self.assertIsNone(by_id["Old.br"]["lastChecked"])
+            self.assertEqual(by_id["Globo.br"]["languages"], ["por"])
+            self.assertEqual(by_id["Globo.br"]["logo"], "https://example.invalid/globo.png")
+
+            for relative, checksum in manifest["checksums"].items():
+                content = (output / relative).read_bytes()
+                self.assertEqual(hashlib.sha256(content).hexdigest(), checksum, relative)
+                self.assertIsNotNone(_read(output / relative))
+
+    def test_alias_de_stream_e_versao_deterministica(self) -> None:
+        extra = [
+            {"id": "Old.br@SD", "channelId": "Old.br", "name": "Antigo", "url": "https://example.invalid/old.m3u8", "format": "hls"}
+        ]
+        with tempfile.TemporaryDirectory() as first, tempfile.TemporaryDirectory() as second:
+            one, _ = _build(Path(first), extra)
+            two, _ = _build(Path(second), extra)
+            self.assertEqual(one["version"], two["version"])
+
+            streams = _read(Path(first) / "streams" / "br.json.gz")
+            self.assertTrue(all(item["channelId"] == "Globo.br" for item in streams))
+            self.assertEqual(len(streams), 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

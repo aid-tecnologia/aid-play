@@ -33,5 +33,5 @@ app/env.*.json
 # Supabase local
 .supabase/
 
-# Gerados pelo importador de catálogo (quando aplicável)
-catalog/generated/tmp/
+# Cache do importador de catálogo
+catalog/importer/.cache/

@@ -1,0 +1,7 @@
+id,name,alt_names,network,owners,country,categories,is_nsfw,launched,closed,replaced_by,website
+Globo.br,Globo,,TV Globo,,BR,general;news,FALSE,,,,https://globo.com
+Old.br,Canal Antigo,,,,BR,general,FALSE,,,Globo.br,
+BadId,_sem_ponto,,,,BR,general,FALSE,,,,
+Nsfw.tv,Canal Adulto,,,,US,adult,TRUE,,,,
+Blocked.tv,Bloqueado,,,,US,general,FALSE,,,,
+Closed.uk,Canal Encerrado,,,,GB,general,FALSE,,2025-01-01,,,

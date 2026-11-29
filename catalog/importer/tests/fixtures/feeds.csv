@@ -1,0 +1,3 @@
+channel,id,name,alt_names,is_main,broadcast_area,timezones,languages,format
+Globo.br,HD,HD,,TRUE,c/BR,America/Sao_Paulo,por,720p
+Old.br,SD,SD,,TRUE,c/BR,America/Sao_Paulo,por,480i

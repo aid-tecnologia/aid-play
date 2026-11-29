@@ -1,0 +1,80 @@
+import '../domain/catalog_models.dart';
+import '../domain/catalog_repository.dart';
+import 'catalog_local_source.dart';
+import 'catalog_remote_source.dart';
+
+/// Orquestra manifest + chunks, checksum e persistência local.
+class CatalogRepositoryImpl implements CatalogRepository {
+  CatalogRepositoryImpl({required this.remote, required this.local});
+
+  final CatalogRemoteSource remote;
+  final CatalogLocalSource local;
+
+  @override
+  Future<CatalogManifest?> sync({
+    Set<String>? countries,
+    bool force = false,
+  }) async {
+    final manifest = await remote.fetchManifest();
+    final cached = await local.manifestVersion();
+    if (!force && cached == manifest.version) return manifest;
+
+    final selected = countries == null
+        ? manifest.chunks
+        : manifest.chunks
+              .where((chunk) => countries.contains(chunk.country))
+              .toList();
+
+    final channels = <CatalogChannel>[];
+    final streams = <CatalogStream>[];
+    for (final chunk in selected) {
+      final items = await remote.fetchChunk(chunk);
+      switch (chunk.kind) {
+        case 'channels':
+          channels.addAll(
+            items.whereType<Map<String, dynamic>>().map(
+              CatalogChannel.fromJson,
+            ),
+          );
+        case 'streams':
+          streams.addAll(
+            items.whereType<Map<String, dynamic>>().map(CatalogStream.fromJson),
+          );
+      }
+    }
+
+    final aliasesChecksum = manifest.checksums['aliases.json.gz'];
+    final aliases = aliasesChecksum == null
+        ? const <String, String>{}
+        : await remote.fetchAliases(aliasesChecksum);
+
+    await local.replaceAll(
+      channels: channels,
+      streams: streams,
+      aliases: aliases,
+    );
+    await local.setManifest(
+      version: manifest.version,
+      syncedAt: DateTime.now().toUtc(),
+    );
+    return manifest;
+  }
+
+  @override
+  Future<CatalogManifest?> cachedManifest() async {
+    final version = await local.manifestVersion();
+    if (version == null) return null;
+    final manifest = await remote.fetchManifest();
+    return manifest.version == version ? manifest : null;
+  }
+
+  @override
+  Future<CatalogPage> query(CatalogQuery query) => local.query(query);
+
+  @override
+  Future<List<CatalogStream>> streamsFor(String channelId) =>
+      local.streamsFor(channelId);
+
+  @override
+  Future<void> clear() => local.clear();
+}

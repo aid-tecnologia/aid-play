@@ -2,7 +2,7 @@
 
 Aplicativo de **televisão ao vivo pela internet (IPTV)** da **AID Tecnologia**. O produto permite descobrir canais por país, idioma e categoria, assistir a transmissões HLS, favoritar canais, avaliar emissoras e compartilhar comentários.
 
-> **Status:** **Fase 0 (preparação) validada** — `dart format`, `flutter analyze`, `flutter test` e `flutter build apk --flavor dev` aprovados. O projeto Flutter em `app/` já possui tema, flavors, CI e telemetria; falta apenas fornecer os artefatos do Firebase para ativar a telemetria. As funcionalidades de produto começam na Fase 1.
+> **Status:** **Fases 0 e 1 validadas**. O app Flutter em `app/` possui tema, flavors, CI, telemetria e catálogo IPTV-org com cache SQLite, paginação e filtros. Faltam apenas os artefatos do Firebase para ativar a telemetria. Próxima etapa: Fase 2 (interface e navegação).
 
 ## Visão geral
 
@@ -32,6 +32,8 @@ Aplicativo de **televisão ao vivo pela internet (IPTV)** da **AID Tecnologia**.
 | [Plano de implementação](implementation-plan.md) | Escopo, arquitetura, banco de dados, telas, 9 fases com matrizes de atividades/validação/entregável e critérios do MVP |
 | [Design system](specs/aid_play/DESIGN.md) | Cores, tipografia, espaçamento, componentes e adaptação responsiva |
 | [Decisões arquiteturais](docs/architecture/decisions/README.md) | ADRs 001–009 (IDs de canal, catálogo, sincronização, moderação, player, i18n, telemetria, conformidade e identidade visual) |
+| [Schema do catálogo](docs/database/catalog-schema.md) | Fontes do IPTV-org, regras de importação e artefatos gerados |
+| [Importador](catalog/importer/README.md) | Como gerar/atualizar o catálogo localmente |
 
 ## Protótipos de tela
 

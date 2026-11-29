@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'core/config/app_config.dart';
 import 'core/theme/app_theme.dart';
+import 'features/catalog/presentation/catalog_screen.dart';
 
 /// Raiz visual do aplicativo. A navegação real será adicionada na Fase 2.
 class AidPlayApp extends StatelessWidget {
@@ -16,7 +17,18 @@ class AidPlayApp extends StatelessWidget {
       theme: AppTheme.dark,
       debugShowCheckedModeBanner: false,
       home: Scaffold(
-        appBar: AppBar(title: const Text('AID Play')),
+        appBar: AppBar(
+          title: const Text('AID Play'),
+          actions: [
+            IconButton(
+              tooltip: 'Catálogo',
+              icon: const Icon(Icons.list_alt_rounded),
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const CatalogScreen()),
+              ),
+            ),
+          ],
+        ),
         body: Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,

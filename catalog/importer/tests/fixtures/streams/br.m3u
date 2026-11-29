@@ -1,0 +1,9 @@
+#EXTM3U
+#EXTINF:-1 tvg-id="Globo.br@HD",Globo HD
+https://example.invalid/globo.m3u8
+#EXTINF:-1 tvg-id="Globo.br@HD",Globo HD duplicado
+https://example.invalid/globo.m3u8
+#EXTINF:-1 tvg-id="Unknown.br@SD",Desconhecido
+https://example.invalid/unknown.m3u8
+#EXTINF:-1 tvg-id="Globo.br@SD",URL inválida
+ftp://example.invalid/globo.m3u8

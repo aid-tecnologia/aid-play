@@ -1,0 +1,205 @@
+import 'package:aid_play/features/catalog/data/catalog_local_source.dart';
+import 'package:aid_play/features/catalog/data/catalog_remote_source.dart';
+import 'package:aid_play/features/catalog/data/catalog_repository_impl.dart';
+import 'package:aid_play/features/catalog/domain/catalog_models.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+final _manifest = CatalogManifest(
+  version: 'v1',
+  generatedAt: '2026-11-29T00:00:00Z',
+  encoding: 'gzip',
+  counts: const {'channels': 1, 'streams': 1},
+  chunks: const [
+    CatalogChunk(
+      kind: 'channels',
+      country: 'br',
+      path: 'channels/br.json.gz',
+      count: 1,
+      checksum: 'a',
+    ),
+    CatalogChunk(
+      kind: 'streams',
+      country: 'br',
+      path: 'streams/br.json.gz',
+      count: 1,
+      checksum: 'b',
+    ),
+  ],
+  checksums: const {'aliases.json.gz': 'c'},
+);
+
+final _channels = [
+  CatalogChannel.fromJson({
+    'id': 'Globo.br',
+    'name': 'Globo',
+    'country': 'br',
+    'languages': ['por'],
+    'categories': ['news'],
+    'logo': 'https://example.invalid/g.png',
+    'website': '',
+    'active': true,
+    'lastChecked': '2026-11-29T00:00:00Z',
+  }),
+];
+
+final _streams = [
+  CatalogStream.fromJson({
+    'id': 'Globo.br@HD',
+    'channelId': 'Globo.br',
+    'name': 'Globo HD',
+    'url': 'https://example.invalid/g.m3u8',
+    'format': 'hls',
+  }),
+];
+
+class FakeRemote implements CatalogRemoteSource {
+  FakeRemote({this.failChecksum = false});
+
+  bool failChecksum;
+  int downloads = 0;
+
+  @override
+  Future<CatalogManifest> fetchManifest() async => _manifest;
+
+  @override
+  Future<List<dynamic>> fetchChunk(CatalogChunk chunk) async {
+    downloads++;
+    if (failChecksum) {
+      throw const CatalogChecksumException('channels/br.json.gz');
+    }
+    return switch (chunk.kind) {
+      'channels' => _channels.map((item) => item.toJson()).toList(),
+      'streams' => _streams.map((item) => item.toJson()).toList(),
+      _ => throw StateError('chunk desconhecido'),
+    };
+  }
+
+  @override
+  Future<Map<String, String>> fetchAliases(String checksum) async => const {
+    'Old.br': 'Globo.br',
+  };
+}
+
+class FakeLocal implements CatalogLocalSource {
+  List<CatalogChannel> channels = [];
+  List<CatalogStream> streams = [];
+  Map<String, String> aliases = {};
+  String? version;
+  DateTime? syncedAt;
+
+  @override
+  Future<void> replaceAll({
+    required List<CatalogChannel> channels,
+    required List<CatalogStream> streams,
+    required Map<String, String> aliases,
+  }) async {
+    this.channels = channels;
+    this.streams = streams;
+    this.aliases = aliases;
+  }
+
+  @override
+  Future<CatalogPage> query(CatalogQuery query) async {
+    var items = channels.where((channel) {
+      if (query.country != null && channel.country != query.country) {
+        return false;
+      }
+      if (query.language != null &&
+          !channel.languages.contains(query.language)) {
+        return false;
+      }
+      if (query.category != null &&
+          !channel.categories.contains(query.category)) {
+        return false;
+      }
+      if (query.search.isNotEmpty &&
+          !channel.name.toLowerCase().contains(query.search.toLowerCase())) {
+        return false;
+      }
+      return true;
+    }).toList();
+    final total = items.length;
+    items = items.skip(query.offset).take(query.limit).toList();
+    return CatalogPage(items: items, total: total, offset: query.offset);
+  }
+
+  @override
+  Future<List<CatalogStream>> streamsFor(String channelId) async =>
+      streams.where((item) => item.channelId == channelId).toList();
+
+  @override
+  Future<String?> manifestVersion() async => version;
+
+  @override
+  Future<DateTime?> lastSyncedAt() async => syncedAt;
+
+  @override
+  Future<void> setManifest({
+    required String version,
+    required DateTime syncedAt,
+  }) async {
+    this.version = version;
+    this.syncedAt = syncedAt;
+  }
+
+  @override
+  Future<void> clear() async {
+    channels = [];
+    streams = [];
+    aliases = {};
+    version = null;
+  }
+}
+
+void main() {
+  test('sincroniza manifest, chunks e aliases uma única vez', () async {
+    final remote = FakeRemote();
+    final local = FakeLocal();
+    final repository = CatalogRepositoryImpl(remote: remote, local: local);
+
+    final manifest = await repository.sync();
+    expect(manifest?.version, 'v1');
+    expect(local.channels.single.id, 'Globo.br');
+    expect(local.aliases['Old.br'], 'Globo.br');
+    expect(local.version, 'v1');
+    expect(remote.downloads, 2);
+    expect((await repository.streamsFor('Globo.br')).single.format, 'hls');
+
+    await repository.sync();
+    expect(
+      remote.downloads,
+      2,
+      reason: 'segunda sincronização reaproveita o cache',
+    );
+  });
+
+  test('aplica filtros e paginação na consulta local', () async {
+    final repository = CatalogRepositoryImpl(
+      remote: FakeRemote(),
+      local: FakeLocal(),
+    );
+    await repository.sync();
+
+    final found = await repository.query(
+      const CatalogQuery(
+        country: 'br',
+        language: 'por',
+        category: 'news',
+        search: 'globo',
+      ),
+    );
+    expect(found.total, 1);
+    expect(found.items.single.name, 'Globo');
+
+    final empty = await repository.query(const CatalogQuery(country: 'us'));
+    expect(empty.items, isEmpty);
+  });
+
+  test('propaga falha de checksum', () async {
+    final repository = CatalogRepositoryImpl(
+      remote: FakeRemote(failChecksum: true),
+      local: FakeLocal(),
+    );
+    expect(repository.sync(), throwsA(isA<CatalogChecksumException>()));
+  });
+}

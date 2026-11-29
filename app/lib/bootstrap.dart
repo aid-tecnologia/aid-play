@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'app.dart';
 import 'core/config/app_config.dart';
+import 'core/config/app_config_providers.dart';
 import 'core/telemetry/app_telemetry.dart';
 
 /// Inicialização comum aos flavors `dev` e `prod`.
@@ -21,5 +22,10 @@ Future<void> bootstrap(Flavor flavor) async {
 
   await AppTelemetry.initialize();
 
-  runApp(ProviderScope(child: AidPlayApp(config: config)));
+  runApp(
+    ProviderScope(
+      overrides: [appConfigProvider.overrideWithValue(config)],
+      child: AidPlayApp(config: config),
+    ),
+  );
 }
