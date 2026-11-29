@@ -35,3 +35,7 @@ app/env.*.json
 
 # Cache do importador de catálogo
 catalog/importer/.cache/
+
+# Python
+__pycache__/
+*.pyc
