@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../favorites/data/favorites_providers.dart';
+import '../../favorites/domain/favorite_channel.dart';
 import '../../../shared/utils/country_flag.dart';
 import '../../../shared/widgets/live_badge.dart';
 import '../../../shared/widgets/state_widgets.dart';
@@ -22,12 +24,11 @@ class ChannelDetailsScreen extends ConsumerStatefulWidget {
 }
 
 class _ChannelDetailsScreenState extends ConsumerState<ChannelDetailsScreen> {
-  bool _favorite = false;
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final channel = ref.watch(channelDetailsProvider(widget.channelId));
+    final favorites = ref.watch(favoritesStreamProvider);
     final streams = ref.watch(streamSourcesProvider(widget.channelId));
     final colors = Theme.of(context).colorScheme;
 
@@ -45,12 +46,50 @@ class _ChannelDetailsScreenState extends ConsumerState<ChannelDetailsScreen> {
           IconButton(
             tooltip: l10n.favoriteHint,
             icon: Icon(
-              _favorite
+              favorites.value?.any((item) => item.id == widget.channelId) ??
+                      false
                   ? Icons.favorite_rounded
                   : Icons.favorite_border_rounded,
             ),
-            color: _favorite ? colors.primary : null,
-            onPressed: () => setState(() => _favorite = !_favorite),
+            color:
+                favorites.value?.any((item) => item.id == widget.channelId) ??
+                    false
+                ? colors.primary
+                : null,
+            onPressed: () async {
+              final repository = await ref.read(
+                favoriteRepositoryProvider.future,
+              );
+              final channelData = switch (channel) {
+                AsyncData(:final value) => value,
+                _ => null,
+              };
+              if (channelData == null) return;
+              final isFavorite =
+                  favorites.value?.any((item) => item.id == channelData.id) ??
+                  false;
+              if (isFavorite) {
+                await repository.remove(channelData.id);
+              } else {
+                await repository.add(
+                  FavoriteChannel(
+                    id: channelData.id,
+                    name: channelData.name,
+                    logo: channelData.logo,
+                    createdAt: DateTime.now().toUtc(),
+                  ),
+                );
+              }
+              if (context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      isFavorite ? l10n.favoriteRemoved : l10n.favoriteAdded,
+                    ),
+                  ),
+                );
+              }
+            },
           ),
         ],
       ),

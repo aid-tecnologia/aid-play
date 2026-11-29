@@ -1,0 +1,274 @@
+import 'package:aid_play/core/preferences/preferences_providers.dart';
+import 'package:aid_play/features/favorites/data/favorites_providers.dart';
+import 'package:aid_play/features/history/data/history_providers.dart';
+import 'package:aid_play/l10n/app_localizations.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// Perfil local (Fase 4) — conta e comunidade entram na Fase 5.
+class ProfileScreen extends ConsumerWidget {
+  const ProfileScreen({super.key});
+
+  static const _lowLatencyKey = 'settings_low_latency';
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final favorites = ref.watch(favoritesStreamProvider);
+    final history = ref.watch(historyStreamProvider);
+    final preferences = ref.watch(appPreferencesProvider);
+
+    final favoriteCount = favorites.value?.length ?? 0;
+    final historyCount = history.value?.length ?? 0;
+    final lowLatency = preferences.value?.getBool(_lowLatencyKey) ?? true;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(l10n.profile),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.search_rounded),
+            onPressed: () => context.go('/explore'),
+          ),
+          const SizedBox(width: 8),
+        ],
+      ),
+      body: ListView(
+        padding: const EdgeInsets.only(bottom: 24),
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.surfaceContainer,
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      const CircleAvatar(
+                        radius: 36,
+                        child: Icon(Icons.person_rounded, size: 40),
+                      ),
+                      const Spacer(),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 6,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).colorScheme.primaryContainer,
+                          borderRadius: BorderRadius.circular(9999),
+                        ),
+                        child: Text(
+                          l10n.proMember,
+                          style: Theme.of(context).textTheme.labelLarge
+                              ?.copyWith(
+                                color: Theme.of(context)
+                                    .colorScheme
+                                    .onPrimaryContainer,
+                              ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  Text(
+                    'AID Viewer',
+                    style: Theme.of(context).textTheme.headlineMedium,
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    l10n.syncedLocally,
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: Theme.of(context).colorScheme.secondary,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  OutlinedButton.icon(
+                    onPressed: () => context.go('/settings'),
+                    icon: const Icon(Icons.edit_rounded, size: 18),
+                    label: Text(l10n.editProfile),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Row(
+              children: [
+                _Stat(label: l10n.favoritesCountLabel, value: '$favoriteCount'),
+                const SizedBox(width: 8),
+                _Stat(label: l10n.rated, value: '0'),
+                const SizedBox(width: 8),
+                _Stat(label: l10n.reviews, value: '0'),
+              ],
+            ),
+          ),
+          const SizedBox(height: 24),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Text(
+              l10n.communityActivity,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: _InfoCard(
+              icon: Icons.star_border_rounded,
+              title: l10n.rated,
+              subtitle: l10n.ratingSoon,
+              onTap: () => context.go('/settings'),
+            ),
+          ),
+          const SizedBox(height: 24),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Text(
+              l10n.streamPlayback,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: _InfoCard(
+              icon: Icons.hd_rounded,
+              title: l10n.defaultQuality,
+              subtitle: l10n.qualityAuto,
+              onTap: () => context.go('/settings'),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: SwitchListTile(
+              secondary: const Icon(Icons.bolt_rounded),
+              title: Text(l10n.lowLatency),
+              subtitle: Text('$historyCount ${l10n.channelsWatched}'),
+              value: lowLatency,
+              onChanged: (value) async {
+                final prefs = await ref.read(appPreferencesProvider.future);
+                await prefs.setBool(_lowLatencyKey, value);
+              },
+            ),
+          ),
+          const SizedBox(height: 24),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Text(
+              l10n.accountSync,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: _InfoCard(
+              icon: Icons.cloud_sync_rounded,
+              title: l10n.cloudSync,
+              subtitle: l10n.syncedLocally,
+              onTap: () => context.go('/settings'),
+            ),
+          ),
+          const SizedBox(height: 24),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Text(
+              l10n.general,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: _InfoCard(
+              icon: Icons.settings_outlined,
+              title: l10n.settings,
+              subtitle: l10n.appearanceTheme,
+              onTap: () => context.go('/settings'),
+            ),
+          ),
+          const SizedBox(height: 24),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: OutlinedButton.icon(
+              onPressed: () {
+                ScaffoldMessenger.of(context)
+                    .showSnackBar(SnackBar(content: Text(l10n.ratingSoon)));
+              },
+              icon: const Icon(Icons.logout_rounded),
+              label: Text(l10n.signOut),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Stat extends StatelessWidget {
+  const _Stat({required this.label, required this.value});
+
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Expanded(
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 16),
+        decoration: BoxDecoration(
+          color: colors.surfaceContainer,
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Column(
+          children: [
+            Text(value, style: Theme.of(context).textTheme.headlineMedium),
+            Text(
+              label,
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: colors.onSurfaceVariant),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _InfoCard extends StatelessWidget {
+  const _InfoCard({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return ListTile(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      tileColor: colors.surfaceContainer,
+      leading: Icon(icon, color: colors.primary),
+      title: Text(title),
+      subtitle: Text(subtitle),
+      trailing: const Icon(Icons.chevron_right_rounded),
+      onTap: onTap,
+    );
+  }
+}

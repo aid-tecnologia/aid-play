@@ -283,6 +283,143 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get liveNow => 'AO VIVO';
+
+  @override
+  String get watchHistory => 'Histórico de reprodução';
+
+  @override
+  String get historySubtitle => 'Acompanhe os canais que você assistiu';
+
+  @override
+  String get clear => 'Limpar';
+
+  @override
+  String get allHistory => 'Todo o histórico';
+
+  @override
+  String get today => 'Hoje';
+
+  @override
+  String get thisWeek => 'Esta semana';
+
+  @override
+  String get earlier => 'Antes';
+
+  @override
+  String get watchedLabel => 'Assistido';
+
+  @override
+  String get cloudSync => 'Sincronização na nuvem';
+
+  @override
+  String get cloudSyncBody =>
+      'O histórico é sincronizado entre os dispositivos conectados à sua conta AID.';
+
+  @override
+  String get editProfile => 'Editar perfil';
+
+  @override
+  String get proMember => 'MEMBRO PRO';
+
+  @override
+  String get memberSince => 'Membro desde';
+
+  @override
+  String get favoritesCountLabel => 'Favoritos';
+
+  @override
+  String get rated => 'Avaliados';
+
+  @override
+  String get reviews => 'Comentários';
+
+  @override
+  String get communityActivity => 'Atividade da comunidade';
+
+  @override
+  String get streamPlayback => 'Transmissão e reprodução';
+
+  @override
+  String get accountSync => 'Conta e sincronização';
+
+  @override
+  String get general => 'Geral';
+
+  @override
+  String get signOut => 'Sair da AID Play';
+
+  @override
+  String get playbackStream => 'Reprodução e transmissão';
+
+  @override
+  String get autoReconnect => 'Reconectar automaticamente';
+
+  @override
+  String get hardwareAcceleration => 'Aceleração de hardware';
+
+  @override
+  String get bufferSize => 'Tamanho do buffer';
+
+  @override
+  String get wifiOnly => 'Transmitir apenas em Wi-Fi';
+
+  @override
+  String get fullscreenAutoRotate => 'Rotação automática em tela cheia';
+
+  @override
+  String get appearanceTheme => 'Aparência e tema';
+
+  @override
+  String get notifications => 'Notificações';
+
+  @override
+  String get aboutLegal => 'Sobre a AID Play e termos legais';
+
+  @override
+  String get defaultQuality => 'Qualidade padrão';
+
+  @override
+  String get qualityAuto => 'Automática';
+
+  @override
+  String get clearCache => 'Limpar cache';
+
+  @override
+  String get syncNow => 'Sincronizar agora';
+
+  @override
+  String get lastSynced => 'Última sincronização';
+
+  @override
+  String minutesAgo(Object n) {
+    return 'há $n min';
+  }
+
+  @override
+  String hoursAgo(Object n) {
+    return 'há $n h';
+  }
+
+  @override
+  String get channelsWatched => 'canais assistidos';
+
+  @override
+  String get continueWatching => 'Continuar assistindo';
+
+  @override
+  String get favoriteAdded => 'Adicionado aos favoritos';
+
+  @override
+  String get favoriteRemoved => 'Removido dos favoritos';
+
+  @override
+  String get historyCleared => 'Histórico limpo';
+
+  @override
+  String get syncedLocally => 'Salvo neste dispositivo';
+
+  @override
+  String get interfaceDisplay => 'Interface e exibição';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -563,4 +700,141 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get liveNow => 'AO VIVO';
+
+  @override
+  String get watchHistory => 'Histórico de reprodução';
+
+  @override
+  String get historySubtitle => 'Acompanhe os canais que você assistiu';
+
+  @override
+  String get clear => 'Limpar';
+
+  @override
+  String get allHistory => 'Todo o histórico';
+
+  @override
+  String get today => 'Hoje';
+
+  @override
+  String get thisWeek => 'Esta semana';
+
+  @override
+  String get earlier => 'Antes';
+
+  @override
+  String get watchedLabel => 'Assistido';
+
+  @override
+  String get cloudSync => 'Sincronização na nuvem';
+
+  @override
+  String get cloudSyncBody =>
+      'O histórico é sincronizado entre os dispositivos conectados à sua conta AID.';
+
+  @override
+  String get editProfile => 'Editar perfil';
+
+  @override
+  String get proMember => 'MEMBRO PRO';
+
+  @override
+  String get memberSince => 'Membro desde';
+
+  @override
+  String get favoritesCountLabel => 'Favoritos';
+
+  @override
+  String get rated => 'Avaliados';
+
+  @override
+  String get reviews => 'Comentários';
+
+  @override
+  String get communityActivity => 'Atividade da comunidade';
+
+  @override
+  String get streamPlayback => 'Transmissão e reprodução';
+
+  @override
+  String get accountSync => 'Conta e sincronização';
+
+  @override
+  String get general => 'Geral';
+
+  @override
+  String get signOut => 'Sair da AID Play';
+
+  @override
+  String get playbackStream => 'Reprodução e transmissão';
+
+  @override
+  String get autoReconnect => 'Reconectar automaticamente';
+
+  @override
+  String get hardwareAcceleration => 'Aceleração de hardware';
+
+  @override
+  String get bufferSize => 'Tamanho do buffer';
+
+  @override
+  String get wifiOnly => 'Transmitir apenas em Wi-Fi';
+
+  @override
+  String get fullscreenAutoRotate => 'Rotação automática em tela cheia';
+
+  @override
+  String get appearanceTheme => 'Aparência e tema';
+
+  @override
+  String get notifications => 'Notificações';
+
+  @override
+  String get aboutLegal => 'Sobre a AID Play e termos legais';
+
+  @override
+  String get defaultQuality => 'Qualidade padrão';
+
+  @override
+  String get qualityAuto => 'Automática';
+
+  @override
+  String get clearCache => 'Limpar cache';
+
+  @override
+  String get syncNow => 'Sincronizar agora';
+
+  @override
+  String get lastSynced => 'Última sincronização';
+
+  @override
+  String minutesAgo(Object n) {
+    return 'há $n min';
+  }
+
+  @override
+  String hoursAgo(Object n) {
+    return 'há $n h';
+  }
+
+  @override
+  String get channelsWatched => 'canais assistidos';
+
+  @override
+  String get continueWatching => 'Continuar assistindo';
+
+  @override
+  String get favoriteAdded => 'Adicionado aos favoritos';
+
+  @override
+  String get favoriteRemoved => 'Removido dos favoritos';
+
+  @override
+  String get historyCleared => 'Histórico limpo';
+
+  @override
+  String get syncedLocally => 'Salvo neste dispositivo';
+
+  @override
+  String get interfaceDisplay => 'Interface e exibição';
 }

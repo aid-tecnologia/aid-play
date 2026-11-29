@@ -363,5 +363,181 @@
   "liveNow": "AO VIVO",
   "@liveNow": {
     "description": "Badge ao vivo"
+  },
+  "watchHistory": "Histórico de reprodução",
+  "@watchHistory": {
+    "description": "watchHistory"
+  },
+  "historySubtitle": "Acompanhe os canais que você assistiu",
+  "@historySubtitle": {
+    "description": "historySubtitle"
+  },
+  "clear": "Limpar",
+  "@clear": {
+    "description": "clear"
+  },
+  "allHistory": "Todo o histórico",
+  "@allHistory": {
+    "description": "allHistory"
+  },
+  "today": "Hoje",
+  "@today": {
+    "description": "today"
+  },
+  "thisWeek": "Esta semana",
+  "@thisWeek": {
+    "description": "thisWeek"
+  },
+  "earlier": "Antes",
+  "@earlier": {
+    "description": "earlier"
+  },
+  "watchedLabel": "Assistido",
+  "@watchedLabel": {
+    "description": "watchedLabel"
+  },
+  "cloudSync": "Sincronização na nuvem",
+  "@cloudSync": {
+    "description": "cloudSync"
+  },
+  "cloudSyncBody": "O histórico é sincronizado entre os dispositivos conectados à sua conta AID.",
+  "@cloudSyncBody": {
+    "description": "cloudSyncBody"
+  },
+  "editProfile": "Editar perfil",
+  "@editProfile": {
+    "description": "editProfile"
+  },
+  "proMember": "MEMBRO PRO",
+  "@proMember": {
+    "description": "proMember"
+  },
+  "memberSince": "Membro desde",
+  "@memberSince": {
+    "description": "memberSince"
+  },
+  "favoritesCountLabel": "Favoritos",
+  "@favoritesCountLabel": {
+    "description": "favoritesCountLabel"
+  },
+  "rated": "Avaliados",
+  "@rated": {
+    "description": "rated"
+  },
+  "reviews": "Comentários",
+  "@reviews": {
+    "description": "reviews"
+  },
+  "communityActivity": "Atividade da comunidade",
+  "@communityActivity": {
+    "description": "communityActivity"
+  },
+  "streamPlayback": "Transmissão e reprodução",
+  "@streamPlayback": {
+    "description": "streamPlayback"
+  },
+  "accountSync": "Conta e sincronização",
+  "@accountSync": {
+    "description": "accountSync"
+  },
+  "general": "Geral",
+  "@general": {
+    "description": "general"
+  },
+  "signOut": "Sair da AID Play",
+  "@signOut": {
+    "description": "signOut"
+  },
+  "playbackStream": "Reprodução e transmissão",
+  "@playbackStream": {
+    "description": "playbackStream"
+  },
+  "autoReconnect": "Reconectar automaticamente",
+  "@autoReconnect": {
+    "description": "autoReconnect"
+  },
+  "hardwareAcceleration": "Aceleração de hardware",
+  "@hardwareAcceleration": {
+    "description": "hardwareAcceleration"
+  },
+  "bufferSize": "Tamanho do buffer",
+  "@bufferSize": {
+    "description": "bufferSize"
+  },
+  "wifiOnly": "Transmitir apenas em Wi-Fi",
+  "@wifiOnly": {
+    "description": "wifiOnly"
+  },
+  "fullscreenAutoRotate": "Rotação automática em tela cheia",
+  "@fullscreenAutoRotate": {
+    "description": "fullscreenAutoRotate"
+  },
+  "appearanceTheme": "Aparência e tema",
+  "@appearanceTheme": {
+    "description": "appearanceTheme"
+  },
+  "notifications": "Notificações",
+  "@notifications": {
+    "description": "notifications"
+  },
+  "aboutLegal": "Sobre a AID Play e termos legais",
+  "@aboutLegal": {
+    "description": "aboutLegal"
+  },
+  "defaultQuality": "Qualidade padrão",
+  "@defaultQuality": {
+    "description": "defaultQuality"
+  },
+  "qualityAuto": "Automática",
+  "@qualityAuto": {
+    "description": "qualityAuto"
+  },
+  "clearCache": "Limpar cache",
+  "@clearCache": {
+    "description": "clearCache"
+  },
+  "syncNow": "Sincronizar agora",
+  "@syncNow": {
+    "description": "syncNow"
+  },
+  "lastSynced": "Última sincronização",
+  "@lastSynced": {
+    "description": "lastSynced"
+  },
+  "minutesAgo": "há {n} min",
+  "@minutesAgo": {
+    "description": "minutesAgo"
+  },
+  "hoursAgo": "há {n} h",
+  "@hoursAgo": {
+    "description": "hoursAgo"
+  },
+  "channelsWatched": "canais assistidos",
+  "@channelsWatched": {
+    "description": "channelsWatched"
+  },
+  "continueWatching": "Continuar assistindo",
+  "@continueWatching": {
+    "description": "continueWatching"
+  },
+  "favoriteAdded": "Adicionado aos favoritos",
+  "@favoriteAdded": {
+    "description": "favoriteAdded"
+  },
+  "favoriteRemoved": "Removido dos favoritos",
+  "@favoriteRemoved": {
+    "description": "favoriteRemoved"
+  },
+  "historyCleared": "Histórico limpo",
+  "@historyCleared": {
+    "description": "historyCleared"
+  },
+  "syncedLocally": "Salvo neste dispositivo",
+  "@syncedLocally": {
+    "description": "syncedLocally"
+  },
+  "interfaceDisplay": "Interface e exibição",
+  "@interfaceDisplay": {
+    "description": "Título da seção de interface nas configurações"
   }
 }

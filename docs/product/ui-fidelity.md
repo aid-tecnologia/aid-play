@@ -24,16 +24,16 @@ Todas as telas do AID Play devem ser conferidas contra o protótipo corresponden
 | `aid_play_explore` | `ExploreScreen` | 2 | ✅/⚠️ | Passe de fidelidade aplicado: mic, labels, filtros, ordenação "Mais populares"/"A-Z". Cards usam logos (catálogo não tem thumbnails) |
 | `aid_play_category_details` | `ChannelListScreen` | 2 | ⚠️ parcial | Lista filtrada com paginação; sem arte de destaque |
 | `aid_play_channel_details` | `ChannelDetailsScreen` | 2 | ✅/⚠️ | Passe de fidelidade aplicado: hero em gradiente, compartilhar, favorito visual, avaliações em breve, streams. Faltam descrição (inexistente no catálogo), avaliações reais (F5) e similares |
-| `aid_play_sign_in` | a implementar | 5 | ⏳ | Rota `/sign-in` hoje é placeholder |
+| `aid_play_sign_in` | a implementar | 5 | ⏳ | Rota `/sign-in` hoje é placeholder (Fase 4) |
 | `aid_play_sign_up_register` | a implementar | 5 | ⏳ | Incluir verificação de e-mail |
 | `aid_play_forgot_password` | a implementar | 5 | ⏳ | Recuperação Supabase Auth |
 | `aid_play_email_verification` | a implementar | 5 | ⏳ | Obrigatória antes de avaliar/comentar |
 | `aid_play_live_player` | `PlayerScreen` | 3 | ✅/⚠️ | Overlay de controles, LIVE, fonte/qualidade, fullscreen, fontes, avaliação em breve. Glassmorphism do spec ainda simplificado |
 | `aid_play_rate_review_modal` | a implementar | 5 | ⏳ | Modal de 1–5 estrelas + comentário |
 | `aid_play_ratings_reviews` | a implementar | 5 | ⏳ | Distribuição de notas e lista de avaliações |
-| `aid_play_history` | a implementar | 4 | ⏳ | "Continuar assistindo" com barra de progresso |
-| `aid_play_profile` | a implementar | 4/5 | ⏳ | Avatar, listas, avaliações |
-| `aid_play_settings` | a implementar | 4 | ⏳ | Preferências locais e conta |
+| `aid_play_history` | `HistoryScreen` | 4 | ✅/⚠️ | Continuar assistindo, grupos por data, filtros, limpar, card de sincronização. Faltam dados de nuvem (F5) |
+| `aid_play_profile` | `ProfileScreen` | 4/5 | ✅/⚠️ | Avatar, contadores reais, seções e atalhos. Avaliações e conta entram na F5 |
+| `aid_play_settings` | `SettingsScreen` | 4 | ✅/⚠️ | Preferências locais persistentes e reconciliação manual. Conta/assinatura entram na F5 |
 
 ## Checklist por tela (copiar para a validação da atividade)
 

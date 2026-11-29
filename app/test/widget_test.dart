@@ -1,23 +1,40 @@
 import 'package:aid_play/app.dart';
 import 'package:aid_play/core/router/app_router.dart';
+import 'package:aid_play/features/favorites/data/favorites_providers.dart';
+import 'package:aid_play/features/history/data/history_providers.dart';
 import 'package:aid_play/features/catalog/application/catalog_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:aid_play/features/favorites/domain/favorite_channel.dart';
+import 'package:aid_play/features/history/domain/history_entry.dart';
+
+import 'features/local/fakes/memory_sources.dart';
 import 'helpers/fake_catalog.dart';
 import 'helpers/fake_video_player.dart';
 
 import 'package:aid_play/features/player/application/player_providers.dart';
+
+final testFavorites = MemoryFavoritesLocalSource();
+final testHistory = MemoryHistoryLocalSource();
 
 Future<void> pumpApp(
   WidgetTester tester, {
   String location = '/',
   bool withCatalog = true,
   List<dynamic> overrides = const [],
+  List<FavoriteChannel> favorites = const [],
+  List<HistoryEntry> history = const [],
 }) async {
   SharedPreferences.setMockInitialValues(const {});
+  testFavorites.items.clear();
+  testHistory.entries.clear();
+  for (final favorite in favorites) {
+    testFavorites.items[favorite.id] = favorite;
+  }
+  testHistory.entries.addAll(history);
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
@@ -28,6 +45,8 @@ Future<void> pumpApp(
           catalogRepositoryProvider.overrideWith(
             (ref) async => FakeCatalogRepository(),
           ),
+        favoritesLocalSourceProvider.overrideWith((ref) async => testFavorites),
+        historyLocalSourceProvider.overrideWith((ref) async => testHistory),
         ...overrides,
       ],
       child: const AidPlayApp(),
@@ -202,5 +221,92 @@ void main() {
 
     expect(port.preparedUrls.length, greaterThanOrEqualTo(2));
     expect(find.textContaining('Fonte 2'), findsWidgets);
+  });
+
+  testWidgets('favoritos lista e remove itens locais', (tester) async {
+    await pumpApp(
+      tester,
+      location: '/favorites',
+      favorites: [
+        FavoriteChannel(
+          id: 'Globo.br',
+          name: 'Globo',
+          logo: '',
+          createdAt: DateTime.utc(2026, 11, 29),
+        ),
+      ],
+    );
+    await settle(tester);
+
+    expect(find.text('Globo'), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.favorite_rounded).first);
+    await settle(tester);
+    expect(testFavorites.items, isEmpty);
+    expect(find.text('Você ainda não tem favoritos'), findsOneWidget);
+  });
+
+  testWidgets('histórico mostra continuar assistindo e limpa', (tester) async {
+    await pumpApp(
+      tester,
+      location: '/history',
+      history: [
+        HistoryEntry(
+          channelId: 'Globo.br',
+          name: 'Globo',
+          logo: '',
+          watchedAt: DateTime.now().toUtc(),
+        ),
+      ],
+    );
+    await settle(tester);
+
+    expect(find.text('Continuar assistindo'), findsOneWidget);
+    expect(find.text('Globo'), findsWidgets);
+
+    await tester.tap(find.text('Limpar').first);
+    await tester.pump();
+    await tester.tap(find.text('Limpar').last);
+    await settle(tester);
+    expect(testHistory.entries, isEmpty);
+  });
+
+  testWidgets('perfil exibe estatísticas locais e abre configurações', (
+    tester,
+  ) async {
+    await pumpApp(tester, location: '/profile');
+    await settle(tester);
+
+    expect(find.text('AID Viewer'), findsOneWidget);
+    expect(find.text('Favoritos'), findsWidgets);
+  });
+
+  testWidgets('configurações persistem alternância local', (tester) async {
+    await pumpApp(tester, location: '/settings');
+    await settle(tester);
+
+    final switches = find.byType(SwitchListTile);
+    expect(switches, findsWidgets);
+    final before = tester.widget<SwitchListTile>(switches.first).value;
+    await tester.tap(switches.first);
+    await tester.pump();
+    final after = tester
+        .widget<SwitchListTile>(find.byType(SwitchListTile).first)
+        .value;
+    expect(after, isNot(before));
+  });
+
+  testWidgets('player registra o canal no histórico local', (tester) async {
+    final port = FakeVideoPlayerPort();
+    await pumpApp(
+      tester,
+      location: '/player/Globo.br',
+      overrides: [
+        videoPlayerPortProvider('Globo.br').overrideWith((ref) => port),
+      ],
+    );
+    await settle(tester);
+
+    expect(testHistory.entries, isNotEmpty);
+    expect(testHistory.entries.first.channelId, 'Globo.br');
   });
 }

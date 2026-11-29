@@ -13,6 +13,10 @@ import '../../../shared/widgets/live_badge.dart';
 import '../../../shared/widgets/state_widgets.dart';
 import '../../catalog/application/catalog_providers.dart';
 import '../../catalog/domain/catalog_models.dart';
+import '../../favorites/data/favorites_providers.dart';
+import '../../favorites/domain/favorite_channel.dart';
+import '../../history/data/history_providers.dart';
+import '../../history/domain/history_entry.dart';
 import '../application/player_providers.dart';
 import '../domain/video_player_port.dart';
 
@@ -34,7 +38,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
   int _sourceIndex = 0;
   PlayerState _playerState = const PlayerState(PlaybackStatus.initial);
   bool _isFullscreen = false;
-  bool _favorite = false;
+  bool _historyRecorded = false;
 
   static const _fallbackTimeout = Duration(seconds: 8);
 
@@ -164,6 +168,14 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
     final related = ref.watch(
       catalogPageProvider(const CatalogQuery(limit: 5)),
     );
+    final favorites = ref.watch(favoritesStreamProvider);
+    final isFavorite =
+        favorites.value?.any((item) => item.id == widget.channelId) ?? false;
+
+    if (channelData != null && !_historyRecorded) {
+      _historyRecorded = true;
+      unawaited(_recordHistory(channelData));
+    }
 
     return Scaffold(
       appBar: AppBar(
@@ -186,7 +198,13 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
             const SizedBox(height: 16),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: _buildChannelInfo(context, channelData, l10n),
+              child: _buildChannelInfo(
+                context,
+                channelData,
+                l10n,
+                isFavorite: isFavorite,
+                onToggleFavorite: () => unawaited(_toggleFavorite(channelData)),
+              ),
             ),
             const SizedBox(height: 20),
             Padding(
@@ -324,11 +342,54 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
     );
   }
 
+  Future<void> _recordHistory(CatalogChannel channel) async {
+    final repository = await ref.read(historyRepositoryProvider.future);
+    await repository.record(
+      HistoryEntry(
+        channelId: channel.id,
+        name: channel.name,
+        logo: channel.logo,
+        watchedAt: DateTime.now().toUtc(),
+      ),
+    );
+    unawaited(
+      AppTelemetry.logEvent('history_recorded', {'channel_id': channel.id}),
+    );
+  }
+
+  Future<void> _toggleFavorite(CatalogChannel? channel) async {
+    if (channel == null) return;
+    final l10n = AppLocalizations.of(context)!;
+    final repository = await ref.read(favoriteRepositoryProvider.future);
+    final isFavorite = await repository.isFavorite(channel.id);
+    if (isFavorite) {
+      await repository.remove(channel.id);
+    } else {
+      await repository.add(
+        FavoriteChannel(
+          id: channel.id,
+          name: channel.name,
+          logo: channel.logo,
+          createdAt: DateTime.now().toUtc(),
+        ),
+      );
+    }
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(isFavorite ? l10n.favoriteRemoved : l10n.favoriteAdded),
+        ),
+      );
+    }
+  }
+
   Widget _buildChannelInfo(
     BuildContext context,
     CatalogChannel? channel,
-    AppLocalizations l10n,
-  ) {
+    AppLocalizations l10n, {
+    required bool isFavorite,
+    required VoidCallback onToggleFavorite,
+  }) {
     final colors = Theme.of(context).colorScheme;
     return Container(
       padding: const EdgeInsets.all(16),
@@ -378,12 +439,12 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
               IconButton(
                 tooltip: l10n.favoriteHint,
                 icon: Icon(
-                  _favorite
+                  isFavorite
                       ? Icons.favorite_rounded
                       : Icons.favorite_border_rounded,
-                  color: _favorite ? colors.primary : null,
                 ),
-                onPressed: () => setState(() => _favorite = !_favorite),
+                color: isFavorite ? colors.primary : null,
+                onPressed: onToggleFavorite,
               ),
             ],
           ),

@@ -642,6 +642,270 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'AO VIVO'**
   String get liveNow;
+
+  /// watchHistory
+  ///
+  /// In pt, this message translates to:
+  /// **'Histórico de reprodução'**
+  String get watchHistory;
+
+  /// historySubtitle
+  ///
+  /// In pt, this message translates to:
+  /// **'Acompanhe os canais que você assistiu'**
+  String get historySubtitle;
+
+  /// clear
+  ///
+  /// In pt, this message translates to:
+  /// **'Limpar'**
+  String get clear;
+
+  /// allHistory
+  ///
+  /// In pt, this message translates to:
+  /// **'Todo o histórico'**
+  String get allHistory;
+
+  /// today
+  ///
+  /// In pt, this message translates to:
+  /// **'Hoje'**
+  String get today;
+
+  /// thisWeek
+  ///
+  /// In pt, this message translates to:
+  /// **'Esta semana'**
+  String get thisWeek;
+
+  /// earlier
+  ///
+  /// In pt, this message translates to:
+  /// **'Antes'**
+  String get earlier;
+
+  /// watchedLabel
+  ///
+  /// In pt, this message translates to:
+  /// **'Assistido'**
+  String get watchedLabel;
+
+  /// cloudSync
+  ///
+  /// In pt, this message translates to:
+  /// **'Sincronização na nuvem'**
+  String get cloudSync;
+
+  /// cloudSyncBody
+  ///
+  /// In pt, this message translates to:
+  /// **'O histórico é sincronizado entre os dispositivos conectados à sua conta AID.'**
+  String get cloudSyncBody;
+
+  /// editProfile
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar perfil'**
+  String get editProfile;
+
+  /// proMember
+  ///
+  /// In pt, this message translates to:
+  /// **'MEMBRO PRO'**
+  String get proMember;
+
+  /// memberSince
+  ///
+  /// In pt, this message translates to:
+  /// **'Membro desde'**
+  String get memberSince;
+
+  /// favoritesCountLabel
+  ///
+  /// In pt, this message translates to:
+  /// **'Favoritos'**
+  String get favoritesCountLabel;
+
+  /// rated
+  ///
+  /// In pt, this message translates to:
+  /// **'Avaliados'**
+  String get rated;
+
+  /// reviews
+  ///
+  /// In pt, this message translates to:
+  /// **'Comentários'**
+  String get reviews;
+
+  /// communityActivity
+  ///
+  /// In pt, this message translates to:
+  /// **'Atividade da comunidade'**
+  String get communityActivity;
+
+  /// streamPlayback
+  ///
+  /// In pt, this message translates to:
+  /// **'Transmissão e reprodução'**
+  String get streamPlayback;
+
+  /// accountSync
+  ///
+  /// In pt, this message translates to:
+  /// **'Conta e sincronização'**
+  String get accountSync;
+
+  /// general
+  ///
+  /// In pt, this message translates to:
+  /// **'Geral'**
+  String get general;
+
+  /// signOut
+  ///
+  /// In pt, this message translates to:
+  /// **'Sair da AID Play'**
+  String get signOut;
+
+  /// playbackStream
+  ///
+  /// In pt, this message translates to:
+  /// **'Reprodução e transmissão'**
+  String get playbackStream;
+
+  /// autoReconnect
+  ///
+  /// In pt, this message translates to:
+  /// **'Reconectar automaticamente'**
+  String get autoReconnect;
+
+  /// hardwareAcceleration
+  ///
+  /// In pt, this message translates to:
+  /// **'Aceleração de hardware'**
+  String get hardwareAcceleration;
+
+  /// bufferSize
+  ///
+  /// In pt, this message translates to:
+  /// **'Tamanho do buffer'**
+  String get bufferSize;
+
+  /// wifiOnly
+  ///
+  /// In pt, this message translates to:
+  /// **'Transmitir apenas em Wi-Fi'**
+  String get wifiOnly;
+
+  /// fullscreenAutoRotate
+  ///
+  /// In pt, this message translates to:
+  /// **'Rotação automática em tela cheia'**
+  String get fullscreenAutoRotate;
+
+  /// appearanceTheme
+  ///
+  /// In pt, this message translates to:
+  /// **'Aparência e tema'**
+  String get appearanceTheme;
+
+  /// notifications
+  ///
+  /// In pt, this message translates to:
+  /// **'Notificações'**
+  String get notifications;
+
+  /// aboutLegal
+  ///
+  /// In pt, this message translates to:
+  /// **'Sobre a AID Play e termos legais'**
+  String get aboutLegal;
+
+  /// defaultQuality
+  ///
+  /// In pt, this message translates to:
+  /// **'Qualidade padrão'**
+  String get defaultQuality;
+
+  /// qualityAuto
+  ///
+  /// In pt, this message translates to:
+  /// **'Automática'**
+  String get qualityAuto;
+
+  /// clearCache
+  ///
+  /// In pt, this message translates to:
+  /// **'Limpar cache'**
+  String get clearCache;
+
+  /// syncNow
+  ///
+  /// In pt, this message translates to:
+  /// **'Sincronizar agora'**
+  String get syncNow;
+
+  /// lastSynced
+  ///
+  /// In pt, this message translates to:
+  /// **'Última sincronização'**
+  String get lastSynced;
+
+  /// minutesAgo
+  ///
+  /// In pt, this message translates to:
+  /// **'há {n} min'**
+  String minutesAgo(Object n);
+
+  /// hoursAgo
+  ///
+  /// In pt, this message translates to:
+  /// **'há {n} h'**
+  String hoursAgo(Object n);
+
+  /// channelsWatched
+  ///
+  /// In pt, this message translates to:
+  /// **'canais assistidos'**
+  String get channelsWatched;
+
+  /// continueWatching
+  ///
+  /// In pt, this message translates to:
+  /// **'Continuar assistindo'**
+  String get continueWatching;
+
+  /// favoriteAdded
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicionado aos favoritos'**
+  String get favoriteAdded;
+
+  /// favoriteRemoved
+  ///
+  /// In pt, this message translates to:
+  /// **'Removido dos favoritos'**
+  String get favoriteRemoved;
+
+  /// historyCleared
+  ///
+  /// In pt, this message translates to:
+  /// **'Histórico limpo'**
+  String get historyCleared;
+
+  /// syncedLocally
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvo neste dispositivo'**
+  String get syncedLocally;
+
+  /// Título da seção de interface nas configurações
+  ///
+  /// In pt, this message translates to:
+  /// **'Interface e exibição'**
+  String get interfaceDisplay;
 }
 
 class _AppLocalizationsDelegate

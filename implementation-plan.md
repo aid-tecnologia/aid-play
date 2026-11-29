@@ -463,6 +463,8 @@ Objetivo: permitir utilização sem cadastro.
 
 **Entregável consolidado da Fase 4:** experiência básica funcional sem autenticação.
 
+> **Fase 4 validada em 29/11/2026:** 39 testes Dart aprovados (19 novos testes da camada local + 5 de UI); `flutter analyze` sem issues; build APK dev aprovado. No aparelho M8 4G: favorito adicionado persistiu após reinício do app; histórico registrou "+MaisUm" com "Continuar assistindo" e grupo "Hoje"; perfil exibiu contadores reais (1 favorito, 1 canal assistido); configurações persistiram preferências e "Sincronizar agora" executou a reconciliação ADR-003 sem erros. Corrigido bug real: os streams de favoritos/histórico não emitiam o estado inicial, deixando as telas em loading.
+
 ## Fase 5 — Supabase e autenticação
 
 Objetivo: disponibilizar funcionalidades comunitárias.
