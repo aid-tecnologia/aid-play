@@ -602,6 +602,84 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get localDataSynced => 'Dados locais sincronizados';
+
+  @override
+  String get createList => 'Criar lista';
+
+  @override
+  String get myLists => 'Minhas listas';
+
+  @override
+  String get listName => 'Nome da lista';
+
+  @override
+  String get listVisibility => 'Visibilidade';
+
+  @override
+  String get privateList => 'Privada';
+
+  @override
+  String get publicList => 'Pública';
+
+  @override
+  String get addToList => 'Adicionar à lista';
+
+  @override
+  String get saveList => 'Salvar lista';
+
+  @override
+  String get listCreated => 'Lista criada';
+
+  @override
+  String get listSaved => 'Lista salva';
+
+  @override
+  String get noLists => 'Você ainda não tem listas';
+
+  @override
+  String get channelsInList => 'canais na lista';
+
+  @override
+  String get private => 'Privada';
+
+  @override
+  String get public => 'Pública';
+
+  @override
+  String get moderation => 'Moderação';
+
+  @override
+  String get hideComment => 'Ocultar comentário';
+
+  @override
+  String get showComment => 'Reexibir comentário';
+
+  @override
+  String get reportThreshold => 'Oculto após denúncias';
+
+  @override
+  String get adminOnly => 'Ação disponível para administradores';
+
+  @override
+  String get listDetails => 'Detalhes da lista';
+
+  @override
+  String get removeFromList => 'Remover da lista';
+
+  @override
+  String get listUpdated => 'Lista atualizada';
+
+  @override
+  String get topRated => 'Mais bem avaliados';
+
+  @override
+  String get sortByName => 'Ordenar por nome';
+
+  @override
+  String get listEmpty => 'Esta lista está vazia';
+
+  @override
+  String get deleteList => 'Excluir lista';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -1201,4 +1279,82 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get localDataSynced => 'Dados locais sincronizados';
+
+  @override
+  String get createList => 'Criar lista';
+
+  @override
+  String get myLists => 'Minhas listas';
+
+  @override
+  String get listName => 'Nome da lista';
+
+  @override
+  String get listVisibility => 'Visibilidade';
+
+  @override
+  String get privateList => 'Privada';
+
+  @override
+  String get publicList => 'Pública';
+
+  @override
+  String get addToList => 'Adicionar à lista';
+
+  @override
+  String get saveList => 'Salvar lista';
+
+  @override
+  String get listCreated => 'Lista criada';
+
+  @override
+  String get listSaved => 'Lista salva';
+
+  @override
+  String get noLists => 'Você ainda não tem listas';
+
+  @override
+  String get channelsInList => 'canais na lista';
+
+  @override
+  String get private => 'Privada';
+
+  @override
+  String get public => 'Pública';
+
+  @override
+  String get moderation => 'Moderação';
+
+  @override
+  String get hideComment => 'Ocultar comentário';
+
+  @override
+  String get showComment => 'Reexibir comentário';
+
+  @override
+  String get reportThreshold => 'Oculto após denúncias';
+
+  @override
+  String get adminOnly => 'Ação disponível para administradores';
+
+  @override
+  String get listDetails => 'Detalhes da lista';
+
+  @override
+  String get removeFromList => 'Remover da lista';
+
+  @override
+  String get listUpdated => 'Lista atualizada';
+
+  @override
+  String get topRated => 'Mais bem avaliados';
+
+  @override
+  String get sortByName => 'Ordenar por nome';
+
+  @override
+  String get listEmpty => 'Esta lista está vazia';
+
+  @override
+  String get deleteList => 'Excluir lista';
 }

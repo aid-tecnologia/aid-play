@@ -1266,6 +1266,162 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Dados locais sincronizados'**
   String get localDataSynced;
+
+  /// createList
+  ///
+  /// In pt, this message translates to:
+  /// **'Criar lista'**
+  String get createList;
+
+  /// myLists
+  ///
+  /// In pt, this message translates to:
+  /// **'Minhas listas'**
+  String get myLists;
+
+  /// listName
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome da lista'**
+  String get listName;
+
+  /// listVisibility
+  ///
+  /// In pt, this message translates to:
+  /// **'Visibilidade'**
+  String get listVisibility;
+
+  /// privateList
+  ///
+  /// In pt, this message translates to:
+  /// **'Privada'**
+  String get privateList;
+
+  /// publicList
+  ///
+  /// In pt, this message translates to:
+  /// **'Pública'**
+  String get publicList;
+
+  /// addToList
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicionar à lista'**
+  String get addToList;
+
+  /// saveList
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar lista'**
+  String get saveList;
+
+  /// listCreated
+  ///
+  /// In pt, this message translates to:
+  /// **'Lista criada'**
+  String get listCreated;
+
+  /// listSaved
+  ///
+  /// In pt, this message translates to:
+  /// **'Lista salva'**
+  String get listSaved;
+
+  /// noLists
+  ///
+  /// In pt, this message translates to:
+  /// **'Você ainda não tem listas'**
+  String get noLists;
+
+  /// channelsInList
+  ///
+  /// In pt, this message translates to:
+  /// **'canais na lista'**
+  String get channelsInList;
+
+  /// private
+  ///
+  /// In pt, this message translates to:
+  /// **'Privada'**
+  String get private;
+
+  /// public
+  ///
+  /// In pt, this message translates to:
+  /// **'Pública'**
+  String get public;
+
+  /// moderation
+  ///
+  /// In pt, this message translates to:
+  /// **'Moderação'**
+  String get moderation;
+
+  /// hideComment
+  ///
+  /// In pt, this message translates to:
+  /// **'Ocultar comentário'**
+  String get hideComment;
+
+  /// showComment
+  ///
+  /// In pt, this message translates to:
+  /// **'Reexibir comentário'**
+  String get showComment;
+
+  /// reportThreshold
+  ///
+  /// In pt, this message translates to:
+  /// **'Oculto após denúncias'**
+  String get reportThreshold;
+
+  /// adminOnly
+  ///
+  /// In pt, this message translates to:
+  /// **'Ação disponível para administradores'**
+  String get adminOnly;
+
+  /// listDetails
+  ///
+  /// In pt, this message translates to:
+  /// **'Detalhes da lista'**
+  String get listDetails;
+
+  /// removeFromList
+  ///
+  /// In pt, this message translates to:
+  /// **'Remover da lista'**
+  String get removeFromList;
+
+  /// listUpdated
+  ///
+  /// In pt, this message translates to:
+  /// **'Lista atualizada'**
+  String get listUpdated;
+
+  /// topRated
+  ///
+  /// In pt, this message translates to:
+  /// **'Mais bem avaliados'**
+  String get topRated;
+
+  /// sortByName
+  ///
+  /// In pt, this message translates to:
+  /// **'Ordenar por nome'**
+  String get sortByName;
+
+  /// listEmpty
+  ///
+  /// In pt, this message translates to:
+  /// **'Esta lista está vazia'**
+  String get listEmpty;
+
+  /// deleteList
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir lista'**
+  String get deleteList;
 }
 
 class _AppLocalizationsDelegate

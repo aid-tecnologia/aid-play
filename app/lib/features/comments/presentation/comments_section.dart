@@ -3,6 +3,7 @@ import 'package:aid_play/features/ratings/presentation/community_time.dart';
 import 'package:aid_play/features/ratings/presentation/community_ui_helpers.dart';
 import 'package:aid_play/features/reports/domain/report.dart';
 import 'package:aid_play/features/reports/presentation/report_dialog.dart';
+import 'package:aid_play/features/moderation/data/moderation_repository.dart';
 import 'package:aid_play/l10n/app_localizations.dart';
 import 'package:aid_play/shared/widgets/state_widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -230,7 +231,7 @@ class _CommentsSectionState extends ConsumerState<CommentsSection> {
   }
 }
 
-class _CommentCard extends StatelessWidget {
+class _CommentCard extends ConsumerWidget {
   const _CommentCard({
     required this.comment,
     required this.isMine,
@@ -246,10 +247,11 @@ class _CommentCard extends StatelessWidget {
   final VoidCallback onReport;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final isAdmin = ref.watch(isAdminProvider).value ?? false;
     final name = comment.authorName.trim();
     final initial = name.isEmpty ? '?' : name.characters.first.toUpperCase();
 
@@ -316,6 +318,44 @@ class _CommentCard extends StatelessWidget {
                   color: colors.error,
                   icon: const Icon(Icons.delete_outline_rounded, size: 18),
                   onPressed: onDelete,
+                ),
+              ],
+            ),
+          ],
+          if (isAdmin) ...[
+            const SizedBox(height: 8),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                Text(
+                  l10n.moderation,
+                  style: textTheme.labelLarge?.copyWith(color: colors.error),
+                ),
+                IconButton(
+                  tooltip: comment.status == CommentStatus.visible
+                      ? l10n.hideComment
+                      : l10n.showComment,
+                  icon: Icon(
+                    comment.status == CommentStatus.visible
+                        ? Icons.visibility_off_outlined
+                        : Icons.visibility_outlined,
+                    size: 18,
+                  ),
+                  onPressed: () async {
+                    final repository = ref.read(moderationRepositoryProvider);
+                    final next = comment.status == CommentStatus.visible
+                        ? 'hidden'
+                        : 'visible';
+                    try {
+                      await repository.setCommentStatus(comment.id, next);
+                    } catch (_) {
+                      if (context.mounted) {
+                        ScaffoldMessenger.of(
+                          context,
+                        ).showSnackBar(SnackBar(content: Text(l10n.adminOnly)));
+                      }
+                    }
+                  },
                 ),
               ],
             ),

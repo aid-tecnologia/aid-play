@@ -779,5 +779,109 @@
   "localDataSynced": "Dados locais sincronizados",
   "@localDataSynced": {
     "description": "localDataSynced"
+  },
+  "createList": "Criar lista",
+  "@createList": {
+    "description": "createList"
+  },
+  "myLists": "Minhas listas",
+  "@myLists": {
+    "description": "myLists"
+  },
+  "listName": "Nome da lista",
+  "@listName": {
+    "description": "listName"
+  },
+  "listVisibility": "Visibilidade",
+  "@listVisibility": {
+    "description": "listVisibility"
+  },
+  "privateList": "Privada",
+  "@privateList": {
+    "description": "privateList"
+  },
+  "publicList": "Pública",
+  "@publicList": {
+    "description": "publicList"
+  },
+  "addToList": "Adicionar à lista",
+  "@addToList": {
+    "description": "addToList"
+  },
+  "saveList": "Salvar lista",
+  "@saveList": {
+    "description": "saveList"
+  },
+  "listCreated": "Lista criada",
+  "@listCreated": {
+    "description": "listCreated"
+  },
+  "listSaved": "Lista salva",
+  "@listSaved": {
+    "description": "listSaved"
+  },
+  "noLists": "Você ainda não tem listas",
+  "@noLists": {
+    "description": "noLists"
+  },
+  "channelsInList": "canais na lista",
+  "@channelsInList": {
+    "description": "channelsInList"
+  },
+  "private": "Privada",
+  "@private": {
+    "description": "private"
+  },
+  "public": "Pública",
+  "@public": {
+    "description": "public"
+  },
+  "moderation": "Moderação",
+  "@moderation": {
+    "description": "moderation"
+  },
+  "hideComment": "Ocultar comentário",
+  "@hideComment": {
+    "description": "hideComment"
+  },
+  "showComment": "Reexibir comentário",
+  "@showComment": {
+    "description": "showComment"
+  },
+  "reportThreshold": "Oculto após denúncias",
+  "@reportThreshold": {
+    "description": "reportThreshold"
+  },
+  "adminOnly": "Ação disponível para administradores",
+  "@adminOnly": {
+    "description": "adminOnly"
+  },
+  "listDetails": "Detalhes da lista",
+  "@listDetails": {
+    "description": "listDetails"
+  },
+  "removeFromList": "Remover da lista",
+  "@removeFromList": {
+    "description": "removeFromList"
+  },
+  "listUpdated": "Lista atualizada",
+  "@listUpdated": {
+    "description": "listUpdated"
+  },
+  "topRated": "Mais bem avaliados",
+  "@topRated": {
+    "description": "topRated"
+  },
+  "sortByName": "Ordenar por nome",
+  "@sortByName": {
+    "description": "sortByName"
+  },
+  "listEmpty": "Esta lista está vazia",
+  "@listEmpty": {
+    "description": "listEmpty"
+  },
+  "deleteList": "Excluir lista",
+  "@deleteList": {
+    "description": "deleteList"
   }
 }

@@ -127,10 +127,10 @@ void main() {
     await settle(tester);
 
     expect(find.text('Detalhes do canal'), findsOneWidget);
+    expect(find.text('Assistir ao vivo'), findsWidgets);
     await tester.scrollUntilVisible(find.text('Globo HD'), 200);
     await settle(tester);
     expect(find.text('Globo HD'), findsOneWidget);
-    expect(find.text('Assistir ao vivo'), findsWidgets);
   });
 
   testWidgets('estado vazio é exibido quando não há canais', (tester) async {

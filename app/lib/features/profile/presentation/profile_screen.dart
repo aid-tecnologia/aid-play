@@ -192,6 +192,24 @@ class ProfileScreen extends ConsumerWidget {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Text(
+              l10n.myLists,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: _InfoCard(
+              icon: Icons.list_alt_rounded,
+              title: l10n.myLists,
+              subtitle: l10n.createList,
+              onTap: () => context.go('/lists'),
+            ),
+          ),
+          const SizedBox(height: 24),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Text(
               l10n.general,
               style: Theme.of(context).textTheme.titleLarge,
             ),

@@ -8,6 +8,7 @@ import '../../../shared/widgets/channel_card.dart';
 import '../../../shared/widgets/section_header.dart';
 import '../../../shared/widgets/state_widgets.dart';
 import '../../catalog/application/catalog_providers.dart';
+import '../../catalog/application/discovery_providers.dart';
 import '../../catalog/domain/catalog_models.dart';
 
 /// Tela inicial com dados reais do catálogo.
@@ -21,6 +22,17 @@ class HomeScreen extends ConsumerWidget {
     final query = const CatalogQuery(limit: 10);
     final page = ref.watch(catalogPageProvider(query));
     final facets = ref.watch(catalogFacetsProvider);
+    final topRated = switch (ref.watch(topRatedChannelIdsProvider)) {
+      AsyncData(:final value) => value,
+      _ => const <String>[],
+    };
+    final topPage = ref.watch(
+      catalogPageProvider(const CatalogQuery(limit: 100)),
+    );
+    final topChannels = switch (topPage) {
+      AsyncData(:final value) => value.items,
+      _ => const <CatalogChannel>[],
+    };
 
     return Scaffold(
       appBar: AppBar(
@@ -169,6 +181,43 @@ class HomeScreen extends ConsumerWidget {
                     );
                   },
                 ),
+                const SizedBox(height: 16),
+                SectionHeader(
+                  title: l10n.topRatedChannels,
+                  actionLabel: l10n.seeAll,
+                  onAction: () => context.go('/explore'),
+                ),
+                if (topRated.isEmpty)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Text(
+                      l10n.noRatings,
+                      style: Theme.of(context).textTheme.bodyMedium
+                          ?.copyWith(color: colors.onSurfaceVariant),
+                    ),
+                  )
+                else
+                  SizedBox(
+                    height: 240,
+                    child: ListView.separated(
+                      scrollDirection: Axis.horizontal,
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      itemCount: topRated.take(8).length,
+                      separatorBuilder: (_, _) => const SizedBox(width: 12),
+                      itemBuilder: (_, index) {
+                        final id = topRated[index];
+                        final channel = topChannels
+                            .where((item) => item.id == id)
+                            .toList();
+                        if (channel.isEmpty) return const SizedBox.shrink();
+                        return ChannelCard(
+                          channel: channel.first,
+                          width: 280,
+                          onTap: () => context.push('/channel/$id'),
+                        );
+                      },
+                    ),
+                  ),
               ],
             ),
           );

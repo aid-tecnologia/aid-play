@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+      name="viewport"
+    />
+    <meta content="mobile_stack" name="shell-type" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @layer base {
+        html,
+        body {
+          width: 100vw;
+          margin: 0;
+          padding: 0;
+        }
+        body {
+          overscroll-behavior: none;
+          font-family: "Inter", sans-serif;
+        }
+      }
+      ::-webkit-scrollbar {
+        display: none;
+      }
+      body {
+        min-height: max(884px, 100dvh);
+      }
+    </style>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              tertiary: "#ffb781",
+              secondary: "#44ddbc",
+              "on-surface": "#e2e2e9",
+              surface: "#111318",
+              "surface-container-lowest": "#0c0e13",
+              "surface-container-low": "#1a1b21",
+              "surface-container": "#1e1f25",
+              "surface-container-high": "#282a2f",
+              "surface-container-highest": "#33353a",
+              "on-surface-variant": "#c9c4d8",
+              outline: "#938ea1",
+              "outline-variant": "#484555",
+              primary: "#cabeff",
+              "primary-container": "#7657f6",
+              "on-primary-container": "#fffaff",
+              error: "#ffb4ab",
+            },
+            spacing: {
+              margin: "1rem",
+              "space-xs": "0.25rem",
+              "space-sm": "0.5rem",
+              "space-md": "1rem",
+              "space-lg": "1.5rem",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-surface text-on-surface flex flex-col min-h-screen">
+    <!-- Contexto: tela "Minhas listas" desfocada atrás do bottom sheet -->
+    <header
+      class="fixed top-0 w-full z-10 bg-surface/80 backdrop-blur-xl pt-safe"
+    >
+      <div class="h-16 px-margin flex items-center justify-between">
+        <div class="flex items-center gap-space-sm">
+          <button
+            aria-label="Voltar"
+            class="w-11 h-11 flex items-center justify-center rounded-xl text-on-surface-variant"
+          >
+            <span class="material-symbols-outlined">arrow_back_ios_new</span>
+          </button>
+          <h1 class="text-lg font-semibold">AID Play</h1>
+        </div>
+        <span class="material-symbols-outlined text-on-surface-variant"
+          >person</span
+        >
+      </div>
+    </header>
+
+    <main class="flex-1 pt-24 px-margin opacity-40 blur-[1px] select-none">
+      <h2 class="text-2xl font-bold tracking-tight mb-1">Minhas listas</h2>
+      <p class="text-sm text-on-surface-variant mb-space-lg">
+        Organize seus canais favoritos
+      </p>
+      <div class="flex flex-col gap-space-sm">
+        <div class="flex items-center gap-space-md p-space-md rounded-2xl bg-surface-container">
+          <span
+            class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container"
+          >
+            <span class="material-symbols-outlined">playlist_play</span>
+          </span>
+          <div class="flex-1">
+            <p class="font-semibold">Notícias do mundo</p>
+            <p class="text-xs text-on-surface-variant">12 canais na lista</p>
+          </div>
+          <span class="material-symbols-outlined text-on-surface-variant"
+            >lock</span
+          >
+        </div>
+        <div class="flex items-center gap-space-md p-space-md rounded-2xl bg-surface-container">
+          <span
+            class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container"
+          >
+            <span class="material-symbols-outlined">playlist_play</span>
+          </span>
+          <div class="flex-1">
+            <p class="font-semibold">Esportes ao vivo</p>
+            <p class="text-xs text-on-surface-variant">8 canais na lista</p>
+          </div>
+          <span class="material-symbols-outlined text-on-surface-variant"
+            >public</span
+          >
+        </div>
+      </div>
+    </main>
+
+    <!-- Scrim -->
+    <div class="fixed inset-0 z-20 bg-surface-container-lowest/70 backdrop-blur-md"></div>
+
+    <!-- Bottom sheet "Criar lista" -->
+    <section
+      class="fixed inset-x-0 bottom-0 z-30 w-full bg-surface-container-low rounded-t-3xl shadow-2xl"
+      aria-label="Criar lista"
+    >
+      <div class="flex justify-center py-3">
+        <div class="w-12 h-1.5 bg-outline-variant/60 rounded-full"></div>
+      </div>
+
+      <div class="px-margin pb-8">
+        <div class="flex items-center justify-between pb-space-md">
+          <div class="flex items-center gap-space-sm">
+            <span class="material-symbols-outlined text-primary text-xl"
+              >playlist_add</span
+            >
+            <h3 class="text-lg font-semibold text-on-surface">Criar lista</h3>
+          </div>
+          <button
+            aria-label="Fechar"
+            class="w-10 h-10 rounded-full flex items-center justify-center bg-surface-container-high text-on-surface-variant"
+          >
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+
+        <label class="block text-sm font-medium mb-space-sm" for="list-name"
+          >Nome da lista</label
+        >
+        <input
+          id="list-name"
+          type="text"
+          maxlength="60"
+          placeholder="Nome da lista"
+          class="w-full h-14 px-space-md rounded-2xl bg-surface-container text-on-surface placeholder:text-on-surface-variant outline-none focus:ring-2 focus:ring-primary-container transition-all"
+        />
+
+        <p class="text-sm font-medium mt-space-lg mb-space-sm">Visibilidade</p>
+        <div
+          class="flex gap-1 p-1 rounded-2xl bg-surface-container"
+          id="visibility"
+        >
+          <button
+            type="button"
+            data-visibility="private"
+            class="flex-1 h-11 flex items-center justify-center gap-2 rounded-xl bg-primary-container text-on-primary-container font-medium shadow-sm transition-colors"
+          >
+            <span class="material-symbols-outlined text-lg">lock</span>
+            Privada
+          </button>
+          <button
+            type="button"
+            data-visibility="public"
+            class="flex-1 h-11 flex items-center justify-center gap-2 rounded-xl text-on-surface-variant font-medium transition-colors"
+          >
+            <span class="material-symbols-outlined text-lg">public</span>
+            Pública
+          </button>
+        </div>
+
+        <button
+          type="button"
+          id="create-list"
+          class="mt-space-lg w-full h-14 rounded-2xl bg-primary-container text-on-primary-container font-semibold flex items-center justify-center gap-2 shadow-lg active:scale-[0.98] transition-transform"
+        >
+          <span class="material-symbols-outlined">add</span>
+          Criar lista
+        </button>
+      </div>
+    </section>
+
+    <div
+      id="toast"
+      class="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 opacity-0 transition-opacity px-space-md py-space-sm rounded-xl bg-surface-container-highest text-on-surface text-sm shadow-xl"
+    >
+      Lista criada
+    </div>
+
+    <script>
+      (function initCreateListSheet() {
+        const options = document.querySelectorAll("#visibility button");
+        const toast = document.getElementById("toast");
+        let visibility = "private";
+
+        options.forEach((option) => {
+          option.addEventListener("click", () => {
+            visibility = option.dataset.visibility;
+            options.forEach((item) => {
+              const active = item === option;
+              item.classList.toggle("bg-primary-container", active);
+              item.classList.toggle("text-on-primary-container", active);
+              item.classList.toggle("text-on-surface-variant", !active);
+            });
+          });
+        });
+
+        document.getElementById("create-list").addEventListener("click", () => {
+          const name = document.getElementById("list-name").value.trim();
+          if (!name) {
+            document.getElementById("list-name").focus();
+            return;
+          }
+          toast.textContent = "Lista criada";
+          toast.classList.remove("opacity-0");
+          setTimeout(() => toast.classList.add("opacity-0"), 1800);
+        });
+      })();
+    </script>
+  </body>
+</html>

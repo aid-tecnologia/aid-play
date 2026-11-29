@@ -6,13 +6,17 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../comments/presentation/comments_section.dart';
 import '../../favorites/data/favorites_providers.dart';
+import '../../lists/presentation/add_to_list_sheet.dart';
 import '../../favorites/domain/favorite_channel.dart';
 import '../../ratings/data/rating_providers.dart';
 import '../../ratings/presentation/rate_review_modal.dart';
 import '../../../shared/utils/country_flag.dart';
+import '../../../shared/widgets/channel_card.dart';
+import '../../../shared/widgets/section_header.dart';
 import '../../../shared/widgets/live_badge.dart';
 import '../../../shared/widgets/state_widgets.dart';
 import '../application/catalog_providers.dart';
+import '../domain/catalog_models.dart';
 
 /// Detalhes do canal, fiel ao protótipo `aid_play_channel_details`.
 /// Avaliações e favoritos persistentes chegam nas Fases 4 e 5.
@@ -33,6 +37,17 @@ class _ChannelDetailsScreenState extends ConsumerState<ChannelDetailsScreen> {
     final channel = ref.watch(channelDetailsProvider(widget.channelId));
     final favorites = ref.watch(favoritesStreamProvider);
     final summary = ref.watch(ratingSummaryProvider(widget.channelId));
+    final channelData = switch (channel) {
+      AsyncData(:final value) => value,
+      _ => null,
+    };
+    final firstCategory =
+        channelData != null && channelData.categories.isNotEmpty
+        ? channelData.categories.first
+        : null;
+    final similar = ref.watch(
+      catalogPageProvider(CatalogQuery(category: firstCategory, limit: 7)),
+    );
     final streams = ref.watch(streamSourcesProvider(widget.channelId));
     final colors = Theme.of(context).colorScheme;
 
@@ -191,6 +206,16 @@ class _ChannelDetailsScreenState extends ConsumerState<ChannelDetailsScreen> {
                         label: Text(l10n.watchLive),
                       ),
                     ),
+                    const SizedBox(height: 8),
+                    SizedBox(
+                      height: 48,
+                      child: OutlinedButton.icon(
+                        onPressed: () =>
+                            AddToListSheet.show(context, channelId: data.id),
+                        icon: const Icon(Icons.playlist_add_rounded),
+                        label: Text(l10n.addToList),
+                      ),
+                    ),
                     const SizedBox(height: 24),
                     InkWell(
                       onTap: () => showModalBottomSheet<void>(
@@ -286,6 +311,34 @@ class _ChannelDetailsScreenState extends ConsumerState<ChannelDetailsScreen> {
               ),
               const SizedBox(height: 24),
               CommentsSection(channelId: data.id),
+              const SizedBox(height: 24),
+              SectionHeader(title: l10n.similarChannels),
+              similar.when(
+                data: (page) {
+                  final items = page.items
+                      .where((item) => item.id != data.id)
+                      .take(6)
+                      .toList();
+                  if (items.isEmpty) return const SizedBox.shrink();
+                  return SizedBox(
+                    height: 240,
+                    child: ListView.separated(
+                      scrollDirection: Axis.horizontal,
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      itemCount: items.length,
+                      separatorBuilder: (_, _) => const SizedBox(width: 12),
+                      itemBuilder: (_, index) => ChannelCard(
+                        channel: items[index],
+                        width: 280,
+                        onTap: () =>
+                            context.push('/channel/${items[index].id}'),
+                      ),
+                    ),
+                  );
+                },
+                loading: () => const SizedBox.shrink(),
+                error: (_, _) => const SizedBox.shrink(),
+              ),
             ],
           );
         },

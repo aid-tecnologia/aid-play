@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../shared/widgets/channel_card.dart';
 import '../../../shared/widgets/state_widgets.dart';
 import '../../catalog/application/catalog_providers.dart';
+import '../../catalog/application/discovery_providers.dart';
 
 /// Busca e descoberta com filtros de categoria, país e idioma.
 class ExploreScreen extends ConsumerStatefulWidget {
@@ -20,7 +21,7 @@ class ExploreScreen extends ConsumerStatefulWidget {
 class _ExploreScreenState extends ConsumerState<ExploreScreen> {
   final _searchController = TextEditingController();
   Timer? _debounce;
-  bool _sortAZ = false;
+  int _sort = 0; // 0 populares, 1 A-Z, 2 mais bem avaliados
 
   @override
   void dispose() {
@@ -44,6 +45,13 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
     final query = ref.watch(catalogQueryProvider);
     final facets = ref.watch(catalogFacetsProvider);
     final page = ref.watch(catalogPageProvider(query));
+    final popular = ref.watch(popularChannelIdsProvider);
+    final topRated = ref.watch(topRatedChannelIdsProvider);
+    List<String> ranked(String kind) =>
+        switch (kind == 'top' ? topRated : popular) {
+          AsyncData(:final value) => value,
+          _ => const <String>[],
+        };
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.explore)),
@@ -129,21 +137,25 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                               style: Theme.of(context).textTheme.titleMedium,
                             ),
                           ),
-                          DropdownButton<bool>(
-                            value: _sortAZ,
+                          DropdownButton<int>(
+                            value: _sort,
                             icon: const Icon(Icons.tune_rounded, size: 18),
                             items: [
                               DropdownMenuItem(
-                                value: false,
+                                value: 0,
                                 child: Text(l10n.sortMostPopular),
                               ),
                               DropdownMenuItem(
-                                value: true,
+                                value: 1,
                                 child: Text(l10n.sortAZ),
+                              ),
+                              DropdownMenuItem(
+                                value: 2,
+                                child: Text(l10n.topRatedChannels),
                               ),
                             ],
                             onChanged: (value) =>
-                                setState(() => _sortAZ = value ?? false),
+                                setState(() => _sort = value ?? 0),
                           ),
                         ],
                       ),
@@ -170,12 +182,26 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                             ),
                         delegate: SliverChildBuilderDelegate((_, index) {
                           final items = [...result.items];
-                          if (_sortAZ) {
+                          if (_sort == 1) {
                             items.sort(
                               (a, b) => a.name.toLowerCase().compareTo(
                                 b.name.toLowerCase(),
                               ),
                             );
+                          } else {
+                            final order = <String, int>{};
+                            for (final id in ranked(
+                              _sort == 2 ? 'top' : 'popular',
+                            )) {
+                              order.putIfAbsent(id, () => order.length);
+                            }
+                            if (order.isNotEmpty) {
+                              items.sort((a, b) {
+                                final ai = order[a.id] ?? order.length;
+                                final bi = order[b.id] ?? order.length;
+                                return ai.compareTo(bi);
+                              });
+                            }
                           }
                           final channel = items[index];
                           return ChannelCard(

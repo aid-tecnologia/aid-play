@@ -9,6 +9,8 @@ import '../../features/catalog/presentation/channel_details_screen.dart';
 import '../../features/catalog/presentation/channel_list_screen.dart';
 import '../../features/favorites/presentation/favorites_screen.dart';
 import '../../features/history/presentation/history_screen.dart';
+import '../../features/lists/presentation/list_detail_screen.dart';
+import '../../features/lists/presentation/lists_screen.dart';
 import '../../features/explore/presentation/explore_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
@@ -80,6 +82,12 @@ GoRouter createAppRouter({String initialLocation = '/splash'}) {
         path: '/channel/:channelId',
         builder: (_, state) =>
             ChannelDetailsScreen(channelId: state.pathParameters['channelId']!),
+      ),
+      GoRoute(path: '/lists', builder: (_, _) => const ListsScreen()),
+      GoRoute(
+        path: '/lists/:playlistId',
+        builder: (_, state) =>
+            ListDetailScreen(playlistId: state.pathParameters['playlistId']!),
       ),
       GoRoute(path: '/settings', builder: (_, _) => const SettingsScreen()),
       GoRoute(
