@@ -24,13 +24,13 @@ Todas as telas do AID Play devem ser conferidas contra o protótipo corresponden
 | `aid_play_explore` | `ExploreScreen` | 2 | ✅/⚠️ | Passe de fidelidade aplicado: mic, labels, filtros, ordenação "Mais populares"/"A-Z". Cards usam logos (catálogo não tem thumbnails) |
 | `aid_play_category_details` | `ChannelListScreen` | 2 | ⚠️ parcial | Lista filtrada com paginação; sem arte de destaque |
 | `aid_play_channel_details` | `ChannelDetailsScreen` | 2 | ✅/⚠️ | Passe de fidelidade aplicado: hero em gradiente, compartilhar, favorito visual, avaliações em breve, streams. Faltam descrição (inexistente no catálogo), avaliações reais (F5) e similares |
-| `aid_play_sign_in` | `SignInScreen` | 5 | ✅/⚠️ | Layout fiel validado no aparelho; OAuth Google/Apple permanece placeholder |
-| `aid_play_sign_up_register` | `SignUpScreen` | 5 | ✅/⚠️ | Layout fiel; depende da migration para criar perfil |
+| `aid_play_sign_in` | `SignInScreen` | 5 | ✅/⚠️ | Login real validado no aparelho; OAuth Google/Apple permanece placeholder |
+| `aid_play_sign_up_register` | `SignUpScreen` | 5 | ✅ | Cadastro real com perfil criado por trigger |
 | `aid_play_forgot_password` | `ForgotPasswordScreen` | 5 | ✅ | Fluxo de recuperação com Supabase Auth |
-| `aid_play_email_verification` | `EmailVerificationScreen` | 5 | ✅/⚠️ | Reenvio de e-mail; bloqueio de avaliações depende da migration |
+| `aid_play_email_verification` | `EmailVerificationScreen` | 5 | ✅/⚠️ | Reenvio de e-mail; verificação conferida no perfil |
 | `aid_play_live_player` | `PlayerScreen` | 3 | ✅/⚠️ | Overlay de controles, LIVE, fonte/qualidade, fullscreen, fontes, avaliação em breve. Glassmorphism do spec ainda simplificado |
-| `aid_play_rate_review_modal` | `RateReviewModal` | 5 | ✅/⚠️ | Modal 1–5 estrelas + comentário; depende da migration/RLS |
-| `aid_play_ratings_reviews` | `RatingsReviewsScreen` | 5 | ✅/⚠️ | Média, distribuição e feed; leitura pública de notas na migration |
+| `aid_play_rate_review_modal` | `RateReviewModal` | 5 | ✅ | Modal 1–5 estrelas + comentário; escrita real validada no aparelho |
+| `aid_play_ratings_reviews` | `RatingsReviewsScreen` | 5 | ✅ | Média, distribuição e feed com leitura pública de notas |
 | `aid_play_history` | `HistoryScreen` | 4 | ✅/⚠️ | Continuar assistindo, grupos por data, filtros, limpar, card de sincronização. Faltam dados de nuvem (F5) |
 | `aid_play_profile` | `ProfileScreen` | 4/5 | ✅/⚠️ | Avatar, contadores reais, seções e atalhos. Avaliações e conta entram na F5 |
 | `aid_play_settings` | `SettingsScreen` | 4 | ✅/⚠️ | Preferências locais persistentes e reconciliação manual. Conta/assinatura entram na F5 |

@@ -365,6 +365,8 @@ GRANT USAGE ON SCHEMA public TO anon, authenticated;
 -- Público (anon): somente leitura do que é público.
 GRANT SELECT ON public.profiles TO anon, authenticated;
 GRANT SELECT ON public.comments TO anon, authenticated;
+-- ADR-007: média/contagem de notas são públicas (a policy sozinha não basta).
+GRANT SELECT ON public.ratings TO anon, authenticated;
 
 -- Autenticado: CRUD apenas nas próprias entidades (RLS filtra as linhas).
 GRANT SELECT, INSERT, UPDATE, DELETE

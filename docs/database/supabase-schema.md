@@ -113,8 +113,9 @@ Detalhes que valem registro:
 
 ## Papéis, grants e chaves
 
-- `anon`: `USAGE` em `public` + `SELECT` em `profiles` e `comments` (apenas
-  linhas visíveis, por RLS).
+- `anon`: `USAGE` em `public` + `SELECT` em `profiles`, `comments` e `ratings`
+  (apenas linhas visíveis, por RLS). O `GRANT SELECT` em `ratings` é necessário
+  mesmo com a policy pública — sem ele o PostgREST retorna 42501.
 - `authenticated`: `USAGE` + `SELECT/INSERT/UPDATE/DELETE` nas tabelas do
   usuário; `SELECT` em `moderation_log` (filtrado por RLS).
 - `service_role`: `INSERT/SELECT` em `moderation_log`; usado **somente** em

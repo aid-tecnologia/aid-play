@@ -482,7 +482,7 @@ Objetivo: disponibilizar funcionalidades comunitárias.
 
 **Entregável consolidado da Fase 5:** aplicativo com contas e dados sincronizados.
 
-> **Fase 5 em implementação em 29/11/2026:** 70 testes Dart aprovados (12 de autenticação, 19 de comunidade, 39 anteriores); `flutter analyze` sem issues; build APK dev aprovado; telas Entrar/Criar conta renderizadas no dispositivo. Migration `supabase/migrations/0001_init.sql` escrita com 9 tabelas, trigger de perfil, 19 policies RLS (incluindo leitura pública de `ratings` para média/contagem) e proteção contra escalada de `role`. **Pendência bloqueante para validação ponta a ponta:** aplicar a migration no projeto Supabase (requer `supabase link` + `supabase db push` ou colar o SQL no Dashboard) — sem isso, sign-up cria o usuário no Auth, mas não há tabelas/policies para perfil, favoritos, avaliações e comentários.
+> **Fase 5 validada em 29/11/2026:** 70 testes Dart aprovados (12 de autenticação, 19 de comunidade, 39 anteriores); `flutter analyze` sem issues; build APK dev aprovado. Migration aplicada no Supabase (9 tabelas, trigger de perfil, policies RLS, proteção contra escalada de `role`) com um ajuste pós-aplicação: `GRANT SELECT ON public.ratings TO anon, authenticated` (a policy sozinha não bastava). Validação real: cadastro criou perfil via trigger; login no aparelho exibiu nome/e-mail do usuário; avaliação 5★ e comentário salvos via app e exibidos com média/contagem; leitura pública de notas, isolamento de favoritos entre usuários, negação de edição de comentário alheio e unicidade de denúncia (409) confirmados via REST com tokens de dois usuários.
 
 ## Fase 6 — Descoberta e recursos sociais
 
