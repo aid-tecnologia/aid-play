@@ -30,6 +30,8 @@
 
 Todos os arquivos, exceto `manifest.json`, são **gzip** com `mtime=0` (geração determinística). O checksum SHA-256 é calculado sobre os bytes compactados e conferido pelo aplicativo antes de descomprimir (ADR-002).
 
+O aplicativo lê os artefatos em `https://raw.githubusercontent.com/aid-tecnologia/aid-play/main/catalog/generated`. Por isso o repositório precisa ser **público**: URLs `raw.githubusercontent.com` de repositórios privados retornam 404 sem autenticação, e nunca se deve embarcar um token no cliente.
+
 ## Versionamento
 
 `version` = primeiros 16 caracteres do SHA-256 do payload canônico completo. Se as fontes não mudarem, a versão permanece a mesma e o aplicativo reaproveita o cache local.
