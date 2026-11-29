@@ -1,0 +1,473 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_pt.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations? of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations);
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('pt', 'BR'),
+    Locale('pt'),
+  ];
+
+  /// Nome do aplicativo exibido na barra de título e no onboarding.
+  ///
+  /// In pt, this message translates to:
+  /// **'AID Play'**
+  String get appName;
+
+  /// Rótulo da aba inicial na navegação inferior.
+  ///
+  /// In pt, this message translates to:
+  /// **'Início'**
+  String get home;
+
+  /// Rótulo da aba de descoberta de canais.
+  ///
+  /// In pt, this message translates to:
+  /// **'Explorar'**
+  String get explore;
+
+  /// Rótulo da aba com os canais salvos pelo usuário.
+  ///
+  /// In pt, this message translates to:
+  /// **'Favoritos'**
+  String get favorites;
+
+  /// Rótulo da aba com os canais assistidos recentemente.
+  ///
+  /// In pt, this message translates to:
+  /// **'Histórico'**
+  String get history;
+
+  /// Rótulo da aba de perfil do usuário.
+  ///
+  /// In pt, this message translates to:
+  /// **'Perfil'**
+  String get profile;
+
+  /// Título da tela de ajustes do aplicativo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Configurações'**
+  String get settings;
+
+  /// Texto de sugestão no campo de busca.
+  ///
+  /// In pt, this message translates to:
+  /// **'Buscar canais'**
+  String get searchHint;
+
+  /// Selo curto que indica transmissão em andamento.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ao vivo'**
+  String get live;
+
+  /// Ação para abrir a lista completa de uma seção.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ver todos'**
+  String get seeAll;
+
+  /// Mensagem exibida enquanto os dados são carregados.
+  ///
+  /// In pt, this message translates to:
+  /// **'Carregando...'**
+  String get loading;
+
+  /// Mensagem genérica de erro para falhas inesperadas.
+  ///
+  /// In pt, this message translates to:
+  /// **'Algo deu errado'**
+  String get errorGeneric;
+
+  /// Rótulo do botão que repete uma operação falha.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tentar novamente'**
+  String get retry;
+
+  /// Título exibido quando uma lista está vazia.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nada por aqui'**
+  String get emptyTitle;
+
+  /// Texto de apoio exibido abaixo do título de lista vazia.
+  ///
+  /// In pt, this message translates to:
+  /// **'Volte em breve para descobrir novos canais.'**
+  String get emptyMessage;
+
+  /// Título do filtro por gênero de canais.
+  ///
+  /// In pt, this message translates to:
+  /// **'Categorias'**
+  String get categories;
+
+  /// Título do filtro por país de origem dos canais.
+  ///
+  /// In pt, this message translates to:
+  /// **'Países'**
+  String get countries;
+
+  /// Título do filtro por idioma de transmissão.
+  ///
+  /// In pt, this message translates to:
+  /// **'Idiomas'**
+  String get languages;
+
+  /// Opção que remove o filtro atual e mostra todos os itens.
+  ///
+  /// In pt, this message translates to:
+  /// **'Todos'**
+  String get all;
+
+  /// Rótulo do botão que inicia a reprodução do canal.
+  ///
+  /// In pt, this message translates to:
+  /// **'Assistir ao vivo'**
+  String get watchLive;
+
+  /// Título da tela com informações do canal selecionado.
+  ///
+  /// In pt, this message translates to:
+  /// **'Detalhes do canal'**
+  String get channelDetails;
+
+  /// Título da seção com a nota dada pelos espectadores.
+  ///
+  /// In pt, this message translates to:
+  /// **'Avaliações'**
+  String get viewerRatings;
+
+  /// Título da seção de opiniões publicadas pelos usuários.
+  ///
+  /// In pt, this message translates to:
+  /// **'Comentários da comunidade'**
+  String get communityReviews;
+
+  /// Título da lista de canais relacionados.
+  ///
+  /// In pt, this message translates to:
+  /// **'Canais semelhantes'**
+  String get similarChannels;
+
+  /// Mensagem exibida quando o canal não está no ar.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma transmissão no momento'**
+  String get noStreams;
+
+  /// Título genérico para a lista de transmissões disponíveis.
+  ///
+  /// In pt, this message translates to:
+  /// **'Transmissões'**
+  String get streams;
+
+  /// Opção de ordenação pelos canais mais assistidos.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mais populares'**
+  String get sortMostPopular;
+
+  /// Opção de ordenação alfabética do A ao Z.
+  ///
+  /// In pt, this message translates to:
+  /// **'A-Z'**
+  String get sortAZ;
+
+  /// Rótulo do botão para avançar sem concluir a etapa.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pular'**
+  String get skip;
+
+  /// Rótulo do botão para avançar para a próxima etapa.
+  ///
+  /// In pt, this message translates to:
+  /// **'Continuar'**
+  String get continueLabel;
+
+  /// Rótulo do botão de autenticação.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entrar'**
+  String get signIn;
+
+  /// Pergunta exibida antes do botão de entrar.
+  ///
+  /// In pt, this message translates to:
+  /// **'Já tem uma conta?'**
+  String get alreadyAccount;
+
+  /// Título da seção com transmissões em destaque.
+  ///
+  /// In pt, this message translates to:
+  /// **'Destaques ao vivo'**
+  String get featuredLive;
+
+  /// Título da seção com canais transmitindo neste instante.
+  ///
+  /// In pt, this message translates to:
+  /// **'No ar agora'**
+  String get onAirNow;
+
+  /// Título da seção de canais mais populares.
+  ///
+  /// In pt, this message translates to:
+  /// **'Canais populares'**
+  String get popularChannels;
+
+  /// Título da seção de canais com melhor avaliação.
+  ///
+  /// In pt, this message translates to:
+  /// **'Canais mais bem avaliados'**
+  String get topRatedChannels;
+
+  /// Título da seção com os últimos canais assistidos.
+  ///
+  /// In pt, this message translates to:
+  /// **'Assistidos recentemente'**
+  String get recentlyWatched;
+
+  /// Título da lista de canais com transmissão ativa.
+  ///
+  /// In pt, this message translates to:
+  /// **'Canais ao vivo'**
+  String get liveChannels;
+
+  /// Título da lista de resultados da busca de canais.
+  ///
+  /// In pt, this message translates to:
+  /// **'Canais encontrados'**
+  String get channelsFound;
+
+  /// Mensagem exibida durante a sincronização de dados locais.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sincronizando...'**
+  String get syncing;
+
+  /// Rótulo do número da versão do aplicativo nas configurações.
+  ///
+  /// In pt, this message translates to:
+  /// **'Versão'**
+  String get version;
+
+  /// Título da primeira tela de introdução.
+  ///
+  /// In pt, this message translates to:
+  /// **'TV ao vivo, do seu jeito'**
+  String get onboarding1Title;
+
+  /// Texto da primeira tela de introdução.
+  ///
+  /// In pt, this message translates to:
+  /// **'Descubra canais de todo o mundo e assista onde estiver.'**
+  String get onboarding1Body;
+
+  /// Título da segunda tela de introdução, sobre favoritos.
+  ///
+  /// In pt, this message translates to:
+  /// **'Guarde o que você ama'**
+  String get onboarding2Title;
+
+  /// Texto da segunda tela de introdução, sobre favoritos.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salve seus canais favoritos e encontre tudo em um só lugar.'**
+  String get onboarding2Body;
+
+  /// Título da terceira tela de introdução, sobre avaliações.
+  ///
+  /// In pt, this message translates to:
+  /// **'Compartilhe sua opinião'**
+  String get onboarding3Title;
+
+  /// Texto da terceira tela de introdução, sobre avaliações.
+  ///
+  /// In pt, this message translates to:
+  /// **'Avalie canais e comente com a comunidade.'**
+  String get onboarding3Body;
+
+  /// Mensagem exibida quando a lista de favoritos está vazia.
+  ///
+  /// In pt, this message translates to:
+  /// **'Você ainda não tem favoritos'**
+  String get noFavorites;
+
+  /// Mensagem exibida quando o histórico de reprodução está vazio.
+  ///
+  /// In pt, this message translates to:
+  /// **'Seu histórico está vazio'**
+  String get noHistory;
+
+  /// Rótulo do filtro de categoria de canais.
+  ///
+  /// In pt, this message translates to:
+  /// **'Filtrar por categoria'**
+  String get filterByCategory;
+
+  /// Rótulo do filtro de país de canais.
+  ///
+  /// In pt, this message translates to:
+  /// **'Filtrar por país'**
+  String get filterByCountry;
+
+  /// Rótulo do filtro de idioma de canais.
+  ///
+  /// In pt, this message translates to:
+  /// **'Filtrar por idioma'**
+  String get filterByLanguage;
+
+  /// Rótulo do seletor de critério de ordenação.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ordenar por'**
+  String get sortBy;
+
+  /// Selo curto que indica que o usuário ou serviço está disponível.
+  ///
+  /// In pt, this message translates to:
+  /// **'Online'**
+  String get online;
+
+  /// Selo curto que indica que o usuário ou serviço está indisponível.
+  ///
+  /// In pt, this message translates to:
+  /// **'Offline'**
+  String get offline;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['pt'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when language+country codes are specified.
+  switch (locale.languageCode) {
+    case 'pt':
+      {
+        switch (locale.countryCode) {
+          case 'BR':
+            return AppLocalizationsPtBr();
+        }
+        break;
+      }
+  }
+
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'pt':
+      return AppLocalizationsPt();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

@@ -9,6 +9,10 @@ abstract interface class CatalogRepository {
 
   Future<CatalogPage> query(CatalogQuery query);
 
+  Future<CatalogFacets> facets();
+
+  Future<CatalogChannel?> channelById(String channelId);
+
   Future<List<CatalogStream>> streamsFor(String channelId);
 
   Future<void> clear();

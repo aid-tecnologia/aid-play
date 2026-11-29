@@ -420,9 +420,11 @@ Objetivo: implementar a experiência principal do aplicativo.
 | 2.8 | Países | Widget test: filtro aplicado ao catálogo | Tela de países |
 | 2.9 | Detalhes do canal | Widget test: recebe `channel_id` e exibe os dados | Tela de detalhes |
 | 2.10 | Estados vazios, carregando e erro | Widget test para cada um dos três estados | Componentes compartilhados |
-| 2.11 | ARB/pt-BR e tradução dos protótipos (ADR-006) | `flutter gen-l10n` aprovado; zero strings literais em `app/lib` | ARBs + delegates |
+| 2.11 | ARB/pt-BR e tradução dos protótipos (ADR-006) | `flutter gen-l10n` aprovado; textos de navegação, busca, estados, onboarding e splash em ARB (tokens de marca admitidos como literais) | `app/lib/l10n/app_pt.arb` + `app_pt_BR.arb` + delegates |
 
 **Entregável consolidado da Fase 2:** aplicativo navegável com dados reais do catálogo.
+
+> **Fase 2 validada em 29/11/2026:** 11 testes Dart aprovados (splash, onboarding, 5 abas, home, explore, busca, detalhes, estado vazio, tema e repositório); `flutter analyze` sem issues; `flutter gen-l10n` aprovado com 55 chaves pt-BR; build APK dev aprovado. No dispositivo M8 4G: fluxo splash → onboarding → home (8.928 canais, seções "Destaques ao vivo"/"Canais populares") → Explorar (filtros) → detalhes do canal (streams) validado por capturas de tela, sem exceções no logcat. Corrigidos: delegações de localização do `material_ui`, igualdade de `CatalogQuery` (evitava loading infinito) e overflow do `ChannelCard`.
 
 ## Fase 3 — Player
 

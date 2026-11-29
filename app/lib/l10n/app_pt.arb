@@ -1,0 +1,224 @@
+{
+  "@@locale": "pt",
+
+  "appName": "AID Play",
+  "@appName": {
+    "description": "Nome do aplicativo exibido na barra de título e no onboarding."
+  },
+  "home": "Início",
+  "@home": {
+    "description": "Rótulo da aba inicial na navegação inferior."
+  },
+  "explore": "Explorar",
+  "@explore": {
+    "description": "Rótulo da aba de descoberta de canais."
+  },
+  "favorites": "Favoritos",
+  "@favorites": {
+    "description": "Rótulo da aba com os canais salvos pelo usuário."
+  },
+  "history": "Histórico",
+  "@history": {
+    "description": "Rótulo da aba com os canais assistidos recentemente."
+  },
+  "profile": "Perfil",
+  "@profile": {
+    "description": "Rótulo da aba de perfil do usuário."
+  },
+  "settings": "Configurações",
+  "@settings": {
+    "description": "Título da tela de ajustes do aplicativo."
+  },
+  "searchHint": "Buscar canais",
+  "@searchHint": {
+    "description": "Texto de sugestão no campo de busca."
+  },
+  "live": "Ao vivo",
+  "@live": {
+    "description": "Selo curto que indica transmissão em andamento."
+  },
+  "seeAll": "Ver todos",
+  "@seeAll": {
+    "description": "Ação para abrir a lista completa de uma seção."
+  },
+  "loading": "Carregando...",
+  "@loading": {
+    "description": "Mensagem exibida enquanto os dados são carregados."
+  },
+  "errorGeneric": "Algo deu errado",
+  "@errorGeneric": {
+    "description": "Mensagem genérica de erro para falhas inesperadas."
+  },
+  "retry": "Tentar novamente",
+  "@retry": {
+    "description": "Rótulo do botão que repete uma operação falha."
+  },
+  "emptyTitle": "Nada por aqui",
+  "@emptyTitle": {
+    "description": "Título exibido quando uma lista está vazia."
+  },
+  "emptyMessage": "Volte em breve para descobrir novos canais.",
+  "@emptyMessage": {
+    "description": "Texto de apoio exibido abaixo do título de lista vazia."
+  },
+  "categories": "Categorias",
+  "@categories": {
+    "description": "Título do filtro por gênero de canais."
+  },
+  "countries": "Países",
+  "@countries": {
+    "description": "Título do filtro por país de origem dos canais."
+  },
+  "languages": "Idiomas",
+  "@languages": {
+    "description": "Título do filtro por idioma de transmissão."
+  },
+  "all": "Todos",
+  "@all": {
+    "description": "Opção que remove o filtro atual e mostra todos os itens."
+  },
+  "watchLive": "Assistir ao vivo",
+  "@watchLive": {
+    "description": "Rótulo do botão que inicia a reprodução do canal."
+  },
+  "channelDetails": "Detalhes do canal",
+  "@channelDetails": {
+    "description": "Título da tela com informações do canal selecionado."
+  },
+  "viewerRatings": "Avaliações",
+  "@viewerRatings": {
+    "description": "Título da seção com a nota dada pelos espectadores."
+  },
+  "communityReviews": "Comentários da comunidade",
+  "@communityReviews": {
+    "description": "Título da seção de opiniões publicadas pelos usuários."
+  },
+  "similarChannels": "Canais semelhantes",
+  "@similarChannels": {
+    "description": "Título da lista de canais relacionados."
+  },
+  "noStreams": "Nenhuma transmissão no momento",
+  "@noStreams": {
+    "description": "Mensagem exibida quando o canal não está no ar."
+  },
+  "streams": "Transmissões",
+  "@streams": {
+    "description": "Título genérico para a lista de transmissões disponíveis."
+  },
+  "sortMostPopular": "Mais populares",
+  "@sortMostPopular": {
+    "description": "Opção de ordenação pelos canais mais assistidos."
+  },
+  "sortAZ": "A-Z",
+  "@sortAZ": {
+    "description": "Opção de ordenação alfabética do A ao Z."
+  },
+  "skip": "Pular",
+  "@skip": {
+    "description": "Rótulo do botão para avançar sem concluir a etapa."
+  },
+  "continueLabel": "Continuar",
+  "@continueLabel": {
+    "description": "Rótulo do botão para avançar para a próxima etapa."
+  },
+  "signIn": "Entrar",
+  "@signIn": {
+    "description": "Rótulo do botão de autenticação."
+  },
+  "alreadyAccount": "Já tem uma conta?",
+  "@alreadyAccount": {
+    "description": "Pergunta exibida antes do botão de entrar."
+  },
+  "featuredLive": "Destaques ao vivo",
+  "@featuredLive": {
+    "description": "Título da seção com transmissões em destaque."
+  },
+  "onAirNow": "No ar agora",
+  "@onAirNow": {
+    "description": "Título da seção com canais transmitindo neste instante."
+  },
+  "popularChannels": "Canais populares",
+  "@popularChannels": {
+    "description": "Título da seção de canais mais populares."
+  },
+  "topRatedChannels": "Canais mais bem avaliados",
+  "@topRatedChannels": {
+    "description": "Título da seção de canais com melhor avaliação."
+  },
+  "recentlyWatched": "Assistidos recentemente",
+  "@recentlyWatched": {
+    "description": "Título da seção com os últimos canais assistidos."
+  },
+  "liveChannels": "Canais ao vivo",
+  "@liveChannels": {
+    "description": "Título da lista de canais com transmissão ativa."
+  },
+  "channelsFound": "Canais encontrados",
+  "@channelsFound": {
+    "description": "Título da lista de resultados da busca de canais."
+  },
+  "syncing": "Sincronizando...",
+  "@syncing": {
+    "description": "Mensagem exibida durante a sincronização de dados locais."
+  },
+  "version": "Versão",
+  "@version": {
+    "description": "Rótulo do número da versão do aplicativo nas configurações."
+  },
+  "onboarding1Title": "TV ao vivo, do seu jeito",
+  "@onboarding1Title": {
+    "description": "Título da primeira tela de introdução."
+  },
+  "onboarding1Body": "Descubra canais de todo o mundo e assista onde estiver.",
+  "@onboarding1Body": {
+    "description": "Texto da primeira tela de introdução."
+  },
+  "onboarding2Title": "Guarde o que você ama",
+  "@onboarding2Title": {
+    "description": "Título da segunda tela de introdução, sobre favoritos."
+  },
+  "onboarding2Body": "Salve seus canais favoritos e encontre tudo em um só lugar.",
+  "@onboarding2Body": {
+    "description": "Texto da segunda tela de introdução, sobre favoritos."
+  },
+  "onboarding3Title": "Compartilhe sua opinião",
+  "@onboarding3Title": {
+    "description": "Título da terceira tela de introdução, sobre avaliações."
+  },
+  "onboarding3Body": "Avalie canais e comente com a comunidade.",
+  "@onboarding3Body": {
+    "description": "Texto da terceira tela de introdução, sobre avaliações."
+  },
+  "noFavorites": "Você ainda não tem favoritos",
+  "@noFavorites": {
+    "description": "Mensagem exibida quando a lista de favoritos está vazia."
+  },
+  "noHistory": "Seu histórico está vazio",
+  "@noHistory": {
+    "description": "Mensagem exibida quando o histórico de reprodução está vazio."
+  },
+  "filterByCategory": "Filtrar por categoria",
+  "@filterByCategory": {
+    "description": "Rótulo do filtro de categoria de canais."
+  },
+  "filterByCountry": "Filtrar por país",
+  "@filterByCountry": {
+    "description": "Rótulo do filtro de país de canais."
+  },
+  "filterByLanguage": "Filtrar por idioma",
+  "@filterByLanguage": {
+    "description": "Rótulo do filtro de idioma de canais."
+  },
+  "sortBy": "Ordenar por",
+  "@sortBy": {
+    "description": "Rótulo do seletor de critério de ordenação."
+  },
+  "online": "Online",
+  "@online": {
+    "description": "Selo curto que indica que o usuário ou serviço está disponível."
+  },
+  "offline": "Offline",
+  "@offline": {
+    "description": "Selo curto que indica que o usuário ou serviço está indisponível."
+  }
+}

@@ -2,7 +2,7 @@
 
 Aplicativo de **televisão ao vivo pela internet (IPTV)** da **AID Tecnologia**. O produto permite descobrir canais por país, idioma e categoria, assistir a transmissões HLS, favoritar canais, avaliar emissoras e compartilhar comentários.
 
-> **Status:** **Fases 0 e 1 validadas**. O app Flutter em `app/` possui tema, flavors, CI, telemetria Firebase ativa e catálogo IPTV-org com cache SQLite, paginação e filtros. Próxima etapa: Fase 2 (interface e navegação).
+> **Status:** **Fases 0, 1 e 2 validadas**. O app Flutter em `app/` possui tema, flavors, CI, telemetria Firebase ativa, catálogo IPTV-org com cache SQLite e interface completa em pt-BR: splash, onboarding, navegação com 5 abas, home, explorar com filtros e detalhes do canal. Próxima etapa: Fase 3 (player HLS).
 
 ## Visão geral
 

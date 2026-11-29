@@ -1,35 +1,126 @@
+import 'package:aid_play/l10n/app_localizations.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../catalog/presentation/catalog_screen.dart';
+import '../../../shared/widgets/channel_card.dart';
+import '../../../shared/widgets/section_header.dart';
+import '../../../shared/widgets/state_widgets.dart';
+import '../../catalog/application/catalog_providers.dart';
+import '../../catalog/domain/catalog_models.dart';
 
-/// Tela inicial provisória da Fase 0/1 — substituída na Fase 2.
-class HomeScreen extends StatelessWidget {
+/// Tela inicial com dados reais do catálogo.
+class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final query = const CatalogQuery(limit: 10);
+    final page = ref.watch(catalogPageProvider(query));
+    final facets = ref.watch(catalogFacetsProvider);
+
     return Scaffold(
       appBar: AppBar(
-        title: const Text('AID Play'),
+        title: Text(l10n.home),
         actions: [
           IconButton(
-            tooltip: 'Catálogo',
-            icon: const Icon(Icons.list_alt_rounded),
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(builder: (_) => const CatalogScreen()),
-            ),
+            tooltip: l10n.explore,
+            icon: const Icon(Icons.search_rounded),
+            onPressed: () => context.go('/explore'),
           ),
         ],
       ),
-      body: const Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.live_tv_rounded, size: 64),
-            SizedBox(height: 16),
-            Text('Infraestrutura das Fases 0 e 1 pronta'),
-          ],
+      body: page.when(
+        loading: () => const LoadingState(),
+        error: (error, _) => ErrorState(
+          message: '$error',
+          onRetry: () => ref.invalidate(catalogManifestProvider),
         ),
+        data: (result) {
+          if (result.items.isEmpty) {
+            return EmptyState(
+              title: l10n.emptyTitle,
+              message: l10n.emptyMessage,
+              icon: Icons.live_tv_rounded,
+            );
+          }
+          final active = result.items.where((item) => item.active).toList();
+          return RefreshIndicator(
+            onRefresh: () async => ref.invalidate(catalogManifestProvider),
+            child: ListView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: const EdgeInsets.only(bottom: 24),
+              children: [
+                SectionHeader(
+                  title: l10n.featuredLive,
+                  actionLabel: l10n.onAirNow,
+                  onAction: () => context.go('/explore'),
+                ),
+                SizedBox(
+                  height: 240,
+                  child: ListView.separated(
+                    scrollDirection: Axis.horizontal,
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    itemCount: active.take(5).length,
+                    separatorBuilder: (_, _) => const SizedBox(width: 12),
+                    itemBuilder: (_, index) => ChannelCard(
+                      channel: active[index],
+                      width: 280,
+                      onTap: () => context.push('/channel/${active[index].id}'),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Wrap(
+                    spacing: 8,
+                    children: facets.when(
+                      data: (data) => data.categories.keys
+                          .take(6)
+                          .map(
+                            (category) => ActionChip(
+                              label: Text(category),
+                              onPressed: () =>
+                                  context.go('/category/$category'),
+                            ),
+                          )
+                          .toList(),
+                      loading: () => const <Widget>[],
+                      error: (_, _) => const <Widget>[],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                SectionHeader(
+                  title: l10n.popularChannels,
+                  actionLabel: l10n.seeAll,
+                  onAction: () => context.go('/explore'),
+                ),
+                GridView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    mainAxisSpacing: 12,
+                    crossAxisSpacing: 12,
+                    childAspectRatio: 0.95,
+                  ),
+                  itemCount: result.items.take(8).length,
+                  itemBuilder: (_, index) {
+                    final channel = result.items[index];
+                    return ChannelCard(
+                      channel: channel,
+                      onTap: () => context.push('/channel/${channel.id}'),
+                    );
+                  },
+                ),
+              ],
+            ),
+          );
+        },
       ),
     );
   }

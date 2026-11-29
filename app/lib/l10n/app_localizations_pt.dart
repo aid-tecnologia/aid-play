@@ -1,0 +1,350 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Portuguese (`pt`).
+class AppLocalizationsPt extends AppLocalizations {
+  AppLocalizationsPt([String locale = 'pt']) : super(locale);
+
+  @override
+  String get appName => 'AID Play';
+
+  @override
+  String get home => 'Início';
+
+  @override
+  String get explore => 'Explorar';
+
+  @override
+  String get favorites => 'Favoritos';
+
+  @override
+  String get history => 'Histórico';
+
+  @override
+  String get profile => 'Perfil';
+
+  @override
+  String get settings => 'Configurações';
+
+  @override
+  String get searchHint => 'Buscar canais';
+
+  @override
+  String get live => 'Ao vivo';
+
+  @override
+  String get seeAll => 'Ver todos';
+
+  @override
+  String get loading => 'Carregando...';
+
+  @override
+  String get errorGeneric => 'Algo deu errado';
+
+  @override
+  String get retry => 'Tentar novamente';
+
+  @override
+  String get emptyTitle => 'Nada por aqui';
+
+  @override
+  String get emptyMessage => 'Volte em breve para descobrir novos canais.';
+
+  @override
+  String get categories => 'Categorias';
+
+  @override
+  String get countries => 'Países';
+
+  @override
+  String get languages => 'Idiomas';
+
+  @override
+  String get all => 'Todos';
+
+  @override
+  String get watchLive => 'Assistir ao vivo';
+
+  @override
+  String get channelDetails => 'Detalhes do canal';
+
+  @override
+  String get viewerRatings => 'Avaliações';
+
+  @override
+  String get communityReviews => 'Comentários da comunidade';
+
+  @override
+  String get similarChannels => 'Canais semelhantes';
+
+  @override
+  String get noStreams => 'Nenhuma transmissão no momento';
+
+  @override
+  String get streams => 'Transmissões';
+
+  @override
+  String get sortMostPopular => 'Mais populares';
+
+  @override
+  String get sortAZ => 'A-Z';
+
+  @override
+  String get skip => 'Pular';
+
+  @override
+  String get continueLabel => 'Continuar';
+
+  @override
+  String get signIn => 'Entrar';
+
+  @override
+  String get alreadyAccount => 'Já tem uma conta?';
+
+  @override
+  String get featuredLive => 'Destaques ao vivo';
+
+  @override
+  String get onAirNow => 'No ar agora';
+
+  @override
+  String get popularChannels => 'Canais populares';
+
+  @override
+  String get topRatedChannels => 'Canais mais bem avaliados';
+
+  @override
+  String get recentlyWatched => 'Assistidos recentemente';
+
+  @override
+  String get liveChannels => 'Canais ao vivo';
+
+  @override
+  String get channelsFound => 'Canais encontrados';
+
+  @override
+  String get syncing => 'Sincronizando...';
+
+  @override
+  String get version => 'Versão';
+
+  @override
+  String get onboarding1Title => 'TV ao vivo, do seu jeito';
+
+  @override
+  String get onboarding1Body =>
+      'Descubra canais de todo o mundo e assista onde estiver.';
+
+  @override
+  String get onboarding2Title => 'Guarde o que você ama';
+
+  @override
+  String get onboarding2Body =>
+      'Salve seus canais favoritos e encontre tudo em um só lugar.';
+
+  @override
+  String get onboarding3Title => 'Compartilhe sua opinião';
+
+  @override
+  String get onboarding3Body => 'Avalie canais e comente com a comunidade.';
+
+  @override
+  String get noFavorites => 'Você ainda não tem favoritos';
+
+  @override
+  String get noHistory => 'Seu histórico está vazio';
+
+  @override
+  String get filterByCategory => 'Filtrar por categoria';
+
+  @override
+  String get filterByCountry => 'Filtrar por país';
+
+  @override
+  String get filterByLanguage => 'Filtrar por idioma';
+
+  @override
+  String get sortBy => 'Ordenar por';
+
+  @override
+  String get online => 'Online';
+
+  @override
+  String get offline => 'Offline';
+}
+
+/// The translations for Portuguese, as used in Brazil (`pt_BR`).
+class AppLocalizationsPtBr extends AppLocalizationsPt {
+  AppLocalizationsPtBr() : super('pt_BR');
+
+  @override
+  String get appName => 'AID Play';
+
+  @override
+  String get home => 'Início';
+
+  @override
+  String get explore => 'Explorar';
+
+  @override
+  String get favorites => 'Favoritos';
+
+  @override
+  String get history => 'Histórico';
+
+  @override
+  String get profile => 'Perfil';
+
+  @override
+  String get settings => 'Configurações';
+
+  @override
+  String get searchHint => 'Buscar canais';
+
+  @override
+  String get live => 'Ao vivo';
+
+  @override
+  String get seeAll => 'Ver todos';
+
+  @override
+  String get loading => 'Carregando...';
+
+  @override
+  String get errorGeneric => 'Algo deu errado';
+
+  @override
+  String get retry => 'Tentar novamente';
+
+  @override
+  String get emptyTitle => 'Nada por aqui';
+
+  @override
+  String get emptyMessage => 'Volte em breve para descobrir novos canais.';
+
+  @override
+  String get categories => 'Categorias';
+
+  @override
+  String get countries => 'Países';
+
+  @override
+  String get languages => 'Idiomas';
+
+  @override
+  String get all => 'Todos';
+
+  @override
+  String get watchLive => 'Assistir ao vivo';
+
+  @override
+  String get channelDetails => 'Detalhes do canal';
+
+  @override
+  String get viewerRatings => 'Avaliações';
+
+  @override
+  String get communityReviews => 'Comentários da comunidade';
+
+  @override
+  String get similarChannels => 'Canais semelhantes';
+
+  @override
+  String get noStreams => 'Nenhuma transmissão no momento';
+
+  @override
+  String get streams => 'Transmissões';
+
+  @override
+  String get sortMostPopular => 'Mais populares';
+
+  @override
+  String get sortAZ => 'A-Z';
+
+  @override
+  String get skip => 'Pular';
+
+  @override
+  String get continueLabel => 'Continuar';
+
+  @override
+  String get signIn => 'Entrar';
+
+  @override
+  String get alreadyAccount => 'Já tem uma conta?';
+
+  @override
+  String get featuredLive => 'Destaques ao vivo';
+
+  @override
+  String get onAirNow => 'No ar agora';
+
+  @override
+  String get popularChannels => 'Canais populares';
+
+  @override
+  String get topRatedChannels => 'Canais mais bem avaliados';
+
+  @override
+  String get recentlyWatched => 'Assistidos recentemente';
+
+  @override
+  String get liveChannels => 'Canais ao vivo';
+
+  @override
+  String get channelsFound => 'Canais encontrados';
+
+  @override
+  String get syncing => 'Sincronizando...';
+
+  @override
+  String get version => 'Versão';
+
+  @override
+  String get onboarding1Title => 'TV ao vivo, do seu jeito';
+
+  @override
+  String get onboarding1Body =>
+      'Descubra canais de todo o mundo e assista onde estiver.';
+
+  @override
+  String get onboarding2Title => 'Guarde o que você ama';
+
+  @override
+  String get onboarding2Body =>
+      'Salve seus canais favoritos e encontre tudo em um só lugar.';
+
+  @override
+  String get onboarding3Title => 'Compartilhe sua opinião';
+
+  @override
+  String get onboarding3Body => 'Avalie canais e comente com a comunidade.';
+
+  @override
+  String get noFavorites => 'Você ainda não tem favoritos';
+
+  @override
+  String get noHistory => 'Seu histórico está vazio';
+
+  @override
+  String get filterByCategory => 'Filtrar por categoria';
+
+  @override
+  String get filterByCountry => 'Filtrar por país';
+
+  @override
+  String get filterByLanguage => 'Filtrar por idioma';
+
+  @override
+  String get sortBy => 'Ordenar por';
+
+  @override
+  String get online => 'Online';
+
+  @override
+  String get offline => 'Offline';
+}

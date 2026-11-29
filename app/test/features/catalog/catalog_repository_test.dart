@@ -124,6 +124,21 @@ class FakeLocal implements CatalogLocalSource {
   }
 
   @override
+  Future<CatalogFacets> facets() async => const CatalogFacets(
+    countries: {'br': 1},
+    languages: {'por': 1},
+    categories: {'news': 1},
+  );
+
+  @override
+  Future<CatalogChannel?> channelById(String channelId) async {
+    for (final channel in channels) {
+      if (channel.id == channelId) return channel;
+    }
+    return null;
+  }
+
+  @override
   Future<List<CatalogStream>> streamsFor(String channelId) async =>
       streams.where((item) => item.channelId == channelId).toList();
 

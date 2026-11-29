@@ -1,0 +1,204 @@
+import 'dart:async';
+
+import 'package:aid_play/l10n/app_localizations.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../shared/widgets/channel_card.dart';
+import '../../../shared/widgets/state_widgets.dart';
+import '../../catalog/application/catalog_providers.dart';
+
+/// Busca e descoberta com filtros de categoria, país e idioma.
+class ExploreScreen extends ConsumerStatefulWidget {
+  const ExploreScreen({super.key});
+
+  @override
+  ConsumerState<ExploreScreen> createState() => _ExploreScreenState();
+}
+
+class _ExploreScreenState extends ConsumerState<ExploreScreen> {
+  final _searchController = TextEditingController();
+  Timer? _debounce;
+
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  void _onSearchChanged(String value) {
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 250), () {
+      if (mounted) {
+        ref.read(catalogQueryProvider.notifier).setSearch(value);
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final query = ref.watch(catalogQueryProvider);
+    final facets = ref.watch(catalogFacetsProvider);
+    final page = ref.watch(catalogPageProvider(query));
+
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.explore)),
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+            child: TextField(
+              controller: _searchController,
+              onChanged: _onSearchChanged,
+              decoration: InputDecoration(
+                hintText: l10n.searchHint,
+                prefixIcon: const Icon(Icons.search_rounded),
+                border: const OutlineInputBorder(),
+                contentPadding: const EdgeInsets.symmetric(vertical: 12),
+              ),
+            ),
+          ),
+          Expanded(
+            child: page.when(
+              loading: () => const LoadingState(),
+              error: (error, _) => ErrorState(
+                message: '$error',
+                onRetry: () => ref.invalidate(catalogManifestProvider),
+              ),
+              data: (result) => CustomScrollView(
+                slivers: [
+                  SliverToBoxAdapter(
+                    child: facets.when(
+                      data: (data) => Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          _FilterRow(
+                            label: l10n.filterByCategory,
+                            values: data.categories.keys.take(5).toList(),
+                            selected: query.category,
+                            onSelected: (value) => ref
+                                .read(catalogQueryProvider.notifier)
+                                .setCategory(value),
+                          ),
+                          _FilterRow(
+                            label: l10n.filterByCountry,
+                            values: data.countries.keys.take(5).toList(),
+                            selected: query.country,
+                            onSelected: (value) => ref
+                                .read(catalogQueryProvider.notifier)
+                                .setCountry(value),
+                          ),
+                          _FilterRow(
+                            label: l10n.filterByLanguage,
+                            values: data.languages.keys.take(5).toList(),
+                            selected: query.language,
+                            onSelected: (value) => ref
+                                .read(catalogQueryProvider.notifier)
+                                .setLanguage(value),
+                          ),
+                        ],
+                      ),
+                      loading: () => const SizedBox.shrink(),
+                      error: (_, _) => const SizedBox.shrink(),
+                    ),
+                  ),
+                  SliverToBoxAdapter(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 12,
+                      ),
+                      child: Text(
+                        '${result.total} ${l10n.liveChannels.toLowerCase()}',
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                    ),
+                  ),
+                  if (result.items.isEmpty)
+                    SliverFillRemaining(
+                      child: EmptyState(
+                        title: l10n.emptyTitle,
+                        message: l10n.emptyMessage,
+                        icon: Icons.search_off_rounded,
+                      ),
+                    )
+                  else
+                    SliverPadding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      sliver: SliverGrid(
+                        gridDelegate:
+                            const SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: 2,
+                              mainAxisSpacing: 12,
+                              crossAxisSpacing: 12,
+                              childAspectRatio: 0.95,
+                            ),
+                        delegate: SliverChildBuilderDelegate((_, index) {
+                          final channel = result.items[index];
+                          return ChannelCard(
+                            channel: channel,
+                            onTap: () => context.push('/channel/${channel.id}'),
+                          );
+                        }, childCount: result.items.length),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _FilterRow extends StatelessWidget {
+  const _FilterRow({
+    required this.label,
+    required this.values,
+    required this.selected,
+    required this.onSelected,
+  });
+
+  final String label;
+  final List<String> values;
+  final String? selected;
+  final ValueChanged<String?> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      child: SizedBox(
+        height: 40,
+        child: ListView(
+          scrollDirection: Axis.horizontal,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: FilterChip(
+                label: Text(l10n.all),
+                selected: selected == null,
+                onSelected: (_) => onSelected(null),
+              ),
+            ),
+            for (final value in values)
+              Padding(
+                padding: const EdgeInsets.only(right: 8),
+                child: FilterChip(
+                  label: Text(value),
+                  selected: selected == value,
+                  onSelected: (_) =>
+                      onSelected(selected == value ? null : value),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}

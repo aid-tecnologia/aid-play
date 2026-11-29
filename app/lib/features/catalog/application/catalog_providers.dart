@@ -13,6 +13,12 @@ final catalogRepositoryProvider = FutureProvider<CatalogRepository>((
   return CatalogRepositoryImpl(remote: HttpCatalogRemoteSource(), local: local);
 });
 
+final catalogFacetsProvider = FutureProvider<CatalogFacets>((ref) async {
+  final repository = await ref.watch(catalogRepositoryProvider.future);
+  await ref.watch(catalogManifestProvider.future);
+  return repository.facets();
+});
+
 final catalogManifestProvider = FutureProvider<CatalogManifest?>((ref) async {
   final repository = await ref.watch(catalogRepositoryProvider.future);
   return repository.sync();
@@ -25,6 +31,15 @@ final catalogPageProvider = FutureProvider.family<CatalogPage, CatalogQuery>((
   final repository = await ref.watch(catalogRepositoryProvider.future);
   await ref.watch(catalogManifestProvider.future);
   return repository.query(query);
+});
+
+final channelDetailsProvider = FutureProvider.family<CatalogChannel?, String>((
+  ref,
+  channelId,
+) async {
+  final repository = await ref.watch(catalogRepositoryProvider.future);
+  await ref.watch(catalogManifestProvider.future);
+  return repository.channelById(channelId);
 });
 
 final streamSourcesProvider =

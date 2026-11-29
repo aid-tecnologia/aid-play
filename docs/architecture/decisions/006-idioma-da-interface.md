@@ -19,6 +19,7 @@ O plano e a empresa são brasileiros, mas os 18 protótipos em `specs/` foram es
 - Consistência entre produto, equipe e público inicial.
 - Pequeno trabalho extra de tradução dos protótipos.
 - Facilita expansão futura para outros mercados, que o catálogo multinacional já permite.
+- Implementado na Fase 2 com `app_pt.arb` + `app_pt_BR.arb` (55 chaves) e validado no dispositivo.
 
 ## Alternativas consideradas
 

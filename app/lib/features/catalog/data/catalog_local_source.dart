@@ -14,6 +14,10 @@ abstract interface class CatalogLocalSource {
 
   Future<CatalogPage> query(CatalogQuery query);
 
+  Future<CatalogFacets> facets();
+
+  Future<CatalogChannel?> channelById(String channelId);
+
   Future<List<CatalogStream>> streamsFor(String channelId);
 
   Future<String?> manifestVersion();
@@ -176,6 +180,52 @@ class SqliteCatalogSource implements CatalogLocalSource {
       total: total,
       offset: query.offset,
     );
+  }
+
+  @override
+  Future<CatalogFacets> facets() async {
+    final rows = await _db.query(
+      'channels',
+      columns: ['country', 'languages', 'categories'],
+    );
+    final countries = <String, int>{};
+    final languages = <String, int>{};
+    final categories = <String, int>{};
+    for (final row in rows) {
+      final country = row['country'] as String?;
+      if (country != null && country.isNotEmpty) {
+        countries[country] = (countries[country] ?? 0) + 1;
+      }
+      for (final language in _decode(row['languages'] as String?)) {
+        languages[language] = (languages[language] ?? 0) + 1;
+      }
+      for (final category in _decode(row['categories'] as String?)) {
+        categories[category] = (categories[category] ?? 0) + 1;
+      }
+    }
+    return CatalogFacets(
+      countries: Map.fromEntries(
+        countries.entries.toList()..sort((a, b) => b.value.compareTo(a.value)),
+      ),
+      languages: Map.fromEntries(
+        languages.entries.toList()..sort((a, b) => b.value.compareTo(a.value)),
+      ),
+      categories: Map.fromEntries(
+        categories.entries.toList()..sort((a, b) => b.value.compareTo(a.value)),
+      ),
+    );
+  }
+
+  @override
+  Future<CatalogChannel?> channelById(String channelId) async {
+    final rows = await _db.query(
+      'channels',
+      where: 'id = ?',
+      whereArgs: [channelId],
+      limit: 1,
+    );
+    if (rows.isEmpty) return null;
+    return _channelFromRow(rows.first);
   }
 
   @override

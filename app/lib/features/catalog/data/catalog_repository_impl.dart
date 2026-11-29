@@ -90,6 +90,13 @@ class CatalogRepositoryImpl implements CatalogRepository {
   Future<CatalogPage> query(CatalogQuery query) => local.query(query);
 
   @override
+  Future<CatalogFacets> facets() => local.facets();
+
+  @override
+  Future<CatalogChannel?> channelById(String channelId) =>
+      local.channelById(channelId);
+
+  @override
   Future<List<CatalogStream>> streamsFor(String channelId) =>
       local.streamsFor(channelId);
 

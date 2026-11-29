@@ -188,6 +188,33 @@ class CatalogQuery {
     offset: offset ?? this.offset,
     limit: limit ?? this.limit,
   );
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is CatalogQuery &&
+          other.country == country &&
+          other.language == language &&
+          other.category == category &&
+          other.search == search &&
+          other.offset == offset &&
+          other.limit == limit;
+
+  @override
+  int get hashCode =>
+      Object.hash(country, language, category, search, offset, limit);
+}
+
+class CatalogFacets {
+  const CatalogFacets({
+    required this.countries,
+    required this.languages,
+    required this.categories,
+  });
+
+  final Map<String, int> countries;
+  final Map<String, int> languages;
+  final Map<String, int> categories;
 }
 
 class CatalogPage {
