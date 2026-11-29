@@ -1,0 +1,47 @@
+# Checklist de fidelidade visual
+
+Todas as telas do AID Play devem ser conferidas contra o protótipo correspondente em `specs/` **antes** de serem consideradas concluídas. Este documento é a fonte de verdade do processo; ele complementa as matrizes de validação do `implementation-plan.md`.
+
+## Regras obrigatórias
+
+1. **Tokens, nunca hex isolado:** usar `AppColors`/`AppTheme`; paleta canônica definida em ADR-009.
+2. **Textos em ARB:** toda string visível ao usuário fica em `app/lib/l10n/app_pt.arb` (73 chaves, ADR-006). Tokens de marca (ex.: "4K UHD") podem ser literais.
+3. **Componentes compartilhados:** reutilizar `ChannelCard`, `ChannelTile`, `LiveBadge`, `SectionHeader`, `LoadingState`, `EmptyState`, `ErrorState`.
+4. **Estados:** carregando, vazio e erro sempre implementados.
+5. **Adaptação:** conferir o protótipo em largura de celular; tablets/desktop seguem o `DESIGN.md`.
+6. **Evidência:** anexar captura do dispositivo ao relatório da atividade quando a tela for marcada como concluída.
+
+> Correção aplicada no passe de 29/11/2026: `ColorScheme.fromSeed` estava sem `brightness: Brightness.dark`, deixando `surfaceContainer*` claro e quebrando a fidelidade do dark mode. Há teste de regressão em `app/test/core/theme/app_theme_test.dart`.
+7. **Dependência de fase:** elementos que exigem dados de fases posteriores (avaliações, histórico, favoritos, player) podem ficar como placeholder **explícito**, mas a estrutura visual deve corresponder ao protótipo.
+
+## Mapa de telas
+
+| Spec | Tela no app | Fase | Situação | Observações |
+|---|---|---|---|---|
+| `aid_play_splash_screen` | `SplashScreen` | 2 | ✅ fiel | Gradiente, logo, selo PRO, chips, progresso, versão |
+| `aid_play_onboarding` | `OnboardingScreen` | 2 | ✅ fiel | 3 páginas, colagem, eyebrow, botão gradiente, link Sign In |
+| `aid_play_home` | `HomeScreen` | 2 | ✅/⚠️ | Passe de fidelidade aplicado: header com logo+avatar, destaques, chips de categoria e país com bandeiras, populares. Faltam notas (F5) e "Continuar assistindo" (F4) |
+| `aid_play_explore` | `ExploreScreen` | 2 | ✅/⚠️ | Passe de fidelidade aplicado: mic, labels, filtros, ordenação "Mais populares"/"A-Z". Cards usam logos (catálogo não tem thumbnails) |
+| `aid_play_category_details` | `ChannelListScreen` | 2 | ⚠️ parcial | Lista filtrada com paginação; sem arte de destaque |
+| `aid_play_channel_details` | `ChannelDetailsScreen` | 2 | ✅/⚠️ | Passe de fidelidade aplicado: hero em gradiente, compartilhar, favorito visual, avaliações em breve, streams. Faltam descrição (inexistente no catálogo), avaliações reais (F5) e similares |
+| `aid_play_sign_in` | a implementar | 5 | ⏳ | Rota `/sign-in` hoje é placeholder |
+| `aid_play_sign_up_register` | a implementar | 5 | ⏳ | Incluir verificação de e-mail |
+| `aid_play_forgot_password` | a implementar | 5 | ⏳ | Recuperação Supabase Auth |
+| `aid_play_email_verification` | a implementar | 5 | ⏳ | Obrigatória antes de avaliar/comentar |
+| `aid_play_live_player` | a implementar | 3 | ⏳ | Overlay glassmorphic, controles, LIVE, qualidade |
+| `aid_play_rate_review_modal` | a implementar | 5 | ⏳ | Modal de 1–5 estrelas + comentário |
+| `aid_play_ratings_reviews` | a implementar | 5 | ⏳ | Distribuição de notas e lista de avaliações |
+| `aid_play_history` | a implementar | 4 | ⏳ | "Continuar assistindo" com barra de progresso |
+| `aid_play_profile` | a implementar | 4/5 | ⏳ | Avatar, listas, avaliações |
+| `aid_play_settings` | a implementar | 4 | ⏳ | Preferências locais e conta |
+
+## Checklist por tela (copiar para a validação da atividade)
+
+- [ ] Header/AppBar com os mesmos elementos do protótipo (logo, título, ações, avatar)
+- [ ] Ordem e hierarquia das seções idênticas ao protótipo
+- [ ] Cores, tipografia, raios e espaçamento conferidos com `DESIGN.md`
+- [ ] Badges/pílulas (LIVE, HD/4K) na mesma posição e com os mesmos tokens
+- [ ] Cards com a mesma proporção e informações (quando os dados existirem)
+- [ ] Estados de carregamento, vazio e erro
+- [ ] Textos em ARB, sem literals fora dos tokens de marca
+- [ ] Captura no dispositivo anexada

@@ -34,6 +34,7 @@ Aplicativo de **televisão ao vivo pela internet (IPTV)** da **AID Tecnologia**.
 | [Decisões arquiteturais](docs/architecture/decisions/README.md) | ADRs 001–009 (IDs de canal, catálogo, sincronização, moderação, player, i18n, telemetria, conformidade e identidade visual) |
 | [Schema do catálogo](docs/database/catalog-schema.md) | Fontes do IPTV-org, regras de importação e artefatos gerados |
 | [Importador](catalog/importer/README.md) | Como gerar/atualizar o catálogo localmente |
+| [Checklist de fidelidade visual](docs/product/ui-fidelity.md) | Mapa das 16 specs e validação obrigatória de cada tela |
 
 ## Protótipos de tela
 

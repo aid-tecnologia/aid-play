@@ -1,6 +1,7 @@
 import 'package:aid_play/features/catalog/domain/catalog_models.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../utils/country_flag.dart';
 import 'live_badge.dart';
 
 /// Linha de canal para listas verticais (busca, resultados, favoritos).
@@ -27,7 +28,7 @@ class ChannelTile extends StatelessWidget {
     final trailingWidget =
         trailing ?? (showLive && channel.active ? const LiveBadge() : null);
     final subtitle = [
-      channel.country.toUpperCase(),
+      '${countryFlag(channel.country)} ${channel.country.toUpperCase()}',
       ...channel.languages,
     ].join(' · ');
 

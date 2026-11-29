@@ -2,31 +2,64 @@ import 'package:aid_play/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:share_plus/share_plus.dart';
 
+import '../../../shared/utils/country_flag.dart';
 import '../../../shared/widgets/live_badge.dart';
 import '../../../shared/widgets/state_widgets.dart';
 import '../application/catalog_providers.dart';
 
-/// Detalhes do canal com streams disponíveis (avaliações vêm na Fase 5).
-class ChannelDetailsScreen extends ConsumerWidget {
+/// Detalhes do canal, fiel ao protótipo `aid_play_channel_details`.
+/// Avaliações e favoritos persistentes chegam nas Fases 4 e 5.
+class ChannelDetailsScreen extends ConsumerStatefulWidget {
   const ChannelDetailsScreen({super.key, required this.channelId});
 
   final String channelId;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ChannelDetailsScreen> createState() =>
+      _ChannelDetailsScreenState();
+}
+
+class _ChannelDetailsScreenState extends ConsumerState<ChannelDetailsScreen> {
+  bool _favorite = false;
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final channel = ref.watch(channelDetailsProvider(channelId));
-    final streams = ref.watch(streamSourcesProvider(channelId));
+    final channel = ref.watch(channelDetailsProvider(widget.channelId));
+    final streams = ref.watch(streamSourcesProvider(widget.channelId));
     final colors = Theme.of(context).colorScheme;
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.channelDetails)),
+      appBar: AppBar(
+        title: Text(l10n.channelDetails),
+        actions: [
+          IconButton(
+            tooltip: l10n.shareHint,
+            icon: const Icon(Icons.share_outlined),
+            onPressed: () => SharePlus.instance.share(
+              ShareParams(text: '${l10n.appName}: ${l10n.channelDetails}'),
+            ),
+          ),
+          IconButton(
+            tooltip: l10n.favoriteHint,
+            icon: Icon(
+              _favorite
+                  ? Icons.favorite_rounded
+                  : Icons.favorite_border_rounded,
+            ),
+            color: _favorite ? colors.primary : null,
+            onPressed: () => setState(() => _favorite = !_favorite),
+          ),
+        ],
+      ),
       body: channel.when(
         loading: () => const LoadingState(),
         error: (error, _) => ErrorState(
           message: '$error',
-          onRetry: () => ref.invalidate(channelDetailsProvider(channelId)),
+          onRetry: () =>
+              ref.invalidate(channelDetailsProvider(widget.channelId)),
         ),
         data: (data) {
           if (data == null) {
@@ -39,47 +72,62 @@ class ChannelDetailsScreen extends ConsumerWidget {
           return ListView(
             padding: const EdgeInsets.only(bottom: 32),
             children: [
-              Container(
-                height: 200,
-                color: colors.surfaceContainerHigh,
-                child: data.logo.isEmpty
-                    ? Icon(
-                        Icons.live_tv_rounded,
-                        size: 80,
-                        color: colors.primary,
-                      )
-                    : Image.network(
-                        data.logo,
-                        fit: BoxFit.contain,
-                        errorBuilder: (_, _, _) => Icon(
-                          Icons.live_tv_rounded,
-                          size: 80,
-                          color: colors.primary,
-                        ),
+              Stack(
+                alignment: Alignment.center,
+                children: [
+                  Container(
+                    height: 240,
+                    width: double.infinity,
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [
+                          colors.primaryContainer.withValues(alpha: 0.32),
+                          colors.surfaceContainerHigh,
+                        ],
                       ),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.all(32),
+                    child: data.logo.isEmpty
+                        ? Icon(
+                            Icons.live_tv_rounded,
+                            size: 72,
+                            color: colors.primary,
+                          )
+                        : Image.network(
+                            data.logo,
+                            fit: BoxFit.contain,
+                            errorBuilder: (_, _, _) => Icon(
+                              Icons.live_tv_rounded,
+                              size: 72,
+                              color: colors.primary,
+                            ),
+                          ),
+                  ),
+                  if (data.active)
+                    const Positioned(top: 12, left: 12, child: LiveBadge()),
+                ],
               ),
               Padding(
                 padding: const EdgeInsets.all(20),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            data.name,
-                            style: Theme.of(context).textTheme.headlineLarge,
-                          ),
-                        ),
-                        if (data.active) const LiveBadge(),
-                      ],
+                    Text(
+                      data.name,
+                      style: Theme.of(context).textTheme.headlineLarge,
                     ),
                     const SizedBox(height: 12),
                     Wrap(
                       spacing: 8,
                       runSpacing: 8,
                       children: [
-                        Chip(label: Text(data.country.toUpperCase())),
+                        Chip(
+                          label: Text(
+                            '${countryFlag(data.country)} ${data.country.toUpperCase()}',
+                          ),
+                        ),
                         ...data.languages.map(
                           (item) => Chip(label: Text(item)),
                         ),
@@ -102,6 +150,40 @@ class ChannelDetailsScreen extends ConsumerWidget {
                         },
                         icon: const Icon(Icons.play_arrow_rounded),
                         label: Text(l10n.watchLive),
+                      ),
+                    ),
+                    const SizedBox(height: 24),
+                    Container(
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: colors.surfaceContainer,
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(Icons.star_rate_rounded, color: colors.tertiary),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  l10n.viewerRatings,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .titleMedium,
+                                ),
+                                Text(
+                                  l10n.ratingSoon,
+                                  style: Theme.of(context).textTheme.bodySmall
+                                      ?.copyWith(
+                                        color: colors.onSurfaceVariant,
+                                      ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ],

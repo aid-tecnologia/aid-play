@@ -426,6 +426,114 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Offline'**
   String get offline;
+
+  /// Legenda da splash
+  ///
+  /// In pt, this message translates to:
+  /// **'IPTV e transmissões ao vivo'**
+  String get tagline;
+
+  /// Selo PRO na splash
+  ///
+  /// In pt, this message translates to:
+  /// **'PRO'**
+  String get badgePro;
+
+  /// Chip de qualidade na splash
+  ///
+  /// In pt, this message translates to:
+  /// **'ULTRA HD'**
+  String get chipUltraHd;
+
+  /// Chip de latência na splash
+  ///
+  /// In pt, this message translates to:
+  /// **'ZERO LAG'**
+  String get chipZeroLag;
+
+  /// Chip de EPG na splash
+  ///
+  /// In pt, this message translates to:
+  /// **'EPG INTELIGENTE'**
+  String get chipSmartEpg;
+
+  /// Mensagem de progresso da splash
+  ///
+  /// In pt, this message translates to:
+  /// **'Sincronizando guia de programação...'**
+  String get syncingEpg;
+
+  /// Versão exibida na splash
+  ///
+  /// In pt, this message translates to:
+  /// **'v1.0.0 • AID Tecnologia'**
+  String get versionLabel;
+
+  /// Eyebrow do onboarding 1
+  ///
+  /// In pt, this message translates to:
+  /// **'PILAR 01 • TV AO VIVO MUNDIAL'**
+  String get pillar01;
+
+  /// Eyebrow do onboarding 2
+  ///
+  /// In pt, this message translates to:
+  /// **'PILAR 02 • SEUS FAVORITOS'**
+  String get pillar02;
+
+  /// Eyebrow do onboarding 3
+  ///
+  /// In pt, this message translates to:
+  /// **'PILAR 03 • AVALIE E COMENTE'**
+  String get pillar03;
+
+  /// Exemplo de canal no onboarding
+  ///
+  /// In pt, this message translates to:
+  /// **'Sky Arena HD • Premier League'**
+  String get sample1;
+
+  /// Exemplo de filme no onboarding
+  ///
+  /// In pt, this message translates to:
+  /// **'CineMax Prime • Interstellar'**
+  String get sample2;
+
+  /// Exemplo de contagem no onboarding
+  ///
+  /// In pt, this message translates to:
+  /// **'1.200+ canais globais'**
+  String get sample3;
+
+  /// Dica do microfone na busca
+  ///
+  /// In pt, this message translates to:
+  /// **'Ditado de voz em breve'**
+  String get microphoneHint;
+
+  /// Recurso ainda não disponível
+  ///
+  /// In pt, this message translates to:
+  /// **'Em breve'**
+  String get comingSoon;
+
+  /// Ação de favoritar
+  ///
+  /// In pt, this message translates to:
+  /// **'Favorito'**
+  String get favoriteHint;
+
+  /// Ação de compartilhar
+  ///
+  /// In pt, this message translates to:
+  /// **'Compartilhar'**
+  String get shareHint;
+
+  /// Aviso de avaliações
+  ///
+  /// In pt, this message translates to:
+  /// **'Avaliações disponíveis em breve'**
+  String get ratingSoon;
 }
 
 class _AppLocalizationsDelegate

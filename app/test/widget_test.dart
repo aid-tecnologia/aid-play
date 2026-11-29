@@ -103,6 +103,8 @@ void main() {
     await settle(tester);
 
     expect(find.text('Detalhes do canal'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Globo HD'), 200);
+    await settle(tester);
     expect(find.text('Globo HD'), findsOneWidget);
     expect(find.text('Assistir ao vivo'), findsWidgets);
   });

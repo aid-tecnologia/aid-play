@@ -1,6 +1,7 @@
 import 'package:aid_play/features/catalog/domain/catalog_models.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../utils/country_flag.dart';
 import 'live_badge.dart';
 
 /// Cartão de canal para grades de 2 colunas (Home, Explore, detalhes).
@@ -90,7 +91,7 @@ class ChannelCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      category,
+                      '${countryFlag(channel.country)} $category',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: textTheme.bodySmall?.copyWith(

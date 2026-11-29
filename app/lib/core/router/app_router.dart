@@ -19,6 +19,13 @@ GoRouter createAppRouter({String initialLocation = '/splash'}) {
     routes: [
       GoRoute(path: '/splash', builder: (_, _) => const SplashScreen()),
       GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingScreen()),
+      GoRoute(
+        path: '/sign-in',
+        builder: (context, _) => AppPlaceholderScreen(
+          title: AppLocalizations.of(context)!.signIn,
+          icon: Icons.login_rounded,
+        ),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => MainShell(shell: shell),
         branches: [

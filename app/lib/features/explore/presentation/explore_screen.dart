@@ -20,6 +20,7 @@ class ExploreScreen extends ConsumerStatefulWidget {
 class _ExploreScreenState extends ConsumerState<ExploreScreen> {
   final _searchController = TextEditingController();
   Timer? _debounce;
+  bool _sortAZ = false;
 
   @override
   void dispose() {
@@ -56,6 +57,15 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
               decoration: InputDecoration(
                 hintText: l10n.searchHint,
                 prefixIcon: const Icon(Icons.search_rounded),
+                suffixIcon: IconButton(
+                  tooltip: l10n.microphoneHint,
+                  icon: const Icon(Icons.mic_none_rounded),
+                  onPressed: () {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text(l10n.microphoneHint)),
+                    );
+                  },
+                ),
                 border: const OutlineInputBorder(),
                 contentPadding: const EdgeInsets.symmetric(vertical: 12),
               ),
@@ -111,9 +121,31 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                         horizontal: 16,
                         vertical: 12,
                       ),
-                      child: Text(
-                        '${result.total} ${l10n.liveChannels.toLowerCase()}',
-                        style: Theme.of(context).textTheme.titleMedium,
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              '${result.total} ${l10n.liveChannels.toLowerCase()}',
+                              style: Theme.of(context).textTheme.titleMedium,
+                            ),
+                          ),
+                          DropdownButton<bool>(
+                            value: _sortAZ,
+                            icon: const Icon(Icons.tune_rounded, size: 18),
+                            items: [
+                              DropdownMenuItem(
+                                value: false,
+                                child: Text(l10n.sortMostPopular),
+                              ),
+                              DropdownMenuItem(
+                                value: true,
+                                child: Text(l10n.sortAZ),
+                              ),
+                            ],
+                            onChanged: (value) =>
+                                setState(() => _sortAZ = value ?? false),
+                          ),
+                        ],
                       ),
                     ),
                   ),
@@ -137,7 +169,15 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                               childAspectRatio: 0.95,
                             ),
                         delegate: SliverChildBuilderDelegate((_, index) {
-                          final channel = result.items[index];
+                          final items = [...result.items];
+                          if (_sortAZ) {
+                            items.sort(
+                              (a, b) => a.name.toLowerCase().compareTo(
+                                b.name.toLowerCase(),
+                              ),
+                            );
+                          }
+                          final channel = items[index];
                           return ChannelCard(
                             channel: channel,
                             onTap: () => context.push('/channel/${channel.id}'),
@@ -172,32 +212,45 @@ class _FilterRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-      child: SizedBox(
-        height: 40,
-        child: ListView(
-          scrollDirection: Axis.horizontal,
-          children: [
-            Padding(
-              padding: const EdgeInsets.only(right: 8),
-              child: FilterChip(
-                label: Text(l10n.all),
-                selected: selected == null,
-                onSelected: (_) => onSelected(null),
-              ),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            label.toUpperCase(),
+            style: Theme.of(context).textTheme.labelLarge?.copyWith(
+              fontSize: 11,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
-            for (final value in values)
-              Padding(
-                padding: const EdgeInsets.only(right: 8),
-                child: FilterChip(
-                  label: Text(value),
-                  selected: selected == value,
-                  onSelected: (_) =>
-                      onSelected(selected == value ? null : value),
+          ),
+          const SizedBox(height: 6),
+          SizedBox(
+            height: 36,
+            child: ListView(
+              scrollDirection: Axis.horizontal,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: FilterChip(
+                    label: Text(l10n.all),
+                    selected: selected == null,
+                    onSelected: (_) => onSelected(null),
+                  ),
                 ),
-              ),
-          ],
-        ),
+                for (final value in values)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: FilterChip(
+                      label: Text(value),
+                      selected: selected == value,
+                      onSelected: (_) =>
+                          onSelected(selected == value ? null : value),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

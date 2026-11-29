@@ -175,6 +175,60 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get offline => 'Offline';
+
+  @override
+  String get tagline => 'IPTV e transmissões ao vivo';
+
+  @override
+  String get badgePro => 'PRO';
+
+  @override
+  String get chipUltraHd => 'ULTRA HD';
+
+  @override
+  String get chipZeroLag => 'ZERO LAG';
+
+  @override
+  String get chipSmartEpg => 'EPG INTELIGENTE';
+
+  @override
+  String get syncingEpg => 'Sincronizando guia de programação...';
+
+  @override
+  String get versionLabel => 'v1.0.0 • AID Tecnologia';
+
+  @override
+  String get pillar01 => 'PILAR 01 • TV AO VIVO MUNDIAL';
+
+  @override
+  String get pillar02 => 'PILAR 02 • SEUS FAVORITOS';
+
+  @override
+  String get pillar03 => 'PILAR 03 • AVALIE E COMENTE';
+
+  @override
+  String get sample1 => 'Sky Arena HD • Premier League';
+
+  @override
+  String get sample2 => 'CineMax Prime • Interstellar';
+
+  @override
+  String get sample3 => '1.200+ canais globais';
+
+  @override
+  String get microphoneHint => 'Ditado de voz em breve';
+
+  @override
+  String get comingSoon => 'Em breve';
+
+  @override
+  String get favoriteHint => 'Favorito';
+
+  @override
+  String get shareHint => 'Compartilhar';
+
+  @override
+  String get ratingSoon => 'Avaliações disponíveis em breve';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -347,4 +401,58 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get offline => 'Offline';
+
+  @override
+  String get tagline => 'IPTV e transmissões ao vivo';
+
+  @override
+  String get badgePro => 'PRO';
+
+  @override
+  String get chipUltraHd => 'ULTRA HD';
+
+  @override
+  String get chipZeroLag => 'ZERO LAG';
+
+  @override
+  String get chipSmartEpg => 'EPG INTELIGENTE';
+
+  @override
+  String get syncingEpg => 'Sincronizando guia de programação...';
+
+  @override
+  String get versionLabel => 'v1.0.0 • AID Tecnologia';
+
+  @override
+  String get pillar01 => 'PILAR 01 • TV AO VIVO MUNDIAL';
+
+  @override
+  String get pillar02 => 'PILAR 02 • SEUS FAVORITOS';
+
+  @override
+  String get pillar03 => 'PILAR 03 • AVALIE E COMENTE';
+
+  @override
+  String get sample1 => 'Sky Arena HD • Premier League';
+
+  @override
+  String get sample2 => 'CineMax Prime • Interstellar';
+
+  @override
+  String get sample3 => '1.200+ canais globais';
+
+  @override
+  String get microphoneHint => 'Ditado de voz em breve';
+
+  @override
+  String get comingSoon => 'Em breve';
+
+  @override
+  String get favoriteHint => 'Favorito';
+
+  @override
+  String get shareHint => 'Compartilhar';
+
+  @override
+  String get ratingSoon => 'Avaliações disponíveis em breve';
 }

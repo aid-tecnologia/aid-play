@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../shared/utils/country_flag.dart';
 import '../../../shared/widgets/channel_card.dart';
 import '../../../shared/widgets/section_header.dart';
 import '../../../shared/widgets/state_widgets.dart';
@@ -16,18 +17,47 @@ class HomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).colorScheme;
     final query = const CatalogQuery(limit: 10);
     final page = ref.watch(catalogPageProvider(query));
     final facets = ref.watch(catalogFacetsProvider);
 
     return Scaffold(
       appBar: AppBar(
+        titleSpacing: 8,
+        leadingWidth: 52,
+        leading: Padding(
+          padding: const EdgeInsets.only(left: 12),
+          child: Container(
+            decoration: BoxDecoration(
+              color: colors.surfaceContainerHigh,
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Icon(
+              Icons.play_arrow_rounded,
+              color: colors.primary,
+              size: 22,
+            ),
+          ),
+        ),
         title: Text(l10n.home),
         actions: [
           IconButton(
             tooltip: l10n.explore,
             icon: const Icon(Icons.search_rounded),
             onPressed: () => context.go('/explore'),
+          ),
+          Padding(
+            padding: const EdgeInsets.only(right: 16),
+            child: CircleAvatar(
+              radius: 16,
+              backgroundColor: colors.surfaceContainerHigh,
+              child: Icon(
+                Icons.person_rounded,
+                size: 20,
+                color: colors.onSurfaceVariant,
+              ),
+            ),
           ),
         ],
       ),
@@ -84,6 +114,28 @@ class HomeScreen extends ConsumerWidget {
                               label: Text(category),
                               onPressed: () =>
                                   context.go('/category/$category'),
+                            ),
+                          )
+                          .toList(),
+                      loading: () => const <Widget>[],
+                      error: (_, _) => const <Widget>[],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Wrap(
+                    spacing: 8,
+                    children: facets.when(
+                      data: (data) => data.countries.keys
+                          .take(6)
+                          .map(
+                            (country) => ActionChip(
+                              label: Text(
+                                '${countryFlag(country)} ${country.toUpperCase()}',
+                              ),
+                              onPressed: () => context.go('/country/$country'),
                             ),
                           )
                           .toList(),

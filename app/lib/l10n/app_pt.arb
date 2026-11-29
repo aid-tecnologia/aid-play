@@ -1,6 +1,5 @@
 {
   "@@locale": "pt",
-
   "appName": "AID Play",
   "@appName": {
     "description": "Nome do aplicativo exibido na barra de título e no onboarding."
@@ -220,5 +219,77 @@
   "offline": "Offline",
   "@offline": {
     "description": "Selo curto que indica que o usuário ou serviço está indisponível."
+  },
+  "tagline": "IPTV e transmissões ao vivo",
+  "@tagline": {
+    "description": "Legenda da splash"
+  },
+  "badgePro": "PRO",
+  "@badgePro": {
+    "description": "Selo PRO na splash"
+  },
+  "chipUltraHd": "ULTRA HD",
+  "@chipUltraHd": {
+    "description": "Chip de qualidade na splash"
+  },
+  "chipZeroLag": "ZERO LAG",
+  "@chipZeroLag": {
+    "description": "Chip de latência na splash"
+  },
+  "chipSmartEpg": "EPG INTELIGENTE",
+  "@chipSmartEpg": {
+    "description": "Chip de EPG na splash"
+  },
+  "syncingEpg": "Sincronizando guia de programação...",
+  "@syncingEpg": {
+    "description": "Mensagem de progresso da splash"
+  },
+  "versionLabel": "v1.0.0 • AID Tecnologia",
+  "@versionLabel": {
+    "description": "Versão exibida na splash"
+  },
+  "pillar01": "PILAR 01 • TV AO VIVO MUNDIAL",
+  "@pillar01": {
+    "description": "Eyebrow do onboarding 1"
+  },
+  "pillar02": "PILAR 02 • SEUS FAVORITOS",
+  "@pillar02": {
+    "description": "Eyebrow do onboarding 2"
+  },
+  "pillar03": "PILAR 03 • AVALIE E COMENTE",
+  "@pillar03": {
+    "description": "Eyebrow do onboarding 3"
+  },
+  "sample1": "Sky Arena HD • Premier League",
+  "@sample1": {
+    "description": "Exemplo de canal no onboarding"
+  },
+  "sample2": "CineMax Prime • Interstellar",
+  "@sample2": {
+    "description": "Exemplo de filme no onboarding"
+  },
+  "sample3": "1.200+ canais globais",
+  "@sample3": {
+    "description": "Exemplo de contagem no onboarding"
+  },
+  "microphoneHint": "Ditado de voz em breve",
+  "@microphoneHint": {
+    "description": "Dica do microfone na busca"
+  },
+  "comingSoon": "Em breve",
+  "@comingSoon": {
+    "description": "Recurso ainda não disponível"
+  },
+  "favoriteHint": "Favorito",
+  "@favoriteHint": {
+    "description": "Ação de favoritar"
+  },
+  "shareHint": "Compartilhar",
+  "@shareHint": {
+    "description": "Ação de compartilhar"
+  },
+  "ratingSoon": "Avaliações disponíveis em breve",
+  "@ratingSoon": {
+    "description": "Aviso de avaliações"
   }
 }

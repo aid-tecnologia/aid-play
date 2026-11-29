@@ -10,7 +10,10 @@ class AppTheme {
 
   static ThemeData get dark {
     final colorScheme =
-        ColorScheme.fromSeed(seedColor: AppColors.primaryContainer).copyWith(
+        ColorScheme.fromSeed(
+          seedColor: AppColors.primaryContainer,
+          brightness: Brightness.dark,
+        ).copyWith(
           primary: AppColors.primary,
           onPrimary: AppColors.onPrimary,
           primaryContainer: AppColors.primaryContainer,
