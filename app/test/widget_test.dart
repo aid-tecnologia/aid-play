@@ -7,11 +7,15 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'helpers/fake_catalog.dart';
+import 'helpers/fake_video_player.dart';
+
+import 'package:aid_play/features/player/application/player_providers.dart';
 
 Future<void> pumpApp(
   WidgetTester tester, {
   String location = '/',
   bool withCatalog = true,
+  List<dynamic> overrides = const [],
 }) async {
   SharedPreferences.setMockInitialValues(const {});
   await tester.pumpWidget(
@@ -24,6 +28,7 @@ Future<void> pumpApp(
           catalogRepositoryProvider.overrideWith(
             (ref) async => FakeCatalogRepository(),
           ),
+        ...overrides,
       ],
       child: const AidPlayApp(),
     ),
@@ -119,5 +124,83 @@ void main() {
       reason: 'AppBar da lista filtrada',
     );
     expect(find.text('Nada por aqui'), findsOneWidget);
+  });
+
+  testWidgets('player exibe identificação do canal e controles', (
+    tester,
+  ) async {
+    final port = FakeVideoPlayerPort();
+    await pumpApp(
+      tester,
+      location: '/player/Globo.br',
+      overrides: [
+        videoPlayerPortProvider('Globo.br').overrideWith((ref) => port),
+      ],
+    );
+    await settle(tester);
+
+    expect(find.text('Player ao vivo'), findsOneWidget);
+    expect(find.text('Globo'), findsWidgets);
+    expect(find.textContaining('Fonte 1'), findsWidgets);
+    expect(find.byKey(const Key('fake-video-view')), findsOneWidget);
+  });
+
+  testWidgets('player alterna play e pause', (tester) async {
+    final port = FakeVideoPlayerPort();
+    await pumpApp(
+      tester,
+      location: '/player/Globo.br',
+      overrides: [
+        videoPlayerPortProvider('Globo.br').overrideWith((ref) => port),
+      ],
+    );
+    await settle(tester);
+
+    await tester.tap(find.byIcon(Icons.pause_rounded).first);
+    await tester.pump();
+    expect(port.isPlaying, isFalse);
+
+    await tester.tap(find.byIcon(Icons.play_arrow_rounded).first);
+    await tester.pump();
+    expect(port.isPlaying, isTrue);
+  });
+
+  testWidgets('player entra em tela cheia e permite sair', (tester) async {
+    final port = FakeVideoPlayerPort();
+    await pumpApp(
+      tester,
+      location: '/player/Globo.br',
+      overrides: [
+        videoPlayerPortProvider('Globo.br').overrideWith((ref) => port),
+      ],
+    );
+    await settle(tester);
+
+    await tester.tap(find.byIcon(Icons.fullscreen_rounded));
+    await settle(tester);
+    expect(find.byIcon(Icons.fullscreen_exit_rounded), findsWidgets);
+
+    await tester.tap(find.byIcon(Icons.fullscreen_exit_rounded).first);
+    await settle(tester);
+    expect(find.text('Fontes de transmissão'), findsOneWidget);
+  });
+
+  testWidgets('player mostra erro e tenta a próxima fonte', (tester) async {
+    final port = FakeVideoPlayerPort(failFirstSource: true);
+    await pumpApp(
+      tester,
+      location: '/player/Globo.br',
+      overrides: [
+        videoPlayerPortProvider('Globo.br').overrideWith((ref) => port),
+      ],
+    );
+    await tester.pump();
+
+    expect(find.text('Fonte indisponível'), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 700));
+    await settle(tester);
+
+    expect(port.preparedUrls.length, greaterThanOrEqualTo(2));
+    expect(find.textContaining('Fonte 2'), findsWidgets);
   });
 }

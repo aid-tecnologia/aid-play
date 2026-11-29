@@ -38,6 +38,13 @@ final _streams = [
     url: 'https://example.invalid/globo.m3u8',
     format: 'hls',
   ),
+  CatalogStream(
+    id: 'Globo.br@SD',
+    channelId: 'Globo.br',
+    name: 'Globo SD (backup)',
+    url: 'https://example.invalid/globo-backup.m3u8',
+    format: 'hls',
+  ),
 ];
 
 const _manifest = CatalogManifest(

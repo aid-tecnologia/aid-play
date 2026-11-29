@@ -446,6 +446,8 @@ Objetivo: reproduzir transmissões ao vivo.
 
 **Entregável consolidado da Fase 3:** reprodução funcional de streams compatíveis, com critérios de aceite do ADR-005 validados em streams HLS reais.
 
+> **Fase 3 validada em 29/11/2026:** 15 testes Dart aprovados (4 do player); `flutter analyze` sem issues; build APK dev aprovado. Reprodução HLS real do canal `AWTV.br` bem-sucedida no emulador listai (API 32), com tela cheia/rotação validada; no aparelho M8 4G (API 29) o codec de hardware falhou e o estado de erro amigável foi exibido corretamente. Relatório completo e critérios pendentes em `docs/product/player-validation.md`.
+
 ## Fase 4 — Persistência local e favoritos
 
 Objetivo: permitir utilização sem cadastro.

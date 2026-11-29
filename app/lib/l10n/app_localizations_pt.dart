@@ -229,6 +229,60 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get ratingSoon => 'Avaliações disponíveis em breve';
+
+  @override
+  String get livePlayer => 'Player ao vivo';
+
+  @override
+  String get source => 'Fonte';
+
+  @override
+  String get quality => 'Qualidade';
+
+  @override
+  String get lowLatency => 'Baixa latência';
+
+  @override
+  String get streamSources => 'Fontes de transmissão';
+
+  @override
+  String get rateChannel => 'Avaliar canal';
+
+  @override
+  String get upNext => 'A seguir e canais relacionados';
+
+  @override
+  String get quickSwitch => 'Troca rápida';
+
+  @override
+  String get retrySource => 'Tentar novamente';
+
+  @override
+  String get noSources => 'Nenhuma fonte disponível';
+
+  @override
+  String get buffering => 'Carregando...';
+
+  @override
+  String get playbackError => 'Não foi possível reproduzir esta transmissão';
+
+  @override
+  String get fullscreen => 'Tela cheia';
+
+  @override
+  String get exitFullscreen => 'Sair da tela cheia';
+
+  @override
+  String get pause => 'Pausar';
+
+  @override
+  String get resume => 'Reproduzir';
+
+  @override
+  String get sourceFallback => 'Trocando para fonte alternativa...';
+
+  @override
+  String get liveNow => 'AO VIVO';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -455,4 +509,58 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get ratingSoon => 'Avaliações disponíveis em breve';
+
+  @override
+  String get livePlayer => 'Player ao vivo';
+
+  @override
+  String get source => 'Fonte';
+
+  @override
+  String get quality => 'Qualidade';
+
+  @override
+  String get lowLatency => 'Baixa latência';
+
+  @override
+  String get streamSources => 'Fontes de transmissão';
+
+  @override
+  String get rateChannel => 'Avaliar canal';
+
+  @override
+  String get upNext => 'A seguir e canais relacionados';
+
+  @override
+  String get quickSwitch => 'Troca rápida';
+
+  @override
+  String get retrySource => 'Tentar novamente';
+
+  @override
+  String get noSources => 'Nenhuma fonte disponível';
+
+  @override
+  String get buffering => 'Carregando...';
+
+  @override
+  String get playbackError => 'Não foi possível reproduzir esta transmissão';
+
+  @override
+  String get fullscreen => 'Tela cheia';
+
+  @override
+  String get exitFullscreen => 'Sair da tela cheia';
+
+  @override
+  String get pause => 'Pausar';
+
+  @override
+  String get resume => 'Reproduzir';
+
+  @override
+  String get sourceFallback => 'Trocando para fonte alternativa...';
+
+  @override
+  String get liveNow => 'AO VIVO';
 }

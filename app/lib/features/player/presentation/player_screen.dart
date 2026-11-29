@@ -1,0 +1,564 @@
+import 'dart:async';
+
+import 'package:aid_play/l10n/app_localizations.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:wakelock_plus/wakelock_plus.dart';
+
+import '../../../core/telemetry/app_telemetry.dart';
+import '../../../shared/utils/country_flag.dart';
+import '../../../shared/widgets/live_badge.dart';
+import '../../../shared/widgets/state_widgets.dart';
+import '../../catalog/application/catalog_providers.dart';
+import '../../catalog/domain/catalog_models.dart';
+import '../application/player_providers.dart';
+import '../domain/video_player_port.dart';
+
+/// Player ao vivo com fallback de fontes, fullscreen e controles (ADR-005).
+class PlayerScreen extends ConsumerStatefulWidget {
+  const PlayerScreen({super.key, required this.channelId});
+
+  final String channelId;
+
+  @override
+  ConsumerState<PlayerScreen> createState() => _PlayerScreenState();
+}
+
+class _PlayerScreenState extends ConsumerState<PlayerScreen> {
+  late final VideoPlayerPort _port;
+  StreamSubscription<PlayerState>? _subscription;
+  Timer? _bufferingTimer;
+  List<CatalogStream> _streams = const [];
+  int _sourceIndex = 0;
+  PlayerState _playerState = const PlayerState(PlaybackStatus.initial);
+  bool _isFullscreen = false;
+  bool _favorite = false;
+
+  static const _fallbackTimeout = Duration(seconds: 8);
+
+  @override
+  void initState() {
+    super.initState();
+    ref.invalidate(videoPlayerPortProvider(widget.channelId));
+    _port = ref.read(videoPlayerPortProvider(widget.channelId));
+    _subscription = _port.state.listen(_onPlayerState);
+    unawaited(WakelockPlus.enable());
+  }
+
+  void _onPlayerState(PlayerState state) {
+    if (!mounted) return;
+    setState(() => _playerState = state);
+    switch (state.status) {
+      case PlaybackStatus.ready:
+        _bufferingTimer?.cancel();
+        unawaited(
+          AppTelemetry.logEvent('first_frame', {
+            'channel_id': widget.channelId,
+            'source_index': _sourceIndex,
+          }),
+        );
+      case PlaybackStatus.buffering:
+        _startBufferingTimer();
+      case PlaybackStatus.error:
+        _bufferingTimer?.cancel();
+        Timer(const Duration(milliseconds: 500), _useNextSource);
+      case _:
+        break;
+    }
+  }
+
+  void _startBufferingTimer() {
+    _bufferingTimer?.cancel();
+    _bufferingTimer = Timer(_fallbackTimeout, _useNextSource);
+  }
+
+  void _useNextSource() {
+    if (!mounted || _sourceIndex + 1 >= _streams.length) return;
+    unawaited(
+      AppTelemetry.logEvent('source_fallback', {
+        'channel_id': widget.channelId,
+        'from_source': _sourceIndex,
+      }),
+    );
+    unawaited(_prepare(_sourceIndex + 1));
+  }
+
+  Future<void> _prepare(int index) async {
+    if (index >= _streams.length) return;
+    setState(() {
+      _sourceIndex = index;
+      _playerState = const PlayerState(PlaybackStatus.loading);
+    });
+    await _port.prepare(_streams[index].url);
+    if (!mounted) return;
+    await _port.play();
+    if (!mounted) return;
+    unawaited(
+      AppTelemetry.logEvent('playback_start', {
+        'channel_id': widget.channelId,
+        'source_index': index,
+      }),
+    );
+  }
+
+  Future<void> _togglePlay() async {
+    if (_port.isPlaying) {
+      await _port.pause();
+    } else {
+      await _port.play();
+    }
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _enterFullscreen() async {
+    if (mounted) setState(() => _isFullscreen = true);
+    await SystemChrome.setPreferredOrientations([
+      DeviceOrientation.landscapeLeft,
+      DeviceOrientation.landscapeRight,
+    ]);
+    await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+  }
+
+  Future<void> _exitFullscreen() async {
+    if (mounted) setState(() => _isFullscreen = false);
+    await SystemChrome.setPreferredOrientations(DeviceOrientation.values);
+    await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+  }
+
+  @override
+  void dispose() {
+    _bufferingTimer?.cancel();
+    _subscription?.cancel();
+    unawaited(WakelockPlus.disable());
+    unawaited(SystemChrome.setPreferredOrientations(DeviceOrientation.values));
+    unawaited(SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge));
+    _port.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final streamsAsync = ref.watch(streamSourcesProvider(widget.channelId));
+    if (streamsAsync case AsyncData(:final value)) {
+      if (_streams.isEmpty && value.isNotEmpty) {
+        _streams = value;
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) unawaited(_prepare(0));
+        });
+      }
+    }
+
+    if (_isFullscreen) return _buildFullscreen(context);
+    return _buildScaffold(context);
+  }
+
+  Widget _buildScaffold(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final channel = ref.watch(channelDetailsProvider(widget.channelId));
+    final channelData = switch (channel) {
+      AsyncData(:final value) => value,
+      _ => null,
+    };
+    final related = ref.watch(
+      catalogPageProvider(const CatalogQuery(limit: 5)),
+    );
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(l10n.livePlayer),
+        actions: [
+          CircleAvatar(
+            radius: 16,
+            backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
+            child: const Icon(Icons.person_rounded, size: 20),
+          ),
+          const SizedBox(width: 16),
+        ],
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.only(bottom: 24),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _buildVideo(l10n),
+            const SizedBox(height: 16),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: _buildChannelInfo(context, channelData, l10n),
+            ),
+            const SizedBox(height: 20),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: _buildSources(l10n),
+            ),
+            const SizedBox(height: 20),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Text(
+                l10n.upNext,
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+            ),
+            const SizedBox(height: 8),
+            related.when(
+              data: (page) => Column(
+                children: page.items
+                    .where((item) => item.id != widget.channelId)
+                    .take(4)
+                    .map(
+                      (item) => ListTile(
+                        leading: const Icon(Icons.live_tv_rounded),
+                        title: Text(item.name),
+                        subtitle: Text(
+                          '${countryFlag(item.country)} ${item.categories.isEmpty ? '' : item.categories.first}',
+                        ),
+                        onTap: () => context.go('/player/${item.id}'),
+                      ),
+                    )
+                    .toList(),
+              ),
+              loading: () => const LoadingState(),
+              error: (error, _) => ErrorState(message: '$error'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildVideo(AppLocalizations l10n) {
+    return AspectRatio(
+      aspectRatio: 16 / 9,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          const ColoredBox(color: Colors.black),
+          Positioned.fill(child: _port.buildView()),
+          if (_playerState.status == PlaybackStatus.error)
+            _VideoError(
+              message: l10n.playbackError,
+              detail: _playerState.message,
+              onRetry: () => unawaited(_prepare(_sourceIndex)),
+              label: l10n.retrySource,
+            )
+          else if (_playerState.status == PlaybackStatus.loading ||
+              _playerState.status == PlaybackStatus.buffering)
+            Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const CircularProgressIndicator(),
+                  const SizedBox(height: 12),
+                  Text(
+                    l10n.buffering,
+                    style: const TextStyle(color: Colors.white),
+                  ),
+                ],
+              ),
+            )
+          else
+            Center(
+              child: IconButton.filledTonal(
+                iconSize: 36,
+                icon: Icon(
+                  _port.isPlaying
+                      ? Icons.pause_rounded
+                      : Icons.play_arrow_rounded,
+                ),
+                onPressed: _togglePlay,
+              ),
+            ),
+          Positioned(
+            top: 12,
+            left: 12,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+              decoration: BoxDecoration(
+                color: Colors.redAccent,
+                borderRadius: BorderRadius.circular(9999),
+              ),
+              child: Text(
+                l10n.liveNow,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 11,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+          ),
+          Positioned(
+            top: 12,
+            right: 12,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+              decoration: BoxDecoration(
+                color: Colors.black54,
+                borderRadius: BorderRadius.circular(9999),
+              ),
+              child: Text(
+                'HD 1080p • ${l10n.source} ${_sourceIndex + 1}',
+                style: const TextStyle(color: Colors.white, fontSize: 11),
+              ),
+            ),
+          ),
+          Positioned(
+            bottom: 12,
+            right: 12,
+            child: IconButton.filledTonal(
+              tooltip: _isFullscreen ? l10n.exitFullscreen : l10n.fullscreen,
+              icon: Icon(
+                _isFullscreen
+                    ? Icons.fullscreen_exit_rounded
+                    : Icons.fullscreen_rounded,
+              ),
+              onPressed: () => unawaited(
+                _isFullscreen ? _exitFullscreen() : _enterFullscreen(),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildChannelInfo(
+    BuildContext context,
+    CatalogChannel? channel,
+    AppLocalizations l10n,
+  ) {
+    final colors = Theme.of(context).colorScheme;
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: colors.surfaceContainer,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              CircleAvatar(
+                backgroundColor: colors.surfaceContainerHigh,
+                child: channel?.logo.isNotEmpty == true
+                    ? ClipOval(
+                        child: Image.network(
+                          channel!.logo,
+                          width: 40,
+                          height: 40,
+                          errorBuilder: (_, _, _) =>
+                              const Icon(Icons.live_tv_rounded),
+                        ),
+                      )
+                    : const Icon(Icons.live_tv_rounded),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      channel?.name ?? l10n.channelsFound,
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                    Text(
+                      channel?.categories.isEmpty ?? true
+                          ? ''
+                          : channel!.categories.first,
+                      style: Theme.of(context).textTheme.bodyMedium
+                          ?.copyWith(color: colors.onSurfaceVariant),
+                    ),
+                  ],
+                ),
+              ),
+              if (channel?.active ?? false) const LiveBadge(),
+              IconButton(
+                tooltip: l10n.favoriteHint,
+                icon: Icon(
+                  _favorite
+                      ? Icons.favorite_rounded
+                      : Icons.favorite_border_rounded,
+                  color: _favorite ? colors.primary : null,
+                ),
+                onPressed: () => setState(() => _favorite = !_favorite),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: colors.surfaceContainerHigh,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Row(
+              children: [
+                Icon(Icons.star_rate_rounded, color: colors.tertiary),
+                const SizedBox(width: 8),
+                Expanded(child: Text(l10n.rateChannel)),
+                const SizedBox(width: 4),
+                for (var i = 1; i <= 5; i++)
+                  GestureDetector(
+                    onTap: () {
+                      ScaffoldMessenger.of(
+                        context,
+                      ).showSnackBar(SnackBar(content: Text(l10n.ratingSoon)));
+                    },
+                    child: const Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 3, vertical: 8),
+                      child: Icon(Icons.star_border_rounded, size: 22),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSources(AppLocalizations l10n) {
+    final colors = Theme.of(context).colorScheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Text(
+              l10n.streamSources,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+            const Spacer(),
+            Icon(Icons.circle, size: 8, color: colors.secondary),
+            const SizedBox(width: 6),
+            Text(
+              l10n.lowLatency,
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: colors.secondary),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        if (_streams.isEmpty)
+          Text(l10n.noSources, style: Theme.of(context).textTheme.bodyMedium)
+        else
+          Wrap(
+            spacing: 8,
+            children: List.generate(_streams.length, (index) {
+              final selected = index == _sourceIndex;
+              return ChoiceChip(
+                label: Text(
+                  '${l10n.source} ${index + 1} • ${_streams[index].format.toUpperCase()}',
+                ),
+                selected: selected,
+                onSelected: (_) => unawaited(_prepare(index)),
+              );
+            }),
+          ),
+      ],
+    );
+  }
+
+  Widget _buildFullscreen(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.black,
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          _port.buildView(),
+          if (_playerState.status == PlaybackStatus.error)
+            _VideoError(
+              message: AppLocalizations.of(context)!.playbackError,
+              detail: _playerState.message,
+              onRetry: () => unawaited(_prepare(_sourceIndex)),
+              label: AppLocalizations.of(context)!.retrySource,
+            ),
+          Center(
+            child: IconButton.filledTonal(
+              iconSize: 36,
+              icon: Icon(
+                _port.isPlaying
+                    ? Icons.pause_rounded
+                    : Icons.play_arrow_rounded,
+              ),
+              onPressed: _togglePlay,
+            ),
+          ),
+          Positioned(
+            top: 24,
+            left: 24,
+            child: IconButton(
+              tooltip: AppLocalizations.of(context)!.exitFullscreen,
+              icon: const Icon(
+                Icons.fullscreen_exit_rounded,
+                color: Colors.white,
+              ),
+              onPressed: () => unawaited(_exitFullscreen()),
+            ),
+          ),
+          Positioned(top: 24, right: 24, child: LiveBadge()),
+        ],
+      ),
+    );
+  }
+}
+
+class _VideoError extends StatelessWidget {
+  const _VideoError({
+    required this.message,
+    required this.onRetry,
+    required this.label,
+    this.detail,
+  });
+
+  final String message;
+  final String? detail;
+  final VoidCallback onRetry;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      color: Colors.black87,
+      padding: const EdgeInsets.all(24),
+      child: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(
+              Icons.error_outline_rounded,
+              color: Colors.redAccent,
+              size: 40,
+            ),
+            const SizedBox(height: 12),
+            Text(
+              message,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            if (detail != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(
+                  detail!,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(color: Colors.white70, fontSize: 11),
+                ),
+              ),
+            const SizedBox(height: 16),
+            FilledButton(onPressed: onRetry, child: Text(label)),
+          ],
+        ),
+      ),
+    );
+  }
+}

@@ -143,11 +143,7 @@ class _ChannelDetailsScreenState extends ConsumerState<ChannelDetailsScreen> {
                     SizedBox(
                       height: 52,
                       child: FilledButton.icon(
-                        onPressed: () {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text(l10n.watchLive)),
-                          );
-                        },
+                        onPressed: () => context.go('/player/${data.id}'),
                         icon: const Icon(Icons.play_arrow_rounded),
                         label: Text(l10n.watchLive),
                       ),
@@ -220,11 +216,7 @@ class _ChannelDetailsScreenState extends ConsumerState<ChannelDetailsScreen> {
                       leading: const Icon(Icons.play_circle_outline_rounded),
                       title: Text(items[index].name),
                       subtitle: Text(items[index].format.toUpperCase()),
-                      onTap: () {
-                        ScaffoldMessenger.of(
-                          context,
-                        ).showSnackBar(SnackBar(content: Text(l10n.watchLive)));
-                      },
+                      onTap: () => context.go('/player/${data.id}'),
                     ),
                   );
                 },

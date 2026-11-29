@@ -534,6 +534,114 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Avaliações disponíveis em breve'**
   String get ratingSoon;
+
+  /// Título da tela do player
+  ///
+  /// In pt, this message translates to:
+  /// **'Player ao vivo'**
+  String get livePlayer;
+
+  /// Rótulo de fonte
+  ///
+  /// In pt, this message translates to:
+  /// **'Fonte'**
+  String get source;
+
+  /// Rótulo de qualidade
+  ///
+  /// In pt, this message translates to:
+  /// **'Qualidade'**
+  String get quality;
+
+  /// Indicador de latência
+  ///
+  /// In pt, this message translates to:
+  /// **'Baixa latência'**
+  String get lowLatency;
+
+  /// Título da seção de fontes
+  ///
+  /// In pt, this message translates to:
+  /// **'Fontes de transmissão'**
+  String get streamSources;
+
+  /// Ação de avaliar
+  ///
+  /// In pt, this message translates to:
+  /// **'Avaliar canal'**
+  String get rateChannel;
+
+  /// Título de relacionados
+  ///
+  /// In pt, this message translates to:
+  /// **'A seguir e canais relacionados'**
+  String get upNext;
+
+  /// Ação de troca rápida
+  ///
+  /// In pt, this message translates to:
+  /// **'Troca rápida'**
+  String get quickSwitch;
+
+  /// Ação de repetir
+  ///
+  /// In pt, this message translates to:
+  /// **'Tentar novamente'**
+  String get retrySource;
+
+  /// Estado vazio de fontes
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma fonte disponível'**
+  String get noSources;
+
+  /// Estado de carregamento
+  ///
+  /// In pt, this message translates to:
+  /// **'Carregando...'**
+  String get buffering;
+
+  /// Mensagem de erro
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível reproduzir esta transmissão'**
+  String get playbackError;
+
+  /// Ação de tela cheia
+  ///
+  /// In pt, this message translates to:
+  /// **'Tela cheia'**
+  String get fullscreen;
+
+  /// Ação de sair da tela cheia
+  ///
+  /// In pt, this message translates to:
+  /// **'Sair da tela cheia'**
+  String get exitFullscreen;
+
+  /// Ação de pausar
+  ///
+  /// In pt, this message translates to:
+  /// **'Pausar'**
+  String get pause;
+
+  /// Ação de reproduzir
+  ///
+  /// In pt, this message translates to:
+  /// **'Reproduzir'**
+  String get resume;
+
+  /// Aviso de troca de fonte
+  ///
+  /// In pt, this message translates to:
+  /// **'Trocando para fonte alternativa...'**
+  String get sourceFallback;
+
+  /// Badge ao vivo
+  ///
+  /// In pt, this message translates to:
+  /// **'AO VIVO'**
+  String get liveNow;
 }
 
 class _AppLocalizationsDelegate

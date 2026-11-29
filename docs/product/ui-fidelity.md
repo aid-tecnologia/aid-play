@@ -28,7 +28,7 @@ Todas as telas do AID Play devem ser conferidas contra o protótipo corresponden
 | `aid_play_sign_up_register` | a implementar | 5 | ⏳ | Incluir verificação de e-mail |
 | `aid_play_forgot_password` | a implementar | 5 | ⏳ | Recuperação Supabase Auth |
 | `aid_play_email_verification` | a implementar | 5 | ⏳ | Obrigatória antes de avaliar/comentar |
-| `aid_play_live_player` | a implementar | 3 | ⏳ | Overlay glassmorphic, controles, LIVE, qualidade |
+| `aid_play_live_player` | `PlayerScreen` | 3 | ✅/⚠️ | Overlay de controles, LIVE, fonte/qualidade, fullscreen, fontes, avaliação em breve. Glassmorphism do spec ainda simplificado |
 | `aid_play_rate_review_modal` | a implementar | 5 | ⏳ | Modal de 1–5 estrelas + comentário |
 | `aid_play_ratings_reviews` | a implementar | 5 | ⏳ | Distribuição de notas e lista de avaliações |
 | `aid_play_history` | a implementar | 4 | ⏳ | "Continuar assistindo" com barra de progresso |

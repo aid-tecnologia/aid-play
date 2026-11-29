@@ -291,5 +291,77 @@
   "ratingSoon": "Avaliações disponíveis em breve",
   "@ratingSoon": {
     "description": "Aviso de avaliações"
+  },
+  "livePlayer": "Player ao vivo",
+  "@livePlayer": {
+    "description": "Título da tela do player"
+  },
+  "source": "Fonte",
+  "@source": {
+    "description": "Rótulo de fonte"
+  },
+  "quality": "Qualidade",
+  "@quality": {
+    "description": "Rótulo de qualidade"
+  },
+  "lowLatency": "Baixa latência",
+  "@lowLatency": {
+    "description": "Indicador de latência"
+  },
+  "streamSources": "Fontes de transmissão",
+  "@streamSources": {
+    "description": "Título da seção de fontes"
+  },
+  "rateChannel": "Avaliar canal",
+  "@rateChannel": {
+    "description": "Ação de avaliar"
+  },
+  "upNext": "A seguir e canais relacionados",
+  "@upNext": {
+    "description": "Título de relacionados"
+  },
+  "quickSwitch": "Troca rápida",
+  "@quickSwitch": {
+    "description": "Ação de troca rápida"
+  },
+  "retrySource": "Tentar novamente",
+  "@retrySource": {
+    "description": "Ação de repetir"
+  },
+  "noSources": "Nenhuma fonte disponível",
+  "@noSources": {
+    "description": "Estado vazio de fontes"
+  },
+  "buffering": "Carregando...",
+  "@buffering": {
+    "description": "Estado de carregamento"
+  },
+  "playbackError": "Não foi possível reproduzir esta transmissão",
+  "@playbackError": {
+    "description": "Mensagem de erro"
+  },
+  "fullscreen": "Tela cheia",
+  "@fullscreen": {
+    "description": "Ação de tela cheia"
+  },
+  "exitFullscreen": "Sair da tela cheia",
+  "@exitFullscreen": {
+    "description": "Ação de sair da tela cheia"
+  },
+  "pause": "Pausar",
+  "@pause": {
+    "description": "Ação de pausar"
+  },
+  "resume": "Reproduzir",
+  "@resume": {
+    "description": "Ação de reproduzir"
+  },
+  "sourceFallback": "Trocando para fonte alternativa...",
+  "@sourceFallback": {
+    "description": "Aviso de troca de fonte"
+  },
+  "liveNow": "AO VIVO",
+  "@liveNow": {
+    "description": "Badge ao vivo"
   }
 }

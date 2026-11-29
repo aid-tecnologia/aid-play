@@ -8,6 +8,7 @@ import '../../features/catalog/presentation/channel_list_screen.dart';
 import '../../features/explore/presentation/explore_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
+import '../../features/player/presentation/player_screen.dart';
 import '../../features/splash/presentation/splash_screen.dart';
 import '../navigation/main_shell.dart';
 import '../../shared/widgets/app_placeholder_screen.dart';
@@ -79,6 +80,11 @@ GoRouter createAppRouter({String initialLocation = '/splash'}) {
         path: '/channel/:channelId',
         builder: (_, state) =>
             ChannelDetailsScreen(channelId: state.pathParameters['channelId']!),
+      ),
+      GoRoute(
+        path: '/player/:channelId',
+        builder: (_, state) =>
+            PlayerScreen(channelId: state.pathParameters['channelId']!),
       ),
       GoRoute(
         path: '/category/:categoryId',
