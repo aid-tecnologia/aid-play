@@ -906,6 +906,366 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Interface e exibição'**
   String get interfaceDisplay;
+
+  /// signUp
+  ///
+  /// In pt, this message translates to:
+  /// **'Criar conta'**
+  String get signUp;
+
+  /// forgotPassword
+  ///
+  /// In pt, this message translates to:
+  /// **'Esqueci a senha'**
+  String get forgotPassword;
+
+  /// resetPassword
+  ///
+  /// In pt, this message translates to:
+  /// **'Redefinir senha'**
+  String get resetPassword;
+
+  /// email
+  ///
+  /// In pt, this message translates to:
+  /// **'E-mail'**
+  String get email;
+
+  /// password
+  ///
+  /// In pt, this message translates to:
+  /// **'Senha'**
+  String get password;
+
+  /// confirmPassword
+  ///
+  /// In pt, this message translates to:
+  /// **'Confirmar senha'**
+  String get confirmPassword;
+
+  /// displayName
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome de exibição'**
+  String get displayName;
+
+  /// username
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome de usuário'**
+  String get username;
+
+  /// createAccount
+  ///
+  /// In pt, this message translates to:
+  /// **'Criar conta'**
+  String get createAccount;
+
+  /// haveAccount
+  ///
+  /// In pt, this message translates to:
+  /// **'Já tem uma conta?'**
+  String get haveAccount;
+
+  /// noAccount
+  ///
+  /// In pt, this message translates to:
+  /// **'Ainda não tem conta?'**
+  String get noAccount;
+
+  /// sendResetLink
+  ///
+  /// In pt, this message translates to:
+  /// **'Enviar link de recuperação'**
+  String get sendResetLink;
+
+  /// checkEmail
+  ///
+  /// In pt, this message translates to:
+  /// **'Verifique seu e-mail'**
+  String get checkEmail;
+
+  /// verificationSent
+  ///
+  /// In pt, this message translates to:
+  /// **'Enviamos um link de verificação para o seu e-mail'**
+  String get verificationSent;
+
+  /// verifyEmail
+  ///
+  /// In pt, this message translates to:
+  /// **'Verificar e-mail'**
+  String get verifyEmail;
+
+  /// resendCode
+  ///
+  /// In pt, this message translates to:
+  /// **'Reenviar'**
+  String get resendCode;
+
+  /// verified
+  ///
+  /// In pt, this message translates to:
+  /// **'E-mail verificado'**
+  String get verified;
+
+  /// invalidCredentials
+  ///
+  /// In pt, this message translates to:
+  /// **'E-mail ou senha inválidos'**
+  String get invalidCredentials;
+
+  /// authError
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível concluir a operação'**
+  String get authError;
+
+  /// welcomeBack
+  ///
+  /// In pt, this message translates to:
+  /// **'Bem-vindo de volta'**
+  String get welcomeBack;
+
+  /// enterDetails
+  ///
+  /// In pt, this message translates to:
+  /// **'Informe seus dados'**
+  String get enterDetails;
+
+  /// termsAccept
+  ///
+  /// In pt, this message translates to:
+  /// **'Ao continuar, você aceita os Termos de Uso e a Política de Privacidade'**
+  String get termsAccept;
+
+  /// privacyPolicy
+  ///
+  /// In pt, this message translates to:
+  /// **'Política de Privacidade'**
+  String get privacyPolicy;
+
+  /// termsOfUse
+  ///
+  /// In pt, this message translates to:
+  /// **'Termos de Uso'**
+  String get termsOfUse;
+
+  /// recoveryBody
+  ///
+  /// In pt, this message translates to:
+  /// **'Enviaremos um link para redefinir sua senha.'**
+  String get recoveryBody;
+
+  /// writeReview
+  ///
+  /// In pt, this message translates to:
+  /// **'Escrever avaliação'**
+  String get writeReview;
+
+  /// yourRating
+  ///
+  /// In pt, this message translates to:
+  /// **'Sua avaliação'**
+  String get yourRating;
+
+  /// ratings
+  ///
+  /// In pt, this message translates to:
+  /// **'Avaliações'**
+  String get ratings;
+
+  /// addComment
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicionar comentário'**
+  String get addComment;
+
+  /// editComment
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar comentário'**
+  String get editComment;
+
+  /// deleteComment
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir comentário'**
+  String get deleteComment;
+
+  /// report
+  ///
+  /// In pt, this message translates to:
+  /// **'Denunciar'**
+  String get report;
+
+  /// reportAbuse
+  ///
+  /// In pt, this message translates to:
+  /// **'Denunciar conteúdo'**
+  String get reportAbuse;
+
+  /// submit
+  ///
+  /// In pt, this message translates to:
+  /// **'Enviar'**
+  String get submit;
+
+  /// noRatings
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma avaliação ainda'**
+  String get noRatings;
+
+  /// noComments
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum comentário ainda'**
+  String get noComments;
+
+  /// ratingSaved
+  ///
+  /// In pt, this message translates to:
+  /// **'Avaliação salva'**
+  String get ratingSaved;
+
+  /// ratingUpdated
+  ///
+  /// In pt, this message translates to:
+  /// **'Avaliação atualizada'**
+  String get ratingUpdated;
+
+  /// commentPosted
+  ///
+  /// In pt, this message translates to:
+  /// **'Comentário publicado'**
+  String get commentPosted;
+
+  /// commentUpdated
+  ///
+  /// In pt, this message translates to:
+  /// **'Comentário atualizado'**
+  String get commentUpdated;
+
+  /// commentDeleted
+  ///
+  /// In pt, this message translates to:
+  /// **'Comentário excluído'**
+  String get commentDeleted;
+
+  /// reportSent
+  ///
+  /// In pt, this message translates to:
+  /// **'Denúncia enviada'**
+  String get reportSent;
+
+  /// mostRecent
+  ///
+  /// In pt, this message translates to:
+  /// **'Mais recentes'**
+  String get mostRecent;
+
+  /// highestRated
+  ///
+  /// In pt, this message translates to:
+  /// **'Melhor avaliados'**
+  String get highestRated;
+
+  /// helpful
+  ///
+  /// In pt, this message translates to:
+  /// **'Útil'**
+  String get helpful;
+
+  /// commentHint
+  ///
+  /// In pt, this message translates to:
+  /// **'Compartilhe sua experiência com este canal...'**
+  String get commentHint;
+
+  /// ratingCount
+  ///
+  /// In pt, this message translates to:
+  /// **'avaliações'**
+  String get ratingCount;
+
+  /// averageRating
+  ///
+  /// In pt, this message translates to:
+  /// **'Nota média'**
+  String get averageRating;
+
+  /// yourReview
+  ///
+  /// In pt, this message translates to:
+  /// **'Seu comentário'**
+  String get yourReview;
+
+  /// spam
+  ///
+  /// In pt, this message translates to:
+  /// **'Spam'**
+  String get spam;
+
+  /// inappropriate
+  ///
+  /// In pt, this message translates to:
+  /// **'Conteúdo inadequado'**
+  String get inappropriate;
+
+  /// brokenStream
+  ///
+  /// In pt, this message translates to:
+  /// **'Transmissão indisponível'**
+  String get brokenStream;
+
+  /// other
+  ///
+  /// In pt, this message translates to:
+  /// **'Outro'**
+  String get other;
+
+  /// reason
+  ///
+  /// In pt, this message translates to:
+  /// **'Motivo'**
+  String get reason;
+
+  /// description
+  ///
+  /// In pt, this message translates to:
+  /// **'Descrição'**
+  String get description;
+
+  /// accountCreated
+  ///
+  /// In pt, this message translates to:
+  /// **'Conta criada'**
+  String get accountCreated;
+
+  /// loginRequired
+  ///
+  /// In pt, this message translates to:
+  /// **'Entre para continuar'**
+  String get loginRequired;
+
+  /// syncComplete
+  ///
+  /// In pt, this message translates to:
+  /// **'Sincronização concluída'**
+  String get syncComplete;
+
+  /// syncFailed
+  ///
+  /// In pt, this message translates to:
+  /// **'Falha na sincronização'**
+  String get syncFailed;
+
+  /// localDataSynced
+  ///
+  /// In pt, this message translates to:
+  /// **'Dados locais sincronizados'**
+  String get localDataSynced;
 }
 
 class _AppLocalizationsDelegate

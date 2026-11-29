@@ -1,4 +1,5 @@
 import 'package:aid_play/core/preferences/preferences_providers.dart';
+import 'package:aid_play/features/auth/data/auth_providers.dart';
 import 'package:aid_play/features/favorites/data/favorites_providers.dart';
 import 'package:aid_play/features/history/data/history_providers.dart';
 import 'package:aid_play/l10n/app_localizations.dart';
@@ -18,6 +19,8 @@ class ProfileScreen extends ConsumerWidget {
     final favorites = ref.watch(favoritesStreamProvider);
     final history = ref.watch(historyStreamProvider);
     final preferences = ref.watch(appPreferencesProvider);
+    final auth = ref.watch(authStateProvider);
+    final user = auth.value;
 
     final favoriteCount = favorites.value?.length ?? 0;
     final historyCount = history.value?.length ?? 0;
@@ -78,16 +81,23 @@ class ProfileScreen extends ConsumerWidget {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    'AID Viewer',
+                    user?.displayName ?? 'AID Viewer',
                     style: Theme.of(context).textTheme.headlineMedium,
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    l10n.syncedLocally,
+                    user?.email ?? l10n.syncedLocally,
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: Theme.of(context).colorScheme.secondary,
                     ),
                   ),
+                  if (user != null)
+                    Text(
+                      user.emailVerified ? l10n.verified : l10n.verifyEmail,
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
+                    ),
                   const SizedBox(height: 16),
                   OutlinedButton.icon(
                     onPressed: () => context.go('/settings'),
@@ -200,9 +210,11 @@ class ProfileScreen extends ConsumerWidget {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: OutlinedButton.icon(
-              onPressed: () {
-                ScaffoldMessenger.of(context)
-                    .showSnackBar(SnackBar(content: Text(l10n.ratingSoon)));
+              onPressed: () async {
+                if (user != null) {
+                  await ref.read(authRepositoryProvider).signOut();
+                }
+                if (context.mounted) context.go('/sign-in');
               },
               icon: const Icon(Icons.logout_rounded),
               label: Text(l10n.signOut),

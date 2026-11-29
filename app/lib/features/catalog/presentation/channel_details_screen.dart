@@ -4,8 +4,11 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../comments/presentation/comments_section.dart';
 import '../../favorites/data/favorites_providers.dart';
 import '../../favorites/domain/favorite_channel.dart';
+import '../../ratings/data/rating_providers.dart';
+import '../../ratings/presentation/rate_review_modal.dart';
 import '../../../shared/utils/country_flag.dart';
 import '../../../shared/widgets/live_badge.dart';
 import '../../../shared/widgets/state_widgets.dart';
@@ -29,6 +32,7 @@ class _ChannelDetailsScreenState extends ConsumerState<ChannelDetailsScreen> {
     final l10n = AppLocalizations.of(context)!;
     final channel = ref.watch(channelDetailsProvider(widget.channelId));
     final favorites = ref.watch(favoritesStreamProvider);
+    final summary = ref.watch(ratingSummaryProvider(widget.channelId));
     final streams = ref.watch(streamSourcesProvider(widget.channelId));
     final colors = Theme.of(context).colorScheme;
 
@@ -188,37 +192,57 @@ class _ChannelDetailsScreenState extends ConsumerState<ChannelDetailsScreen> {
                       ),
                     ),
                     const SizedBox(height: 24),
-                    Container(
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        color: colors.surfaceContainer,
-                        borderRadius: BorderRadius.circular(16),
+                    InkWell(
+                      onTap: () => showModalBottomSheet<void>(
+                        context: context,
+                        isScrollControlled: true,
+                        builder: (_) => RateReviewModal(
+                          channelId: data.id,
+                          channelName: data.name,
+                          channelLogo: data.logo,
+                        ),
                       ),
-                      child: Row(
-                        children: [
-                          Icon(Icons.star_rate_rounded, color: colors.tertiary),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  l10n.viewerRatings,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .titleMedium,
-                                ),
-                                Text(
-                                  l10n.ratingSoon,
-                                  style: Theme.of(context).textTheme.bodySmall
-                                      ?.copyWith(
-                                        color: colors.onSurfaceVariant,
-                                      ),
-                                ),
-                              ],
+                      borderRadius: BorderRadius.circular(16),
+                      child: Container(
+                        padding: const EdgeInsets.all(16),
+                        decoration: BoxDecoration(
+                          color: colors.surfaceContainer,
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        child: Row(
+                          children: [
+                            Icon(
+                              Icons.star_rate_rounded,
+                              color: colors.tertiary,
                             ),
-                          ),
-                        ],
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    l10n.viewerRatings,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .titleMedium,
+                                  ),
+                                  Text(
+                                    '${summary.average.toStringAsFixed(1)} ★ • ${summary.count} ${l10n.ratingCount}',
+                                    style: Theme.of(context).textTheme.bodySmall
+                                        ?.copyWith(
+                                          color: colors.onSurfaceVariant,
+                                        ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            TextButton(
+                              onPressed: () =>
+                                  context.go('/channel/${data.id}/reviews'),
+                              child: Text(l10n.reviews),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ],
@@ -260,6 +284,8 @@ class _ChannelDetailsScreenState extends ConsumerState<ChannelDetailsScreen> {
                   );
                 },
               ),
+              const SizedBox(height: 24),
+              CommentsSection(channelId: data.id),
             ],
           );
         },

@@ -2,7 +2,7 @@
 
 Aplicativo de **televisão ao vivo pela internet (IPTV)** da **AID Tecnologia**. O produto permite descobrir canais por país, idioma e categoria, assistir a transmissões HLS, favoritar canais, avaliar emissoras e compartilhar comentários.
 
-> **Status:** **Fases 0 a 4 validadas**. O app Flutter em `app/` possui tema, flavors, CI, telemetria Firebase, catálogo IPTV-org com cache SQLite, interface completa em pt-BR, player HLS e persistência local com favoritos, histórico, "continuar assistindo", preferências e reconciliação preparada. Próxima etapa: Fase 5 (Supabase, autenticação e comunidade).
+> **Status:** **Fases 0 a 4 validadas; Fase 5 em implementação**. Autenticação e comunidade (avaliações, comentários, denúncias) implementadas e testadas. Falta aplicar `supabase/migrations/0001_init.sql` no projeto Supabase para validar os fluxos online ponta a ponta. Próxima etapa: concluir Fase 5 e iniciar Fase 6 (descoberta/social).
 
 ## Visão geral
 
@@ -36,6 +36,7 @@ Aplicativo de **televisão ao vivo pela internet (IPTV)** da **AID Tecnologia**.
 | [Importador](catalog/importer/README.md) | Como gerar/atualizar o catálogo localmente |
 | [Checklist de fidelidade visual](docs/product/ui-fidelity.md) | Mapa das 16 specs e validação obrigatória de cada tela |
 | [Validação do player](docs/product/player-validation.md) | Critérios ADR-005, streams reais testados e pendências |
+| [Schema do Supabase](docs/database/supabase-schema.md) | Tabelas, RLS e como aplicar a migration |
 
 ## Protótipos de tela
 

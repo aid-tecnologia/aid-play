@@ -17,6 +17,8 @@ import '../../favorites/data/favorites_providers.dart';
 import '../../favorites/domain/favorite_channel.dart';
 import '../../history/data/history_providers.dart';
 import '../../history/domain/history_entry.dart';
+import '../../ratings/data/rating_providers.dart';
+import '../../ratings/presentation/rate_review_modal.dart';
 import '../application/player_providers.dart';
 import '../domain/video_player_port.dart';
 
@@ -169,6 +171,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
       catalogPageProvider(const CatalogQuery(limit: 5)),
     );
     final favorites = ref.watch(favoritesStreamProvider);
+    final ratingSummary = ref.watch(ratingSummaryProvider(widget.channelId));
     final isFavorite =
         favorites.value?.any((item) => item.id == widget.channelId) ?? false;
 
@@ -203,6 +206,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
                 channelData,
                 l10n,
                 isFavorite: isFavorite,
+                ratingSummary: ratingSummary,
                 onToggleFavorite: () => unawaited(_toggleFavorite(channelData)),
               ),
             ),
@@ -388,6 +392,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
     CatalogChannel? channel,
     AppLocalizations l10n, {
     required bool isFavorite,
+    required RatingSummary ratingSummary,
     required VoidCallback onToggleFavorite,
   }) {
     final colors = Theme.of(context).colorScheme;
@@ -455,25 +460,36 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
               color: colors.surfaceContainerHigh,
               borderRadius: BorderRadius.circular(12),
             ),
-            child: Row(
-              children: [
-                Icon(Icons.star_rate_rounded, color: colors.tertiary),
-                const SizedBox(width: 8),
-                Expanded(child: Text(l10n.rateChannel)),
-                const SizedBox(width: 4),
-                for (var i = 1; i <= 5; i++)
-                  GestureDetector(
-                    onTap: () {
-                      ScaffoldMessenger.of(
-                        context,
-                      ).showSnackBar(SnackBar(content: Text(l10n.ratingSoon)));
-                    },
-                    child: const Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 3, vertical: 8),
-                      child: Icon(Icons.star_border_rounded, size: 22),
+            child: InkWell(
+              onTap: () => showModalBottomSheet<void>(
+                context: context,
+                isScrollControlled: true,
+                builder: (_) => RateReviewModal(
+                  channelId: widget.channelId,
+                  channelName: channel?.name,
+                  channelLogo: channel?.logo,
+                ),
+              ),
+              child: Row(
+                children: [
+                  Icon(Icons.star_rate_rounded, color: colors.tertiary),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(l10n.rateChannel),
+                        Text(
+                          '${ratingSummary.average.toStringAsFixed(1)} ★ • ${ratingSummary.count} ${l10n.ratingCount}',
+                          style: Theme.of(context).textTheme.bodySmall
+                              ?.copyWith(color: colors.onSurfaceVariant),
+                        ),
+                      ],
                     ),
                   ),
-              ],
+                  const Icon(Icons.chevron_right_rounded),
+                ],
+              ),
             ),
           ),
         ],

@@ -420,6 +420,188 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get interfaceDisplay => 'Interface e exibição';
+
+  @override
+  String get signUp => 'Criar conta';
+
+  @override
+  String get forgotPassword => 'Esqueci a senha';
+
+  @override
+  String get resetPassword => 'Redefinir senha';
+
+  @override
+  String get email => 'E-mail';
+
+  @override
+  String get password => 'Senha';
+
+  @override
+  String get confirmPassword => 'Confirmar senha';
+
+  @override
+  String get displayName => 'Nome de exibição';
+
+  @override
+  String get username => 'Nome de usuário';
+
+  @override
+  String get createAccount => 'Criar conta';
+
+  @override
+  String get haveAccount => 'Já tem uma conta?';
+
+  @override
+  String get noAccount => 'Ainda não tem conta?';
+
+  @override
+  String get sendResetLink => 'Enviar link de recuperação';
+
+  @override
+  String get checkEmail => 'Verifique seu e-mail';
+
+  @override
+  String get verificationSent =>
+      'Enviamos um link de verificação para o seu e-mail';
+
+  @override
+  String get verifyEmail => 'Verificar e-mail';
+
+  @override
+  String get resendCode => 'Reenviar';
+
+  @override
+  String get verified => 'E-mail verificado';
+
+  @override
+  String get invalidCredentials => 'E-mail ou senha inválidos';
+
+  @override
+  String get authError => 'Não foi possível concluir a operação';
+
+  @override
+  String get welcomeBack => 'Bem-vindo de volta';
+
+  @override
+  String get enterDetails => 'Informe seus dados';
+
+  @override
+  String get termsAccept =>
+      'Ao continuar, você aceita os Termos de Uso e a Política de Privacidade';
+
+  @override
+  String get privacyPolicy => 'Política de Privacidade';
+
+  @override
+  String get termsOfUse => 'Termos de Uso';
+
+  @override
+  String get recoveryBody => 'Enviaremos um link para redefinir sua senha.';
+
+  @override
+  String get writeReview => 'Escrever avaliação';
+
+  @override
+  String get yourRating => 'Sua avaliação';
+
+  @override
+  String get ratings => 'Avaliações';
+
+  @override
+  String get addComment => 'Adicionar comentário';
+
+  @override
+  String get editComment => 'Editar comentário';
+
+  @override
+  String get deleteComment => 'Excluir comentário';
+
+  @override
+  String get report => 'Denunciar';
+
+  @override
+  String get reportAbuse => 'Denunciar conteúdo';
+
+  @override
+  String get submit => 'Enviar';
+
+  @override
+  String get noRatings => 'Nenhuma avaliação ainda';
+
+  @override
+  String get noComments => 'Nenhum comentário ainda';
+
+  @override
+  String get ratingSaved => 'Avaliação salva';
+
+  @override
+  String get ratingUpdated => 'Avaliação atualizada';
+
+  @override
+  String get commentPosted => 'Comentário publicado';
+
+  @override
+  String get commentUpdated => 'Comentário atualizado';
+
+  @override
+  String get commentDeleted => 'Comentário excluído';
+
+  @override
+  String get reportSent => 'Denúncia enviada';
+
+  @override
+  String get mostRecent => 'Mais recentes';
+
+  @override
+  String get highestRated => 'Melhor avaliados';
+
+  @override
+  String get helpful => 'Útil';
+
+  @override
+  String get commentHint => 'Compartilhe sua experiência com este canal...';
+
+  @override
+  String get ratingCount => 'avaliações';
+
+  @override
+  String get averageRating => 'Nota média';
+
+  @override
+  String get yourReview => 'Seu comentário';
+
+  @override
+  String get spam => 'Spam';
+
+  @override
+  String get inappropriate => 'Conteúdo inadequado';
+
+  @override
+  String get brokenStream => 'Transmissão indisponível';
+
+  @override
+  String get other => 'Outro';
+
+  @override
+  String get reason => 'Motivo';
+
+  @override
+  String get description => 'Descrição';
+
+  @override
+  String get accountCreated => 'Conta criada';
+
+  @override
+  String get loginRequired => 'Entre para continuar';
+
+  @override
+  String get syncComplete => 'Sincronização concluída';
+
+  @override
+  String get syncFailed => 'Falha na sincronização';
+
+  @override
+  String get localDataSynced => 'Dados locais sincronizados';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -837,4 +1019,186 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get interfaceDisplay => 'Interface e exibição';
+
+  @override
+  String get signUp => 'Criar conta';
+
+  @override
+  String get forgotPassword => 'Esqueci a senha';
+
+  @override
+  String get resetPassword => 'Redefinir senha';
+
+  @override
+  String get email => 'E-mail';
+
+  @override
+  String get password => 'Senha';
+
+  @override
+  String get confirmPassword => 'Confirmar senha';
+
+  @override
+  String get displayName => 'Nome de exibição';
+
+  @override
+  String get username => 'Nome de usuário';
+
+  @override
+  String get createAccount => 'Criar conta';
+
+  @override
+  String get haveAccount => 'Já tem uma conta?';
+
+  @override
+  String get noAccount => 'Ainda não tem conta?';
+
+  @override
+  String get sendResetLink => 'Enviar link de recuperação';
+
+  @override
+  String get checkEmail => 'Verifique seu e-mail';
+
+  @override
+  String get verificationSent =>
+      'Enviamos um link de verificação para o seu e-mail';
+
+  @override
+  String get verifyEmail => 'Verificar e-mail';
+
+  @override
+  String get resendCode => 'Reenviar';
+
+  @override
+  String get verified => 'E-mail verificado';
+
+  @override
+  String get invalidCredentials => 'E-mail ou senha inválidos';
+
+  @override
+  String get authError => 'Não foi possível concluir a operação';
+
+  @override
+  String get welcomeBack => 'Bem-vindo de volta';
+
+  @override
+  String get enterDetails => 'Informe seus dados';
+
+  @override
+  String get termsAccept =>
+      'Ao continuar, você aceita os Termos de Uso e a Política de Privacidade';
+
+  @override
+  String get privacyPolicy => 'Política de Privacidade';
+
+  @override
+  String get termsOfUse => 'Termos de Uso';
+
+  @override
+  String get recoveryBody => 'Enviaremos um link para redefinir sua senha.';
+
+  @override
+  String get writeReview => 'Escrever avaliação';
+
+  @override
+  String get yourRating => 'Sua avaliação';
+
+  @override
+  String get ratings => 'Avaliações';
+
+  @override
+  String get addComment => 'Adicionar comentário';
+
+  @override
+  String get editComment => 'Editar comentário';
+
+  @override
+  String get deleteComment => 'Excluir comentário';
+
+  @override
+  String get report => 'Denunciar';
+
+  @override
+  String get reportAbuse => 'Denunciar conteúdo';
+
+  @override
+  String get submit => 'Enviar';
+
+  @override
+  String get noRatings => 'Nenhuma avaliação ainda';
+
+  @override
+  String get noComments => 'Nenhum comentário ainda';
+
+  @override
+  String get ratingSaved => 'Avaliação salva';
+
+  @override
+  String get ratingUpdated => 'Avaliação atualizada';
+
+  @override
+  String get commentPosted => 'Comentário publicado';
+
+  @override
+  String get commentUpdated => 'Comentário atualizado';
+
+  @override
+  String get commentDeleted => 'Comentário excluído';
+
+  @override
+  String get reportSent => 'Denúncia enviada';
+
+  @override
+  String get mostRecent => 'Mais recentes';
+
+  @override
+  String get highestRated => 'Melhor avaliados';
+
+  @override
+  String get helpful => 'Útil';
+
+  @override
+  String get commentHint => 'Compartilhe sua experiência com este canal...';
+
+  @override
+  String get ratingCount => 'avaliações';
+
+  @override
+  String get averageRating => 'Nota média';
+
+  @override
+  String get yourReview => 'Seu comentário';
+
+  @override
+  String get spam => 'Spam';
+
+  @override
+  String get inappropriate => 'Conteúdo inadequado';
+
+  @override
+  String get brokenStream => 'Transmissão indisponível';
+
+  @override
+  String get other => 'Outro';
+
+  @override
+  String get reason => 'Motivo';
+
+  @override
+  String get description => 'Descrição';
+
+  @override
+  String get accountCreated => 'Conta criada';
+
+  @override
+  String get loginRequired => 'Entre para continuar';
+
+  @override
+  String get syncComplete => 'Sincronização concluída';
+
+  @override
+  String get syncFailed => 'Falha na sincronização';
+
+  @override
+  String get localDataSynced => 'Dados locais sincronizados';
 }

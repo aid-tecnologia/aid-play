@@ -539,5 +539,245 @@
   "interfaceDisplay": "Interface e exibição",
   "@interfaceDisplay": {
     "description": "Título da seção de interface nas configurações"
+  },
+  "signUp": "Criar conta",
+  "@signUp": {
+    "description": "signUp"
+  },
+  "forgotPassword": "Esqueci a senha",
+  "@forgotPassword": {
+    "description": "forgotPassword"
+  },
+  "resetPassword": "Redefinir senha",
+  "@resetPassword": {
+    "description": "resetPassword"
+  },
+  "email": "E-mail",
+  "@email": {
+    "description": "email"
+  },
+  "password": "Senha",
+  "@password": {
+    "description": "password"
+  },
+  "confirmPassword": "Confirmar senha",
+  "@confirmPassword": {
+    "description": "confirmPassword"
+  },
+  "displayName": "Nome de exibição",
+  "@displayName": {
+    "description": "displayName"
+  },
+  "username": "Nome de usuário",
+  "@username": {
+    "description": "username"
+  },
+  "createAccount": "Criar conta",
+  "@createAccount": {
+    "description": "createAccount"
+  },
+  "haveAccount": "Já tem uma conta?",
+  "@haveAccount": {
+    "description": "haveAccount"
+  },
+  "noAccount": "Ainda não tem conta?",
+  "@noAccount": {
+    "description": "noAccount"
+  },
+  "sendResetLink": "Enviar link de recuperação",
+  "@sendResetLink": {
+    "description": "sendResetLink"
+  },
+  "checkEmail": "Verifique seu e-mail",
+  "@checkEmail": {
+    "description": "checkEmail"
+  },
+  "verificationSent": "Enviamos um link de verificação para o seu e-mail",
+  "@verificationSent": {
+    "description": "verificationSent"
+  },
+  "verifyEmail": "Verificar e-mail",
+  "@verifyEmail": {
+    "description": "verifyEmail"
+  },
+  "resendCode": "Reenviar",
+  "@resendCode": {
+    "description": "resendCode"
+  },
+  "verified": "E-mail verificado",
+  "@verified": {
+    "description": "verified"
+  },
+  "invalidCredentials": "E-mail ou senha inválidos",
+  "@invalidCredentials": {
+    "description": "invalidCredentials"
+  },
+  "authError": "Não foi possível concluir a operação",
+  "@authError": {
+    "description": "authError"
+  },
+  "welcomeBack": "Bem-vindo de volta",
+  "@welcomeBack": {
+    "description": "welcomeBack"
+  },
+  "enterDetails": "Informe seus dados",
+  "@enterDetails": {
+    "description": "enterDetails"
+  },
+  "termsAccept": "Ao continuar, você aceita os Termos de Uso e a Política de Privacidade",
+  "@termsAccept": {
+    "description": "termsAccept"
+  },
+  "privacyPolicy": "Política de Privacidade",
+  "@privacyPolicy": {
+    "description": "privacyPolicy"
+  },
+  "termsOfUse": "Termos de Uso",
+  "@termsOfUse": {
+    "description": "termsOfUse"
+  },
+  "recoveryBody": "Enviaremos um link para redefinir sua senha.",
+  "@recoveryBody": {
+    "description": "recoveryBody"
+  },
+  "writeReview": "Escrever avaliação",
+  "@writeReview": {
+    "description": "writeReview"
+  },
+  "yourRating": "Sua avaliação",
+  "@yourRating": {
+    "description": "yourRating"
+  },
+  "ratings": "Avaliações",
+  "@ratings": {
+    "description": "ratings"
+  },
+  "addComment": "Adicionar comentário",
+  "@addComment": {
+    "description": "addComment"
+  },
+  "editComment": "Editar comentário",
+  "@editComment": {
+    "description": "editComment"
+  },
+  "deleteComment": "Excluir comentário",
+  "@deleteComment": {
+    "description": "deleteComment"
+  },
+  "report": "Denunciar",
+  "@report": {
+    "description": "report"
+  },
+  "reportAbuse": "Denunciar conteúdo",
+  "@reportAbuse": {
+    "description": "reportAbuse"
+  },
+  "submit": "Enviar",
+  "@submit": {
+    "description": "submit"
+  },
+  "noRatings": "Nenhuma avaliação ainda",
+  "@noRatings": {
+    "description": "noRatings"
+  },
+  "noComments": "Nenhum comentário ainda",
+  "@noComments": {
+    "description": "noComments"
+  },
+  "ratingSaved": "Avaliação salva",
+  "@ratingSaved": {
+    "description": "ratingSaved"
+  },
+  "ratingUpdated": "Avaliação atualizada",
+  "@ratingUpdated": {
+    "description": "ratingUpdated"
+  },
+  "commentPosted": "Comentário publicado",
+  "@commentPosted": {
+    "description": "commentPosted"
+  },
+  "commentUpdated": "Comentário atualizado",
+  "@commentUpdated": {
+    "description": "commentUpdated"
+  },
+  "commentDeleted": "Comentário excluído",
+  "@commentDeleted": {
+    "description": "commentDeleted"
+  },
+  "reportSent": "Denúncia enviada",
+  "@reportSent": {
+    "description": "reportSent"
+  },
+  "mostRecent": "Mais recentes",
+  "@mostRecent": {
+    "description": "mostRecent"
+  },
+  "highestRated": "Melhor avaliados",
+  "@highestRated": {
+    "description": "highestRated"
+  },
+  "helpful": "Útil",
+  "@helpful": {
+    "description": "helpful"
+  },
+  "commentHint": "Compartilhe sua experiência com este canal...",
+  "@commentHint": {
+    "description": "commentHint"
+  },
+  "ratingCount": "avaliações",
+  "@ratingCount": {
+    "description": "ratingCount"
+  },
+  "averageRating": "Nota média",
+  "@averageRating": {
+    "description": "averageRating"
+  },
+  "yourReview": "Seu comentário",
+  "@yourReview": {
+    "description": "yourReview"
+  },
+  "spam": "Spam",
+  "@spam": {
+    "description": "spam"
+  },
+  "inappropriate": "Conteúdo inadequado",
+  "@inappropriate": {
+    "description": "inappropriate"
+  },
+  "brokenStream": "Transmissão indisponível",
+  "@brokenStream": {
+    "description": "brokenStream"
+  },
+  "other": "Outro",
+  "@other": {
+    "description": "other"
+  },
+  "reason": "Motivo",
+  "@reason": {
+    "description": "reason"
+  },
+  "description": "Descrição",
+  "@description": {
+    "description": "description"
+  },
+  "accountCreated": "Conta criada",
+  "@accountCreated": {
+    "description": "accountCreated"
+  },
+  "loginRequired": "Entre para continuar",
+  "@loginRequired": {
+    "description": "loginRequired"
+  },
+  "syncComplete": "Sincronização concluída",
+  "@syncComplete": {
+    "description": "syncComplete"
+  },
+  "syncFailed": "Falha na sincronização",
+  "@syncFailed": {
+    "description": "syncFailed"
+  },
+  "localDataSynced": "Dados locais sincronizados",
+  "@localDataSynced": {
+    "description": "localDataSynced"
   }
 }

@@ -1,6 +1,6 @@
 import 'package:aid_play/core/preferences/preferences_providers.dart';
+import 'package:aid_play/core/sync/user_sync_service.dart';
 import 'package:aid_play/features/catalog/application/catalog_providers.dart';
-import 'package:aid_play/features/sync/sync_providers.dart';
 import 'package:aid_play/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -63,8 +63,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
 
   Future<void> _syncNow() async {
     final l10n = AppLocalizations.of(context)!;
-    final coordinator = await ref.read(syncCoordinatorProvider.future);
-    final result = await coordinator.migrate();
+    final service = await ref.read(userSyncServiceProvider.future);
+    final result = await service.migrate();
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(

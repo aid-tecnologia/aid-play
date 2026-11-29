@@ -68,7 +68,14 @@ class SyncCoordinator {
   Future<SyncMigrationResult> migrate({
     bool force = false,
     DateTime? now,
+    List<FavoriteChannel>? remoteFavoritesOverride,
+    List<HistoryEntry>? remoteHistoryOverride,
+    List<RatingSnapshot>? remoteRatingsOverride,
   }) async {
+    final effectiveFavorites = remoteFavoritesOverride ?? remoteFavorites;
+    final effectiveHistory = remoteHistoryOverride ?? remoteHistory;
+    final effectiveRatings = remoteRatingsOverride ?? remoteRatings;
+
     if (isMigrated && !force) {
       return const SyncMigrationResult(
         alreadyMigrated: true,
@@ -82,13 +89,16 @@ class SyncCoordinator {
     final localFavorites = await favorites.all();
     final localHistory = await history.all();
 
-    final mergedFavorites = reconcileFavorites(localFavorites, remoteFavorites);
-    final mergedHistory = reconcileHistory(localHistory, remoteHistory);
+    final mergedFavorites = reconcileFavorites(
+      localFavorites,
+      effectiveFavorites,
+    );
+    final mergedHistory = reconcileHistory(localHistory, effectiveHistory);
     // A Fase 4 não persiste avaliações localmente; o resultado é devolvido
     // ao chamador para a integração da Fase 5.
     final mergedRatings = reconcileRatings(
       const <RatingSnapshot>[],
-      remoteRatings,
+      effectiveRatings,
     );
 
     await favorites.replaceAll(mergedFavorites);
@@ -106,9 +116,9 @@ class SyncCoordinator {
       historyCount: mergedHistory.length,
       ratingsCount: mergedRatings.length,
       hadConflicts:
-          _favoritesConflict(localFavorites, remoteFavorites) ||
-          _historyConflict(localHistory, remoteHistory) ||
-          _ratingsConflict(remoteRatings),
+          _favoritesConflict(localFavorites, effectiveFavorites) ||
+          _historyConflict(localHistory, effectiveHistory) ||
+          _ratingsConflict(effectiveRatings),
       migratedAt: migratedAt,
     );
   }
