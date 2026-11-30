@@ -580,6 +580,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get brokenStream => 'Transmissão indisponível';
 
   @override
+  String get noStreamBadge => 'SEM FONTE';
+
+  @override
   String get other => 'Outro';
 
   @override
@@ -1318,6 +1321,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get brokenStream => 'Transmissão indisponível';
+
+  @override
+  String get noStreamBadge => 'SEM FONTE';
 
   @override
   String get other => 'Outro';

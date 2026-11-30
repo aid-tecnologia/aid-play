@@ -16,6 +16,7 @@ import '../../../shared/widgets/channel_card.dart';
 import '../../../shared/widgets/section_header.dart';
 import '../../../shared/widgets/live_badge.dart';
 import '../../../shared/widgets/state_widgets.dart';
+import '../../../shared/widgets/unavailable_badge.dart';
 import '../application/catalog_providers.dart';
 import '../domain/catalog_models.dart';
 
@@ -166,8 +167,13 @@ class _ChannelDetailsScreenState extends ConsumerState<ChannelDetailsScreen> {
                             ),
                           ),
                   ),
-                  if (data.active)
-                    const Positioned(top: 12, left: 12, child: LiveBadge()),
+                  Positioned(
+                    top: 12,
+                    left: 12,
+                    child: data.active
+                        ? const LiveBadge()
+                        : const UnavailableBadge(),
+                  ),
                 ],
               ),
               Padding(
@@ -204,9 +210,17 @@ class _ChannelDetailsScreenState extends ConsumerState<ChannelDetailsScreen> {
                     SizedBox(
                       height: 52,
                       child: FilledButton.icon(
-                        onPressed: () => context.push('/player/${data.id}'),
-                        icon: const Icon(Icons.play_arrow_rounded),
-                        label: Text(l10n.watchLive),
+                        onPressed: data.active
+                            ? () => context.push('/player/${data.id}')
+                            : null,
+                        icon: Icon(
+                          data.active
+                              ? Icons.play_arrow_rounded
+                              : Icons.wifi_off_rounded,
+                        ),
+                        label: Text(
+                          data.active ? l10n.watchLive : l10n.brokenStream,
+                        ),
                       ),
                     ),
                     const SizedBox(height: 8),

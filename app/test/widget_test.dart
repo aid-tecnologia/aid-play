@@ -3,6 +3,7 @@ import 'package:aid_play/core/router/app_router.dart';
 import 'package:aid_play/features/favorites/data/favorites_providers.dart';
 import 'package:aid_play/features/history/data/history_providers.dart';
 import 'package:aid_play/features/catalog/application/catalog_providers.dart';
+import 'package:aid_play/features/catalog/domain/catalog_models.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -151,6 +152,36 @@ void main() {
     await tester.scrollUntilVisible(find.text('Globo HD'), 200);
     await settle(tester);
     expect(find.text('Globo HD'), findsOneWidget);
+  });
+
+  testWidgets('canal sem fonte aparece marcado como indisponível', (
+    tester,
+  ) async {
+    const semFonte = CatalogChannel(
+      id: 'SemFonte.br',
+      name: 'Canal sem fonte',
+      country: 'br',
+      languages: ['por'],
+      categories: ['general'],
+      logo: '',
+      website: '',
+      active: false,
+      deprecated: false,
+      replacedBy: '',
+      lastChecked: null,
+    );
+    await pumpApp(
+      tester,
+      location: '/channel/SemFonte.br',
+      overrides: [
+        channelDetailsProvider('SemFonte.br').overrideWith((ref) async => semFonte),
+      ],
+    );
+    await settle(tester);
+
+    expect(find.text('SEM FONTE'), findsWidgets);
+    expect(find.text('Transmissão indisponível'), findsOneWidget);
+    expect(find.byIcon(Icons.wifi_off_rounded), findsWidgets);
   });
 
   testWidgets('estado vazio é exibido quando não há canais', (tester) async {

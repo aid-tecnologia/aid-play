@@ -20,7 +20,8 @@ void main() {
     expect(source, contains("lower(s.name) NOT LIKE '%geo-block%'"));
     expect(source, contains("lower(s.name) NOT LIKE '%geoblock%'"));
     expect(source, contains('h.reason IS NULL'));
-    expect(source, contains("StringBuffer('active = 1 AND ')"));
+    // Canais indisponíveis continuam listados (com selo), não filtrados.
+    expect(source, contains("final buffer = StringBuffer();"));
   });
 
   test('saúde das fontes vem do relatório remoto e controla o active', () {

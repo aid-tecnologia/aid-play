@@ -230,7 +230,9 @@ class SqliteCatalogSource implements CatalogLocalSource {
 
   @override
   Future<CatalogPage> query(CatalogQuery query) async {
-    final buffer = StringBuffer('active = 1 AND ');
+    // Canais sem fonte boa continuam listados (com selo de indisponível);
+    // `active DESC` mantém os que podem ser assistidos no topo.
+    final buffer = StringBuffer();
     final arguments = <Object>[];
 
     final country = query.country;
@@ -282,7 +284,6 @@ class SqliteCatalogSource implements CatalogLocalSource {
     final rows = await _db.query(
       'channels',
       columns: ['country', 'languages', 'categories'],
-      where: 'active = 1',
     );
     final countries = <String, int>{};
     final languages = <String, int>{};

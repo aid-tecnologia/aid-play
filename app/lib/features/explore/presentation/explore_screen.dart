@@ -139,7 +139,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                         children: [
                           Expanded(
                             child: Text(
-                              '${result.total} ${l10n.liveChannels.toLowerCase()}',
+                              '${result.total} ${l10n.channelsFound.toLowerCase()}',
                               style: Theme.of(context).textTheme.titleMedium,
                             ),
                           ),

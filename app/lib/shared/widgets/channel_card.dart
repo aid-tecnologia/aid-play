@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../utils/country_flag.dart';
 import 'live_badge.dart';
+import 'unavailable_badge.dart';
 
 /// Cartão de canal para grades de 2 colunas (Home, Explore, detalhes).
 ///
@@ -79,8 +80,13 @@ class ChannelCard extends StatelessWidget {
                       ),
                     ),
                   ),
-                  if (channel.active)
-                    const Positioned(top: 8, left: 8, child: LiveBadge()),
+                  Positioned(
+                    top: 8,
+                    left: 8,
+                    child: channel.active
+                        ? const LiveBadge()
+                        : const UnavailableBadge(),
+                  ),
                 ],
               ),
               Padding(

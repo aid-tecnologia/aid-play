@@ -748,6 +748,10 @@
   "@brokenStream": {
     "description": "brokenStream"
   },
+  "noStreamBadge": "SEM FONTE",
+  "@noStreamBadge": {
+    "description": "Selo curto em canais sem transmissão disponível no momento."
+  },
   "other": "Outro",
   "@other": {
     "description": "other"

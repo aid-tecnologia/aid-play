@@ -1219,6 +1219,12 @@ abstract class AppLocalizations {
   /// **'Transmissão indisponível'**
   String get brokenStream;
 
+  /// Selo curto em canais sem transmissão disponível no momento.
+  ///
+  /// In pt, this message translates to:
+  /// **'SEM FONTE'**
+  String get noStreamBadge;
+
   /// other
   ///
   /// In pt, this message translates to:
