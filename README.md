@@ -2,7 +2,7 @@
 
 Aplicativo de **televisão ao vivo pela internet (IPTV)** da **AID Tecnologia**. O produto permite descobrir canais por país, idioma e categoria, assistir a transmissões HLS, favoritar canais, avaliar emissoras e compartilhar comentários.
 
-> **Status:** **Fases 0 a 6 validadas**. App com autenticação, sincronização, avaliações, comentários, denúncias, rankings agregados, listas personalizadas, ordenação e moderação automática. Fase 7 (qualidade/disponibilidade) é a próxima.
+> **Status:** **Fases 0 a 7 validadas**. App com autenticação, sincronização, comunidade, rankings, listas, moderação, cache offline e monitoramento diário de streams. Próxima etapa: Fase 8 (publicação na Play Store).
 
 ## Visão geral
 
@@ -37,6 +37,10 @@ Aplicativo de **televisão ao vivo pela internet (IPTV)** da **AID Tecnologia**.
 | [Checklist de fidelidade visual](docs/product/ui-fidelity.md) | Mapa das 16 specs e validação obrigatória de cada tela |
 | [Validação do player](docs/product/player-validation.md) | Critérios ADR-005, streams reais testados e pendências |
 | [Schema do Supabase](docs/database/supabase-schema.md) | Tabelas, RLS e como aplicar a migration |
+| [Monitoramento de streams](docs/product/stream-health.md) | Job diário de saúde das fontes e relatórios |
+| [Telemetria](docs/product/telemetry-events.md) | Eventos enviados e auditoria de PII |
+| [Segurança](docs/product/security-check.md) | RLS, chaves e varredura de segredos |
+| [Matriz de dispositivos](docs/product/device-matrix.md) | API levels testados e limitações |
 
 ## Protótipos de tela
 

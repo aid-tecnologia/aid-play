@@ -53,13 +53,17 @@ final _streams = [
 ];
 
 class FakeRemote implements CatalogRemoteSource {
-  FakeRemote({this.failChecksum = false});
+  FakeRemote({this.failChecksum = false, this.offline = false});
 
   bool failChecksum;
+  bool offline;
   int downloads = 0;
 
   @override
-  Future<CatalogManifest> fetchManifest() async => _manifest;
+  Future<CatalogManifest> fetchManifest() async {
+    if (offline) throw StateError('sem rede');
+    return _manifest;
+  }
 
   @override
   Future<List<dynamic>> fetchChunk(CatalogChunk chunk) async {
@@ -210,11 +214,29 @@ void main() {
     expect(empty.items, isEmpty);
   });
 
-  test('propaga falha de checksum', () async {
+  test('checksum inválido preserva o cache em vez de propagar', () async {
+    final local = FakeLocal();
     final repository = CatalogRepositoryImpl(
       remote: FakeRemote(failChecksum: true),
-      local: FakeLocal(),
+      local: local,
     );
-    expect(repository.sync(), throwsA(isA<CatalogChecksumException>()));
+    expect(await repository.sync(), isNull);
+    expect(local.channels, isEmpty);
+  });
+
+  test('sem rede mantém o catálogo local consultável', () async {
+    final local = FakeLocal();
+    final online = CatalogRepositoryImpl(remote: FakeRemote(), local: local);
+    await online.sync();
+    expect(local.channels, isNotEmpty);
+
+    final offline = CatalogRepositoryImpl(
+      remote: FakeRemote(offline: true),
+      local: local,
+    );
+    expect(await offline.sync(), isNull);
+    final page = await offline.query(const CatalogQuery());
+    expect(page.items.single.name, 'Globo');
+    expect(local.channels, isNotEmpty);
   });
 }

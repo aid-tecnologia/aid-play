@@ -5,11 +5,13 @@ from __future__ import annotations
 import argparse
 import io
 import json
+import sys
 import urllib.request
 import zipfile
 from pathlib import Path
 
 from .generate import generate
+from .health import check_streams
 from .parse import (
     Report,
     load_feeds,
@@ -83,22 +85,106 @@ def run(input_dir: Path, output: Path) -> tuple[dict, Report]:
     return manifest, report
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description="Importa o catálogo do IPTV-org para o AID Play")
+def _non_negative_int(value: str) -> int:
+    try:
+        number = int(value)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError("esperado um número inteiro") from exc
+    if number < 0:
+        raise argparse.ArgumentTypeError("deve ser >= 0")
+    return number
+
+
+def main(argv: list[str] | None = None) -> int:
+    catalog_dir = Path(__file__).resolve().parents[2]
+    parser = argparse.ArgumentParser(
+        description="Importa o catálogo do IPTV-org para o AID Play",
+        epilog=(
+            "Sem subcomando, executa o importador. "
+            "Para monitorar streams use: python3 -m catalog_importer.cli health --help"
+        ),
+    )
     parser.add_argument(
         "--input-dir",
         type=Path,
-        default=Path(__file__).resolve().parents[1] / ".cache",
+        default=catalog_dir / "importer" / ".cache",
         help="Diretório com os CSVs e streams/*.m3u (baixados se ausentes)",
     )
     parser.add_argument(
         "--output",
         type=Path,
-        default=Path(__file__).resolve().parents[2] / "generated",
+        default=catalog_dir / "generated",
         help="Diretório de saída do catálogo gerado",
     )
     parser.add_argument("--no-fetch", action="store_true", help="Não baixar fontes ausentes")
-    args = parser.parse_args()
+
+    commands = parser.add_subparsers(dest="command")
+    health = commands.add_parser(
+        "health",
+        help="Verifica a disponibilidade dos streams e grava relatórios",
+        description="Monitoramento de streams por amostragem (Fase 7).",
+    )
+    health.add_argument(
+        "--input-dir",
+        dest="health_input_dir",
+        metavar="DIR",
+        type=Path,
+        default=catalog_dir / "generated",
+        help="Diretório do catálogo gerado (padrão: catalog/generated)",
+    )
+    health.add_argument(
+        "--output",
+        dest="health_output",
+        metavar="DIR",
+        type=Path,
+        default=catalog_dir / "reports",
+        help="Diretório dos relatórios (padrão: catalog/reports)",
+    )
+    health.add_argument(
+        "--sample",
+        dest="health_sample",
+        metavar="N",
+        type=_non_negative_int,
+        help="Streams verificados por país (padrão: 5)",
+    )
+    health.add_argument(
+        "--all",
+        dest="health_all",
+        action="store_true",
+        help="Verificar todos os streams (ignora --sample)",
+    )
+    health.add_argument(
+        "--timeout",
+        dest="health_timeout",
+        metavar="SECONDS",
+        type=float,
+        default=8.0,
+        help="Timeout por request (s)",
+    )
+    health.add_argument(
+        "--delay",
+        dest="health_delay",
+        metavar="SECONDS",
+        type=float,
+        default=0.25,
+        help="Pausa entre requests (s)",
+    )
+
+    args = parser.parse_args(sys.argv[1:] if argv is None else argv)
+
+    if args.command == "health":
+        sample = None if args.health_all else (
+            args.health_sample if args.health_sample is not None else 5
+        )
+        summary = check_streams(
+            args.health_input_dir,
+            args.health_output,
+            sample_per_country=sample,
+            timeout=args.health_timeout,
+            delay=args.health_delay,
+        )
+        print(json.dumps(summary, indent=2, ensure_ascii=False, sort_keys=True))
+        return 0
 
     if not args.no_fetch:
         ensure_sources(args.input_dir)

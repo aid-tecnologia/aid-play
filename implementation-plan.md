@@ -520,6 +520,8 @@ Objetivo: melhorar a confiabilidade.
 
 **Entregável consolidado da Fase 7:** versão candidata à publicação.
 
+> **Fase 7 validada em 29/11/2026:** 81 testes Dart aprovados e 16 testes Python (5 do importador + 11 de health); `flutter analyze` sem issues; build APK dev aprovado. Cache offline/resiliência testados (manifest fora do ar e chunk inválido preservam dados locais). Job diário de saúde de streams em `.github/workflows/stream-health.yml`; execução real com 346 URLs amostradas: 112 OK e 234 falhas (ver `docs/product/stream-health.md`). Auditoria de PII em `docs/product/telemetry-events.md`, segurança/RLS em `docs/product/security-check.md` e matriz de dispositivos em `docs/product/device-matrix.md`. **Pendências ADR-005 não bloqueantes:** terceiro dispositivo e fallback com duas fontes reais.
+
 ## Fase 8 — Publicação
 
 | # | Atividade | Validação / teste | Entregável |

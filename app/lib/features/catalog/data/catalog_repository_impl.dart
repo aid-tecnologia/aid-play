@@ -29,7 +29,13 @@ class CatalogRepositoryImpl implements CatalogRepository {
     Set<String>? countries,
     bool force = false,
   }) async {
-    final manifest = await remote.fetchManifest();
+    final CatalogManifest manifest;
+    try {
+      manifest = await remote.fetchManifest();
+    } catch (_) {
+      // Sem rede: mantém o catálogo já persistido e segue em modo offline.
+      return null;
+    }
     final cached = await local.manifestVersion();
     if (!force && cached == manifest.version) return manifest;
 
@@ -45,20 +51,27 @@ class CatalogRepositoryImpl implements CatalogRepository {
 
     final channels = <CatalogChannel>[];
     final streams = <CatalogStream>[];
-    for (final chunk in selected) {
-      final items = await remote.fetchChunk(chunk);
-      switch (chunk.kind) {
-        case 'channels':
-          channels.addAll(
-            items.whereType<Map<String, dynamic>>().map(
-              CatalogChannel.fromJson,
-            ),
-          );
-        case 'streams':
-          streams.addAll(
-            items.whereType<Map<String, dynamic>>().map(CatalogStream.fromJson),
-          );
+    try {
+      for (final chunk in selected) {
+        final items = await remote.fetchChunk(chunk);
+        switch (chunk.kind) {
+          case 'channels':
+            channels.addAll(
+              items.whereType<Map<String, dynamic>>().map(
+                CatalogChannel.fromJson,
+              ),
+            );
+          case 'streams':
+            streams.addAll(
+              items.whereType<Map<String, dynamic>>().map(
+                CatalogStream.fromJson,
+              ),
+            );
+        }
       }
+    } catch (_) {
+      // Um chunk corrompido/inacessível não deve apagar o cache existente.
+      return null;
     }
 
     final aliasesChecksum = manifest.checksums['aliases.json.gz'];

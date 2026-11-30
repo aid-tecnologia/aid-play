@@ -1,0 +1,42 @@
+name: Saúde dos streams
+
+on:
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  health:
+    name: Verificar streams e publicar relatórios
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validar monitoramento
+        working-directory: catalog/importer
+        run: python3 -m unittest discover -s tests -v
+      - name: Verificar streams por amostragem
+        working-directory: catalog/importer
+        run: >-
+          python3 -m catalog_importer.cli health
+          --input-dir ../generated
+          --output ../reports
+          --sample 5
+          --timeout 8
+          --delay 0.25
+      - name: Publicar relatórios
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add catalog/reports
+          if git diff --cached --quiet; then
+            echo "Relatórios inalterados."
+          else
+            git commit -m "chore: atualiza relatórios de saúde dos streams"
+            git push
+          fi
