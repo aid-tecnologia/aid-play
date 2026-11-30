@@ -32,6 +32,8 @@ void main() {
     expect(local, contains('batch.execute(_recomputeActive)'));
     expect(local, contains('if (oldVersion < 5)'));
     expect(local, contains('if (oldVersion < 6)'));
+    expect(local, contains('if (oldVersion < 7)'));
+    expect(local, contains("_permanentFailures.contains(entry.value)"));
 
     final remote = File(
       'lib/features/catalog/data/catalog_remote_source.dart',

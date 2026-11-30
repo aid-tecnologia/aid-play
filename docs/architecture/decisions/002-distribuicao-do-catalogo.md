@@ -56,7 +56,8 @@ v3) aos chunks publicados antes da mudança.
 (16.973 URLs) encontrou 5.751 falhas e substituiu o relatório amostrado. O app
 agora busca `catalog/reports/invalid-streams.json` em cada sync, persiste as
 falhas na tabela `stream_health` (migração v5) e mantém `active = 1` nos canais que têm
-**pelo menos uma fonte sem falha e sem geobloqueio** (migração v6). Canais sem
+**pelo menos uma fonte sem falha permanente e sem geobloqueio** (migrações v6/v7:
+`timeout`/`network_error` não desqualificam, pois fontes lentas ainda reproduzem). Canais sem
 fonte boa não são excluídos do catálogo: aparecem nas listagens com o selo
 **SEM FONTE** e o botão de reprodução desabilitado; fontes mortas em canais com
 alternativa são removidas pelo importador na próxima geração. URL que volta a

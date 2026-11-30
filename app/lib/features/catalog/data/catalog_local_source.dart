@@ -44,8 +44,16 @@ class SqliteCatalogSource implements CatalogLocalSource {
 
   final Database _db;
 
+  /// Fontes com timeout/erro de rede são mantidas: podem estar apenas lentas
+  /// e ainda reproduzir. Só falhas permanentes desqualificam um canal.
+  static const _permanentFailures = {
+    'http_error',
+    'invalid_playlist',
+    'curated',
+  };
+
   /// Um canal permanece ativo quando tem pelo menos uma fonte sem falha
-  /// conhecida e sem geobloqueio. Fontes mortas convivem com as boas até que
+  /// permanente e sem geobloqueio. Fontes mortas convivem com as boas até que
   /// o importador as remova na próxima geração do catálogo.
   static const _recomputeActive = '''
     UPDATE channels SET active = CASE
@@ -64,7 +72,7 @@ class SqliteCatalogSource implements CatalogLocalSource {
     final directory = await getApplicationDocumentsDirectory();
     final db = await openDatabase(
       p.join(directory.path, 'aid_play_catalog.db'),
-      version: 6,
+      version: 7,
       onCreate: (database, _) async {
         await _createSchema(database);
       },
@@ -115,6 +123,15 @@ class SqliteCatalogSource implements CatalogLocalSource {
         }
         if (oldVersion < 6) {
           // Regra ajustada: basta uma fonte funcionando para o canal aparecer.
+          await database.execute(_recomputeActive);
+        }
+        if (oldVersion < 7) {
+          // Timeout/erro de rede não são falhas definitivas: fontes lentas
+          // ainda podem reproduzir (ex.: GloboNews responde em ~8 s).
+          await database.execute(
+            "DELETE FROM stream_health WHERE reason NOT IN "
+            "('http_error', 'invalid_playlist', 'curated')",
+          );
           await database.execute(_recomputeActive);
         }
       },
@@ -219,6 +236,7 @@ class SqliteCatalogSource implements CatalogLocalSource {
     final batch = _db.batch();
     batch.delete('stream_health');
     for (final entry in failures.entries) {
+      if (!_permanentFailures.contains(entry.value)) continue;
       batch.insert('stream_health', {
         'url': entry.key,
         'reason': entry.value,
