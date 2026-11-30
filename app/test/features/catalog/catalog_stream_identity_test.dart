@@ -1,0 +1,28 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+
+/// Guardas estáticos para correções que só se observam no aparelho/catálogo:
+/// - fontes com o mesmo `id` (ESPN.br@SD) não podem se sobrescrever no SQLite;
+/// - streams HTTP do catálogo precisam de cleartext permitido no Android.
+void main() {
+  test('streams usam chave composta e forçam re-sync na migração', () {
+    final source = File('lib/features/catalog/data/catalog_local_source.dart')
+        .readAsStringSync();
+    expect(source, contains('PRIMARY KEY (channel_id, id, url)'));
+    expect(source, contains("DELETE FROM meta WHERE key = 'manifest_version'"));
+  });
+
+  test('Android permite cleartext para as fontes HTTP do catálogo', () {
+    final manifest = File('android/app/src/main/AndroidManifest.xml')
+        .readAsStringSync();
+    expect(
+      manifest,
+      contains('android:networkSecurityConfig="@xml/network_security_config"'),
+    );
+    final config = File(
+      'android/app/src/main/res/xml/network_security_config.xml',
+    ).readAsStringSync();
+    expect(config, contains('cleartextTrafficPermitted="true"'));
+  });
+}

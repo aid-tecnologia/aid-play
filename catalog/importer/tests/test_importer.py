@@ -105,6 +105,18 @@ class GenerateTests(unittest.TestCase):
                 self.assertEqual(hashlib.sha256(content).hexdigest(), checksum, relative)
                 self.assertIsNotNone(_read(output / relative))
 
+    def test_ids_de_fontes_repetidos_sao_desambiguados(self) -> None:
+        extra = [
+            {"id": "Globo.br@SD", "channelId": "Globo.br", "name": "SD 1", "url": "https://example.invalid/a.m3u8", "format": "hls"},
+            {"id": "Globo.br@SD", "channelId": "Globo.br", "name": "SD 2", "url": "https://example.invalid/b.m3u8", "format": "hls"},
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            _, _ = _build(Path(tmp), extra)
+            streams = _read(Path(tmp) / "streams" / "br.json.gz")
+            ids = [item["id"] for item in streams]
+            self.assertEqual(len(streams), 3)
+            self.assertEqual(len(ids), len(set(ids)))
+
     def test_alias_de_stream_e_versao_deterministica(self) -> None:
         extra = [
             {"id": "Old.br@SD", "channelId": "Old.br", "name": "Antigo", "url": "https://example.invalid/old.m3u8", "format": "hls"}

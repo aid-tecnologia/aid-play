@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Catálogo IPTV-org: ~21% das fontes HLS são HTTP (muitos IPs diretos).
+         Sem isso, o ExoPlayer bloqueia essas fontes com CleartextNotPermittedException. -->
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

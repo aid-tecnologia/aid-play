@@ -49,14 +49,23 @@ def build_payloads(
 
     canonical_streams: list[dict] = []
     active_ids: set[str] = set()
+    used_ids: set[str] = set()
     for stream in streams:
         channel_id = resolve_alias(stream["channelId"], aliases)
         if channel_id not in valid_ids:
             report.reject("unresolved_alias")
             continue
         feed = stream["id"].split("@", 1)[1] if "@" in stream["id"] else "main"
+        stream_id = f"{channel_id}@{feed}"
+        if stream_id in used_ids:
+            # Várias fontes do mesmo canal podem compartilhar o rótulo de feed
+            # (ex.: ESPN.br@SD em duas URLs). ID repetido faz o SQLite do app
+            # descartar uma das fontes no fallback automático.
+            suffix = hashlib.sha1(stream["url"].encode("utf-8")).hexdigest()[:8]
+            stream_id = f"{stream_id}-{suffix}"
+        used_ids.add(stream_id)
         stream = {
-            "id": f"{channel_id}@{feed}",
+            "id": stream_id,
             "channelId": channel_id,
             "name": stream["name"],
             "url": stream["url"],

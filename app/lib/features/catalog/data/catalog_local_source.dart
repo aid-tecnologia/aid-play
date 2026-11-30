@@ -45,48 +45,85 @@ class SqliteCatalogSource implements CatalogLocalSource {
     final directory = await getApplicationDocumentsDirectory();
     final db = await openDatabase(
       p.join(directory.path, 'aid_play_catalog.db'),
-      version: 1,
+      version: 2,
       onCreate: (database, _) async {
-        await database.execute('''
-          CREATE TABLE channels (
-            id TEXT PRIMARY KEY,
-            name TEXT NOT NULL,
-            country TEXT NOT NULL,
-            languages TEXT NOT NULL,
-            categories TEXT NOT NULL,
-            logo TEXT NOT NULL,
-            website TEXT NOT NULL,
-            active INTEGER NOT NULL,
-            deprecated INTEGER NOT NULL,
-            replaced_by TEXT NOT NULL,
-            last_checked TEXT,
-            search_name TEXT NOT NULL
-          )
-        ''');
-        await database.execute(
-          'CREATE INDEX idx_channels_country ON channels(country)',
-        );
-        await database.execute('''
-          CREATE TABLE streams (
-            id TEXT PRIMARY KEY,
-            channel_id TEXT NOT NULL,
-            name TEXT NOT NULL,
-            url TEXT NOT NULL,
-            format TEXT NOT NULL
-          )
-        ''');
-        await database.execute(
-          'CREATE INDEX idx_streams_channel ON streams(channel_id)',
-        );
-        await database.execute(
-          'CREATE TABLE aliases (old_id TEXT PRIMARY KEY, canonical_id TEXT NOT NULL)',
-        );
-        await database.execute(
-          'CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)',
-        );
+        await _createSchema(database);
+      },
+      onUpgrade: (database, oldVersion, newVersion) async {
+        if (oldVersion < 2) {
+          // O IPTV-org repete o mesmo `id` em fontes diferentes de um canal
+          // (ex.: ESPN.br@SD em duas URLs). O PRIMARY KEY antigo fazia a
+          // segunda fonte sobrescrever a primeira, deixando o player sem
+          // alternativa quando a URL sobrevivente estava fora do ar.
+          await database.execute('''
+            CREATE TABLE streams_v2 (
+              id TEXT NOT NULL,
+              channel_id TEXT NOT NULL,
+              name TEXT NOT NULL,
+              url TEXT NOT NULL,
+              format TEXT NOT NULL,
+              PRIMARY KEY (channel_id, id, url)
+            )
+          ''');
+          await database.execute('''
+            INSERT INTO streams_v2 (id, channel_id, name, url, format)
+            SELECT id, channel_id, name, url, format FROM streams
+          ''');
+          await database.execute('DROP TABLE streams');
+          await database.execute('ALTER TABLE streams_v2 RENAME TO streams');
+          await database.execute(
+            'CREATE INDEX idx_streams_channel ON streams(channel_id)',
+          );
+          // Força o próximo sync a baixar os chunks e recuperar as fontes
+          // perdidas pelo PRIMARY KEY antigo.
+          await database.execute(
+            "DELETE FROM meta WHERE key = 'manifest_version'",
+          );
+        }
       },
     );
     return SqliteCatalogSource(db);
+  }
+
+  static Future<void> _createSchema(Database database) async {
+    await database.execute('''
+      CREATE TABLE channels (
+        id TEXT PRIMARY KEY,
+        name TEXT NOT NULL,
+        country TEXT NOT NULL,
+        languages TEXT NOT NULL,
+        categories TEXT NOT NULL,
+        logo TEXT NOT NULL,
+        website TEXT NOT NULL,
+        active INTEGER NOT NULL,
+        deprecated INTEGER NOT NULL,
+        replaced_by TEXT NOT NULL,
+        last_checked TEXT,
+        search_name TEXT NOT NULL
+      )
+    ''');
+    await database.execute(
+      'CREATE INDEX idx_channels_country ON channels(country)',
+    );
+    await database.execute('''
+      CREATE TABLE streams (
+        id TEXT NOT NULL,
+        channel_id TEXT NOT NULL,
+        name TEXT NOT NULL,
+        url TEXT NOT NULL,
+        format TEXT NOT NULL,
+        PRIMARY KEY (channel_id, id, url)
+      )
+    ''');
+    await database.execute(
+      'CREATE INDEX idx_streams_channel ON streams(channel_id)',
+    );
+    await database.execute(
+      'CREATE TABLE aliases (old_id TEXT PRIMARY KEY, canonical_id TEXT NOT NULL)',
+    );
+    await database.execute(
+      'CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)',
+    );
   }
 
   @override
