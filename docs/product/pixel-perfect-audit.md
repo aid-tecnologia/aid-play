@@ -100,9 +100,14 @@ Legenda: **P** = parcial (seções/elementos faltando) · **E** = estruturalment
 
 ## Atualização de 30/11/2026 — logo do projeto
 
-O usuário forneceu `specs/logo.jpeg` (1024×1024, marca "aid" em quatro quadrantes). O asset foi copiado para `app/assets/images/logo.jpeg`, registrado em `app/pubspec.yaml` e exposto por `AppLogo`/`AppBarLogo` (`app/lib/shared/widgets/app_logo.dart`, com fallback para ícone caso o asset falte). A marca substituiu ícones genéricos em 13 telas: splash, home, Sign In, Sign Up, Forgot Password, Explore, Categoria, Detalhes do canal, Player, Histórico, Perfil, Configurações e Avaliações.
+O usuário forneceu `specs/logo.jpeg` (1024×1024, marca "aid" em quatro quadrantes). A partir dele foram gerados:
 
-Isso resolve o item "logo ausente" levantado na auditoria, mas **não altera os vereditos**: o arquivo é JPEG com fundo escuro (sem canal alfa), enquanto as specs usam logo SVG/PNG sobre fundo transparente; além disso, permanecem os bloqueadores de tipografia, superfícies e thumbnails.
+- `app/assets/images/logo.png` — RGBA com fundo transparente (67 KB), usado pelo app via `AppLogo`/`AppBarLogo` (`app/lib/shared/widgets/app_logo.dart`, com fallback para ícone caso o asset falte). Registrado em `app/pubspec.yaml`.
+- `specs/logo.svg` — versão vetorial (5 paths, ~4 KB), traçada a partir da quantização em 6 cores e contornos; é uma aproximação do JPEG, não um desenho vetorial original.
+
+A marca substituiu ícones genéricos em 13 telas: splash, home, Sign In, Sign Up, Forgot Password, Explore, Categoria, Detalhes do canal, Player, Histórico, Perfil, Configurações e Avaliações.
+
+Isso resolve o item "logo ausente" levantado na auditoria, mas **não altera os vereditos**: o app usa PNG (o Flutter não renderiza SVG nativamente) e permanecem os bloqueadores de tipografia, superfícies e thumbnails.
 
 ## O que está de fato validado
 
