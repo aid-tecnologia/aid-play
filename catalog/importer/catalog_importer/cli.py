@@ -17,6 +17,7 @@ from .parse import (
     load_feeds,
     load_logos,
     load_lookups,
+    load_unhealthy_streams,
     parse_channels,
     parse_streams,
 )
@@ -59,7 +60,11 @@ def ensure_sources(cache: Path) -> None:
                 target.write_bytes(archive.read(member))
 
 
-def run(input_dir: Path, output: Path) -> tuple[dict, Report]:
+def run(
+    input_dir: Path,
+    output: Path,
+    invalid_streams: Path | None = None,
+) -> tuple[dict, Report]:
     report = Report()
     countries, languages, categories = load_lookups(input_dir)
     logos, primary_logos = load_logos(input_dir)
@@ -71,7 +76,13 @@ def run(input_dir: Path, output: Path) -> tuple[dict, Report]:
         feed_languages=feed_languages,
         primary_logos=primary_logos,
     )
-    streams = parse_streams(input_dir / "streams", report, {item["id"] for item in channels})
+    unhealthy = load_unhealthy_streams(invalid_streams) if invalid_streams else {}
+    streams = parse_streams(
+        input_dir / "streams",
+        report,
+        {item["id"] for item in channels},
+        unhealthy,
+    )
 
     manifest = generate(
         output=output,
@@ -117,6 +128,12 @@ def main(argv: list[str] | None = None) -> int:
         help="Diretório de saída do catálogo gerado",
     )
     parser.add_argument("--no-fetch", action="store_true", help="Não baixar fontes ausentes")
+    parser.add_argument(
+        "--invalid-streams",
+        type=Path,
+        default=catalog_dir / "reports" / "invalid-streams.json",
+        help="Relatório de saúde; fontes com falha permanente são descartadas",
+    )
 
     commands = parser.add_subparsers(dest="command")
     health = commands.add_parser(
@@ -189,7 +206,7 @@ def main(argv: list[str] | None = None) -> int:
     if not args.no_fetch:
         ensure_sources(args.input_dir)
 
-    manifest, report = run(args.input_dir, args.output)
+    manifest, report = run(args.input_dir, args.output, args.invalid_streams)
     print(json.dumps({"version": manifest["version"], "counts": manifest["counts"], "report": report.to_dict()}, indent=2))
     return 0
 

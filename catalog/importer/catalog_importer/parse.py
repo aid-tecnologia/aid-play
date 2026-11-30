@@ -8,6 +8,7 @@ Fontes:
 from __future__ import annotations
 
 import csv
+import json
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -16,6 +17,8 @@ from typing import Iterable
 CHANNEL_ID_RE = re.compile(r"^[A-Za-z0-9_\-]+\.[A-Za-z]{2,3}$")
 EXTINF_RE = re.compile(r'#EXTINF:-?\d+\s+(?:([^,]*?)\s*)?,(.*)$')
 ATTR_RE = re.compile(r'(\w[\w-]*)="([^"]*)"')
+# Falhas de rede/timeout podem ser transitórias; 4xx e playlist inválida não.
+PERMANENT_FAILURE_REASONS = {"http_error", "invalid_playlist"}
 
 
 @dataclass
@@ -235,8 +238,32 @@ def parse_m3u(path: Path, report: Report) -> list[dict]:
     return streams
 
 
-def parse_streams(m3u_dir: Path, report: Report, valid_ids: set[str]) -> list[dict]:
-    """Lê todos os M3Us e remove streams duplicados ou de canais inválidos."""
+def load_unhealthy_streams(path: Path) -> dict[str, str]:
+    """URLs com falha permanente no último relatório de saúde (ADR-002)."""
+    if not path.is_file():
+        return {}
+    try:
+        items = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(items, list):
+        return {}
+    return {
+        str(item["url"]): str(item.get("reason") or "")
+        for item in items
+        if isinstance(item, dict)
+        and item.get("url")
+        and item.get("reason") in PERMANENT_FAILURE_REASONS
+    }
+
+
+def parse_streams(
+    m3u_dir: Path,
+    report: Report,
+    valid_ids: set[str],
+    unhealthy: dict[str, str] | None = None,
+) -> list[dict]:
+    """Lê M3Us e remove duplicados, canais inválidos e streams com falha permanente."""
     seen: set[tuple[str, str]] = set()
     result: list[dict] = []
     for path in sorted(m3u_dir.glob("*.m3u")):
@@ -250,6 +277,10 @@ def parse_streams(m3u_dir: Path, report: Report, valid_ids: set[str]) -> list[di
             if "geo-block" in stream["name"].lower() or "geoblock" in stream["name"].lower():
                 report.streams_rejected += 1
                 report.reject("geo_blocked")
+                continue
+            if unhealthy and stream["url"] in unhealthy:
+                report.streams_rejected += 1
+                report.reject("unhealthy_stream")
                 continue
             key = (stream["channelId"], stream["url"])
             if key in seen:

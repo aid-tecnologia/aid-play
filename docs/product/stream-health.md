@@ -47,7 +47,7 @@ O job `.github/workflows/stream-health.yml` roda diariamente (05:23 UTC) e tamb�
    - `invalid_playlist` — HTTP 2xx, mas o corpo de uma playlist não contém `#EXTM3U`.
 5. Grava os dois relatórios em `--output` (`catalog/reports` por padrão).
 
-**O catálogo gerado nunca é alterado.** O monitoramento não reescreve chunks nem o manifest — isso evita churn de versão/checksum. Os campos `active` e `lastChecked` continuam sendo produzidos pelo importador normal (`python3 -m catalog_importer.cli --output ../generated`, workflow `catalog.yml`) na próxima regeneração; os relatórios servem apenas para curadoria e para orientar essa regeneração.
+**O monitoramento nunca reescreve chunks nem o manifest** — isso evita churn de versão/checksum. Desde 30/11/2026, porém, o importador normal consome `catalog/reports/invalid-streams.json` (padrão em `--invalid-streams`) e **descarta apenas falhas permanentes** (`http_error`, `invalid_playlist`); `timeout` e `network_error` são mantidos por poderem ser transitórios. Canais que ficam sem nenhuma fonte após o filtro são marcados como inativos na regeneração seguinte (workflow `catalog.yml`). O app também desativa localmente canais sem fonte reproduzível (migração v3 do SQLite).
 
 ## Formato dos relatórios
 

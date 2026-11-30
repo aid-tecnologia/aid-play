@@ -16,6 +16,7 @@ from catalog_importer.parse import (
     load_feeds,
     load_logos,
     load_lookups,
+    load_unhealthy_streams,
     parse_channels,
     parse_streams,
     resolve_alias,
@@ -74,6 +75,35 @@ class ParseTests(unittest.TestCase):
         self.assertEqual(report.streams_read, 4)
         self.assertEqual(report.streams_valid, 1)
         self.assertEqual(report.streams_rejected, 3)
+
+    def test_fontes_com_falha_permanente_sao_rejeitadas(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            (directory / "br.m3u").write_text(
+                "#EXTM3U\n"
+                '#EXTINF:-1 tvg-id="Globo.br@SD",Globo SD quebrada\n'
+                "https://example.invalid/404.m3u8\n"
+                '#EXTINF:-1 tvg-id="Globo.br@HD",Globo HD timeout transitório\n'
+                "https://example.invalid/timeout.m3u8\n",
+                encoding="utf-8",
+            )
+            report_file = directory / "invalid-streams.json"
+            report_file.write_text(
+                json.dumps(
+                    [
+                        {"url": "https://example.invalid/404.m3u8", "reason": "http_error"},
+                        {"url": "https://example.invalid/timeout.m3u8", "reason": "timeout"},
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            unhealthy = load_unhealthy_streams(report_file)
+            self.assertEqual(list(unhealthy), ["https://example.invalid/404.m3u8"])
+
+            report = Report()
+            streams = parse_streams(directory, report, {"Globo.br"}, unhealthy)
+            self.assertEqual([item["name"] for item in streams], ["Globo HD timeout transitório"])
+            self.assertEqual(report.reasons["unhealthy_stream"], 1)
 
     def test_streams_geo_blocked_sao_rejeitados(self) -> None:
         # ADR-008: fonte com geobloqueio nunca deve virar "AO VIVO" no app.

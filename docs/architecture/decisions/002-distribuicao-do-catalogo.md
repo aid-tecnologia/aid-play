@@ -43,3 +43,11 @@ URL, e o banco do app passa a usar chave composta `(channel_id, id, url)`
 (migração v2, que também invalida `manifest_version` para forçar re-sync e
 recuperar as fontes perdidas). Testes: `test_importer.py` e
 `app/test/features/catalog/catalog_stream_identity_test.dart`.
+
+**Atualização 2 (30/11/2026) — retorno do monitoramento:** o importador passa a
+ler `catalog/reports/invalid-streams.json` (`--invalid-streams`) e remover
+streams com falha **permanente** (`http_error`, `invalid_playlist`). Timeouts e
+erros de rede não são removidos, pois podem ser transitórios. O job de saúde
+continua gerando o relatório sem alterar chunks; o efeito aparece na próxima
+regeneração do catálogo, e o app já aplica regra equivalente localmente (migração
+v3) aos chunks publicados antes da mudança.
