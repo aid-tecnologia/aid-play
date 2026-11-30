@@ -67,6 +67,16 @@ class _RateReviewModalState extends ConsumerState<RateReviewModal> {
   late int _score;
   late final TextEditingController _commentController;
   bool _saving = false;
+  final Set<String> _tags = <String>{};
+  bool _diagnostics = true;
+
+  String _sentiment(AppLocalizations l10n) => switch (_score) {
+    1 => l10n.sentimentPoor,
+    2 => l10n.sentimentNeedsImprovement,
+    3 => l10n.sentimentAverage,
+    4 => l10n.sentimentGreat,
+    _ => l10n.sentimentExcellent,
+  };
 
   @override
   void initState() {
@@ -254,8 +264,82 @@ class _RateReviewModalState extends ConsumerState<RateReviewModal> {
                           color: colors.secondary,
                         ),
                       ),
+                      if (_score > 0)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 10),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 6,
+                            ),
+                            decoration: BoxDecoration(
+                              color: colors.surfaceContainerHighest,
+                              borderRadius: BorderRadius.circular(9999),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  Icons.sentiment_satisfied_alt_rounded,
+                                  size: 16,
+                                  color: colors.secondary,
+                                ),
+                                const SizedBox(width: 6),
+                                Text(
+                                  _sentiment(l10n),
+                                  style: textTheme.labelSmall?.copyWith(
+                                    color: colors.secondary,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
                     ],
                   ),
+                ),
+                const SizedBox(height: 20),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        l10n.streamHighlights,
+                        style: textTheme.titleMedium,
+                      ),
+                    ),
+                    Text(
+                      l10n.tapToTag,
+                      style: textTheme.bodySmall?.copyWith(
+                        color: colors.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 4,
+                  children: [
+                    for (final tag in [
+                      (l10n.tagHighBitrate, 'bitrate'),
+                      (l10n.tagNoBuffering, 'buffering'),
+                      (l10n.tagAudioSync, 'sync'),
+                      (l10n.tagEpg, 'epg'),
+                      (l10n.tagFastLoading, 'loading'),
+                      (l10n.tagReliableAudio, 'audio'),
+                    ])
+                      FilterChip(
+                        label: Text(tag.$1),
+                        selected: _tags.contains(tag.$2),
+                        onSelected: (selected) => setState(() {
+                          if (selected) {
+                            _tags.add(tag.$2);
+                          } else {
+                            _tags.remove(tag.$2);
+                          }
+                        }),
+                      ),
+                  ],
                 ),
                 const SizedBox(height: 20),
                 Text(l10n.yourReview, style: textTheme.titleMedium),
@@ -273,6 +357,25 @@ class _RateReviewModalState extends ConsumerState<RateReviewModal> {
                       borderRadius: BorderRadius.circular(16),
                       borderSide: BorderSide.none,
                     ),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Material(
+                  color: colors.surfaceContainerLow,
+                  borderRadius: BorderRadius.circular(16),
+                  child: SwitchListTile(
+                    value: _diagnostics,
+                    onChanged: (value) => setState(() => _diagnostics = value),
+                    title: Text(
+                      l10n.includeDiagnostics,
+                      style: textTheme.titleSmall,
+                    ),
+                    subtitle: Text(
+                      l10n.diagnosticsBody,
+                      style: textTheme.bodySmall,
+                    ),
+                    secondary: Icon(Icons.memory_rounded, color: colors.primary),
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 12),
                   ),
                 ),
                 const SizedBox(height: 16),

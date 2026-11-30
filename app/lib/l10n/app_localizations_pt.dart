@@ -698,6 +698,51 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get support => 'Suporte';
+
+  @override
+  String get streamHighlights => 'Destaques da transmissão';
+
+  @override
+  String get tapToTag => 'Toque para marcar';
+
+  @override
+  String get includeDiagnostics => 'Incluir diagnósticos';
+
+  @override
+  String get diagnosticsBody => '1080p FHD • Android • Wi-Fi • 60fps';
+
+  @override
+  String get sentimentPoor => 'Transmissão instável';
+
+  @override
+  String get sentimentNeedsImprovement => 'Precisa melhorar';
+
+  @override
+  String get sentimentAverage => 'Qualidade média';
+
+  @override
+  String get sentimentGreat => 'Ótima imagem e som';
+
+  @override
+  String get sentimentExcellent => 'Excelente! Adorei a transmissão';
+
+  @override
+  String get tagHighBitrate => 'Alto bitrate (1080p)';
+
+  @override
+  String get tagNoBuffering => 'Sem buffering';
+
+  @override
+  String get tagAudioSync => 'Áudio sincronizado';
+
+  @override
+  String get tagEpg => 'Guia preciso';
+
+  @override
+  String get tagFastLoading => 'Carregamento rápido';
+
+  @override
+  String get tagReliableAudio => 'Áudio estável';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -1393,4 +1438,49 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get support => 'Suporte';
+
+  @override
+  String get streamHighlights => 'Destaques da transmissão';
+
+  @override
+  String get tapToTag => 'Toque para marcar';
+
+  @override
+  String get includeDiagnostics => 'Incluir diagnósticos';
+
+  @override
+  String get diagnosticsBody => '1080p FHD • Android • Wi-Fi • 60fps';
+
+  @override
+  String get sentimentPoor => 'Transmissão instável';
+
+  @override
+  String get sentimentNeedsImprovement => 'Precisa melhorar';
+
+  @override
+  String get sentimentAverage => 'Qualidade média';
+
+  @override
+  String get sentimentGreat => 'Ótima imagem e som';
+
+  @override
+  String get sentimentExcellent => 'Excelente! Adorei a transmissão';
+
+  @override
+  String get tagHighBitrate => 'Alto bitrate (1080p)';
+
+  @override
+  String get tagNoBuffering => 'Sem buffering';
+
+  @override
+  String get tagAudioSync => 'Áudio sincronizado';
+
+  @override
+  String get tagEpg => 'Guia preciso';
+
+  @override
+  String get tagFastLoading => 'Carregamento rápido';
+
+  @override
+  String get tagReliableAudio => 'Áudio estável';
 }

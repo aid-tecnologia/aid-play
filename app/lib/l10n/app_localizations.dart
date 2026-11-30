@@ -1458,6 +1458,96 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Suporte'**
   String get support;
+
+  /// streamHighlights
+  ///
+  /// In pt, this message translates to:
+  /// **'Destaques da transmissão'**
+  String get streamHighlights;
+
+  /// tapToTag
+  ///
+  /// In pt, this message translates to:
+  /// **'Toque para marcar'**
+  String get tapToTag;
+
+  /// includeDiagnostics
+  ///
+  /// In pt, this message translates to:
+  /// **'Incluir diagnósticos'**
+  String get includeDiagnostics;
+
+  /// diagnosticsBody
+  ///
+  /// In pt, this message translates to:
+  /// **'1080p FHD • Android • Wi-Fi • 60fps'**
+  String get diagnosticsBody;
+
+  /// sentimentPoor
+  ///
+  /// In pt, this message translates to:
+  /// **'Transmissão instável'**
+  String get sentimentPoor;
+
+  /// sentimentNeedsImprovement
+  ///
+  /// In pt, this message translates to:
+  /// **'Precisa melhorar'**
+  String get sentimentNeedsImprovement;
+
+  /// sentimentAverage
+  ///
+  /// In pt, this message translates to:
+  /// **'Qualidade média'**
+  String get sentimentAverage;
+
+  /// sentimentGreat
+  ///
+  /// In pt, this message translates to:
+  /// **'Ótima imagem e som'**
+  String get sentimentGreat;
+
+  /// sentimentExcellent
+  ///
+  /// In pt, this message translates to:
+  /// **'Excelente! Adorei a transmissão'**
+  String get sentimentExcellent;
+
+  /// tagHighBitrate
+  ///
+  /// In pt, this message translates to:
+  /// **'Alto bitrate (1080p)'**
+  String get tagHighBitrate;
+
+  /// tagNoBuffering
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem buffering'**
+  String get tagNoBuffering;
+
+  /// tagAudioSync
+  ///
+  /// In pt, this message translates to:
+  /// **'Áudio sincronizado'**
+  String get tagAudioSync;
+
+  /// tagEpg
+  ///
+  /// In pt, this message translates to:
+  /// **'Guia preciso'**
+  String get tagEpg;
+
+  /// tagFastLoading
+  ///
+  /// In pt, this message translates to:
+  /// **'Carregamento rápido'**
+  String get tagFastLoading;
+
+  /// tagReliableAudio
+  ///
+  /// In pt, this message translates to:
+  /// **'Áudio estável'**
+  String get tagReliableAudio;
 }
 
 class _AppLocalizationsDelegate

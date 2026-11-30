@@ -94,6 +94,11 @@ void main() {
 
     await tester.tap(find.byIcon(Icons.star_border_rounded).at(3));
     await tester.enterText(find.byType(TextField), '_stream impecável_');
+    await tester.scrollUntilVisible(
+      find.text('Enviar'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.tap(find.text('Enviar'));
     await tester.pumpAndSettle();
 
