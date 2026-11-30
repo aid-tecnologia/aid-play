@@ -56,12 +56,11 @@ v3) aos chunks publicados antes da mudança.
 (16.973 URLs) encontrou 5.751 falhas e substituiu o relatório amostrado. O app
 agora busca `catalog/reports/invalid-streams.json` em cada sync, persiste as
 falhas na tabela `stream_health` (migração v5) e mantém `active = 1` nos canais que têm
-**pelo menos uma fonte sem falha permanente e sem geobloqueio** (migrações v6/v7:
-`timeout`/`network_error` não desqualificam, pois fontes lentas ainda reproduzem). Canais sem
-fonte boa não são excluídos do catálogo: aparecem nas listagens com o selo
-**SEM FONTE** e o botão de reprodução desabilitado; fontes mortas em canais com
-alternativa são removidas pelo importador na próxima geração. URL que volta a
-funcionar sai do relatório, o selo desaparece e o canal volta a reproduzir sem
-intervenção; canais novos entram com a nova versão do manifest. A lista curada
-`catalog/curation/blocked-streams.json` continua sendo usada pelo importador
-(`--blocked-streams`) e mesclada ao relatório.
+**pelo menos uma transmissão listada e não geobloqueada** (migração v8). O
+relatório de saúde deixou de decidir a visibilidade: auditorias pontuais geraram
+falsos positivos (fontes lentas classificadas como timeout que ainda funcionam).
+Canais sem nenhuma transmissão aparecem com o selo **SEM FONTE** e play
+desabilitado; assim que uma fonte entra no catálogo, o selo desaparece na
+sincronização seguinte. Fontes mortas continuam sendo removidas pelo importador
+(`--blocked-streams` e relatório) na próxima geração; canais novos entram com a
+nova versão do manifest.

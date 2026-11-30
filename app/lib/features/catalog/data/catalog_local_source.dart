@@ -52,16 +52,15 @@ class SqliteCatalogSource implements CatalogLocalSource {
     'curated',
   };
 
-  /// Um canal permanece ativo quando tem pelo menos uma fonte sem falha
-  /// permanente e sem geobloqueio. Fontes mortas convivem com as boas até que
-  /// o importador as remova na próxima geração do catálogo.
+  /// "Sem fonte" significa literalmente nenhuma transmissão listada. Um canal
+  /// com transmissões é exibido como LIVE: se uma fonte falhar, o player faz
+  /// fallback; a curadoria remove fontes mortas na próxima geração do catálogo.
   static const _recomputeActive = '''
     UPDATE channels SET active = CASE
       WHEN deprecated = 0
         AND EXISTS (
-          SELECT 1 FROM streams s LEFT JOIN stream_health h ON h.url = s.url
+          SELECT 1 FROM streams s
           WHERE s.channel_id = channels.id
-            AND h.reason IS NULL
             AND lower(s.name) NOT LIKE '%geo-block%'
             AND lower(s.name) NOT LIKE '%geoblock%'
         )
@@ -72,7 +71,7 @@ class SqliteCatalogSource implements CatalogLocalSource {
     final directory = await getApplicationDocumentsDirectory();
     final db = await openDatabase(
       p.join(directory.path, 'aid_play_catalog.db'),
-      version: 7,
+      version: 8,
       onCreate: (database, _) async {
         await _createSchema(database);
       },
@@ -132,6 +131,11 @@ class SqliteCatalogSource implements CatalogLocalSource {
             "DELETE FROM stream_health WHERE reason NOT IN "
             "('http_error', 'invalid_playlist', 'curated')",
           );
+          await database.execute(_recomputeActive);
+        }
+        if (oldVersion < 8) {
+          // Canais com transmissões listadas voltam a ser LIVE, mesmo que o
+          // relatório de saúde marque alguma fonte como falha.
           await database.execute(_recomputeActive);
         }
       },

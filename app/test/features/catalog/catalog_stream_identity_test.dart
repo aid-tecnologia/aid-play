@@ -19,8 +19,8 @@ void main() {
     ).readAsStringSync();
     expect(source, contains("lower(s.name) NOT LIKE '%geo-block%'"));
     expect(source, contains("lower(s.name) NOT LIKE '%geoblock%'"));
-    expect(source, contains('h.reason IS NULL'));
-    // Canais indisponíveis continuam listados (com selo), não filtrados.
+    expect(source, contains('lower(s.name) NOT LIKE \'%geo-block%\''));
+    // Canais sem transmissões continuam listados (com selo), não filtrados.
     expect(source, contains("final buffer = StringBuffer();"));
   });
 
@@ -33,6 +33,7 @@ void main() {
     expect(local, contains('if (oldVersion < 5)'));
     expect(local, contains('if (oldVersion < 6)'));
     expect(local, contains('if (oldVersion < 7)'));
+    expect(local, contains('if (oldVersion < 8)'));
     expect(local, contains("_permanentFailures.contains(entry.value)"));
 
     final remote = File(

@@ -305,10 +305,10 @@ class _ChannelDetailsScreenState extends ConsumerState<ChannelDetailsScreen> {
                 ),
                 error: (error, _) => ErrorState(message: '$error'),
                 data: (items) {
-                  if (!data.active || items.isEmpty) {
+                  if (items.isEmpty) {
                     return EmptyState(
-                      title: l10n.noSources,
-                      message: l10n.brokenStream,
+                      title: l10n.noStreams,
+                      message: l10n.emptyMessage,
                       icon: Icons.wifi_off_rounded,
                     );
                   }
