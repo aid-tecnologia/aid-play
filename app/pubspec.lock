@@ -981,8 +981,8 @@ packages:
   video_player_android:
     dependency: "direct overridden"
     description:
-      path: "/private/var/folders/g8/dxknrk6x3ps_nn6qgdv__kkh0000gn/T/opencode/video_player_android-fallback"
-      relative: false
+      path: "plugins/video_player_android"
+      relative: true
     source: path
     version: "2.13.0"
   video_player_avfoundation:

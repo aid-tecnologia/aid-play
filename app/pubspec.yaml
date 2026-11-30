@@ -108,6 +108,7 @@ flutter:
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
 
+# Fork local com fallback de decodificador no Android — ver plugins/video_player_android/README.patch.md.
 dependency_overrides:
   video_player_android:
-    path: /private/var/folders/g8/dxknrk6x3ps_nn6qgdv__kkh0000gn/T/opencode/video_player_android-fallback
+    path: plugins/video_player_android
