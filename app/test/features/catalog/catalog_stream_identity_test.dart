@@ -22,6 +22,20 @@ void main() {
     expect(source, contains("StringBuffer('active = 1 AND ')"));
   });
 
+  test('lista curada de fontes mortas é aplicada no app e no importador', () {
+    final source = File(
+      'lib/features/catalog/data/catalog_local_source.dart',
+    ).readAsStringSync();
+    expect(source, contains("rootBundle.loadString('assets/blocked_streams.json')"));
+    expect(source, contains('if (oldVersion < 4)'));
+    expect(source, contains('blockedUrls.contains(stream.url)'));
+
+    final pubspec = File('pubspec.yaml').readAsStringSync();
+    expect(pubspec, contains('- assets/blocked_streams.json'));
+    expect(File('assets/blocked_streams.json').existsSync(), isTrue);
+    expect(File('../catalog/curation/blocked-streams.json').existsSync(), isTrue);
+  });
+
   test('Android permite cleartext para as fontes HTTP do catálogo', () {
     final manifest = File('android/app/src/main/AndroidManifest.xml')
         .readAsStringSync();

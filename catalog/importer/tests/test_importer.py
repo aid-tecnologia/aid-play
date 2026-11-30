@@ -15,6 +15,7 @@ from catalog_importer.parse import (
     Report,
     load_feeds,
     load_logos,
+    load_blocked_streams,
     load_lookups,
     load_unhealthy_streams,
     parse_channels,
@@ -75,6 +76,18 @@ class ParseTests(unittest.TestCase):
         self.assertEqual(report.streams_read, 4)
         self.assertEqual(report.streams_valid, 1)
         self.assertEqual(report.streams_rejected, 3)
+
+    def test_lista_curada_de_urls_mortas(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "blocked.json"
+            path.write_text(
+                json.dumps(["https://example.invalid/morta.m3u8", 123]),
+                encoding="utf-8",
+            )
+            self.assertEqual(
+                load_blocked_streams(path),
+                {"https://example.invalid/morta.m3u8": "curated"},
+            )
 
     def test_fontes_com_falha_permanente_sao_rejeitadas(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

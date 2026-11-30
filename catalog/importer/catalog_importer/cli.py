@@ -16,6 +16,7 @@ from .parse import (
     Report,
     load_feeds,
     load_logos,
+    load_blocked_streams,
     load_lookups,
     load_unhealthy_streams,
     parse_channels,
@@ -64,6 +65,7 @@ def run(
     input_dir: Path,
     output: Path,
     invalid_streams: Path | None = None,
+    blocked_streams: Path | None = None,
 ) -> tuple[dict, Report]:
     report = Report()
     countries, languages, categories = load_lookups(input_dir)
@@ -77,6 +79,8 @@ def run(
         primary_logos=primary_logos,
     )
     unhealthy = load_unhealthy_streams(invalid_streams) if invalid_streams else {}
+    if blocked_streams:
+        unhealthy.update(load_blocked_streams(blocked_streams))
     streams = parse_streams(
         input_dir / "streams",
         report,
@@ -133,6 +137,12 @@ def main(argv: list[str] | None = None) -> int:
         type=Path,
         default=catalog_dir / "reports" / "invalid-streams.json",
         help="Relatório de saúde; fontes com falha permanente são descartadas",
+    )
+    parser.add_argument(
+        "--blocked-streams",
+        type=Path,
+        default=catalog_dir / "curation" / "blocked-streams.json",
+        help="Lista curada de URLs mortas que devem ser removidas",
     )
 
     commands = parser.add_subparsers(dest="command")
@@ -206,7 +216,12 @@ def main(argv: list[str] | None = None) -> int:
     if not args.no_fetch:
         ensure_sources(args.input_dir)
 
-    manifest, report = run(args.input_dir, args.output, args.invalid_streams)
+    manifest, report = run(
+        args.input_dir,
+        args.output,
+        args.invalid_streams,
+        args.blocked_streams,
+    )
     print(json.dumps({"version": manifest["version"], "counts": manifest["counts"], "report": report.to_dict()}, indent=2))
     return 0
 

@@ -49,6 +49,8 @@ O job `.github/workflows/stream-health.yml` roda diariamente (05:23 UTC) e tamb�
 
 **O monitoramento nunca reescreve chunks nem o manifest** — isso evita churn de versão/checksum. Desde 30/11/2026, porém, o importador normal consome `catalog/reports/invalid-streams.json` (padrão em `--invalid-streams`) e **descarta apenas falhas permanentes** (`http_error`, `invalid_playlist`); `timeout` e `network_error` são mantidos por poderem ser transitórios. Canais que ficam sem nenhuma fonte após o filtro são marcados como inativos na regeneração seguinte (workflow `catalog.yml`). O app também desativa localmente canais sem fonte reproduzível (migração v3 do SQLite).
 
+Além das falhas detectadas por amostragem, existe a lista curada `catalog/curation/blocked-streams.json` para URLs confirmadas como mortas ou restritas fora da amostra (ex.: fontes de `RedeGlobo.br` com HTTP 403 e de `SporTV2.br`). Ela é consumida pelo importador (`--blocked-streams`) e embarcada no app como `assets/blocked_streams.json`; a migração v4 do SQLite remove essas URLs e desativa os canais afetados imediatamente, sem esperar a próxima geração. Mantenha os dois arquivos JSON sincronizados.
+
 ## Formato dos relatórios
 
 ### `catalog/reports/stream-health.json`

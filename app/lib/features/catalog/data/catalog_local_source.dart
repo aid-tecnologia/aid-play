@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:flutter/services.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:sqflite/sqflite.dart';
@@ -37,9 +40,22 @@ extension _Encode on List<String> {
 }
 
 class SqliteCatalogSource implements CatalogLocalSource {
-  SqliteCatalogSource(this._db);
+  SqliteCatalogSource(this._db, {this.blockedUrls = const {}});
 
   final Database _db;
+
+  /// URLs curadas como mortas (sincronizadas com catalog/curation/).
+  final Set<String> blockedUrls;
+
+  static Future<Set<String>> _loadBlockedUrls() async {
+    try {
+      final raw = await rootBundle.loadString('assets/blocked_streams.json');
+      final decoded = jsonDecode(raw) as List<dynamic>;
+      return decoded.map((item) => item.toString()).toSet();
+    } catch (_) {
+      return const <String>{};
+    }
+  }
 
   static const _deactivateWithoutPlayableStreams = '''
     UPDATE channels SET active = 0 WHERE id NOT IN (
@@ -51,9 +67,10 @@ class SqliteCatalogSource implements CatalogLocalSource {
 
   static Future<SqliteCatalogSource> create() async {
     final directory = await getApplicationDocumentsDirectory();
+    final blocked = await _loadBlockedUrls();
     final db = await openDatabase(
       p.join(directory.path, 'aid_play_catalog.db'),
-      version: 3,
+      version: 4,
       onCreate: (database, _) async {
         await _createSchema(database);
       },
@@ -93,9 +110,21 @@ class SqliteCatalogSource implements CatalogLocalSource {
           // "AO VIVO" mas nunca reproduziam (ADR-008).
           await database.execute(_deactivateWithoutPlayableStreams);
         }
+        if (oldVersion < 4) {
+          // Remove imediatamente as URLs curadas como mortas e desativa os
+          // canais que ficaram sem fonte — sem esperar a próxima geração.
+          for (final url in blocked) {
+            await database.delete(
+              'streams',
+              where: 'url = ?',
+              whereArgs: [url],
+            );
+          }
+          await database.execute(_deactivateWithoutPlayableStreams);
+        }
       },
     );
-    return SqliteCatalogSource(db);
+    return SqliteCatalogSource(db, blockedUrls: blocked);
   }
 
   static Future<void> _createSchema(Database database) async {
@@ -166,6 +195,7 @@ class SqliteCatalogSource implements CatalogLocalSource {
       }, conflictAlgorithm: ConflictAlgorithm.replace);
     }
     for (final stream in streams) {
+      if (blockedUrls.contains(stream.url)) continue;
       batch.insert('streams', {
         'id': stream.id,
         'channel_id': stream.channelId,

@@ -51,3 +51,10 @@ erros de rede não são removidos, pois podem ser transitórios. O job de saúde
 continua gerando o relatório sem alterar chunks; o efeito aparece na próxima
 regeneração do catálogo, e o app já aplica regra equivalente localmente (migração
 v3) aos chunks publicados antes da mudança.
+
+**Atualização 3 (30/11/2026) — lista curada:** URLs confirmadas como mortas
+fora da amostra do monitoramento (ex.: `RedeGlobo.br`/`SporTV2.br`, HTTP 403) vão
+para `catalog/curation/blocked-streams.json`, consumida pelo importador via
+`--blocked-streams`. O mesmo JSON é embarcado no app (`assets/blocked_streams.json`)
+e a migração v4 remove as URLs e desativa os canais no aparelho na primeira
+abertura após a atualização. Os dois arquivos precisam ser mantidos sincronizados.

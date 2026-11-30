@@ -257,6 +257,19 @@ def load_unhealthy_streams(path: Path) -> dict[str, str]:
     }
 
 
+def load_blocked_streams(path: Path) -> dict[str, str]:
+    """Lista curada de URLs mortas/indisponíveis (curadoria manual)."""
+    if not path.is_file():
+        return {}
+    try:
+        items = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(items, list):
+        return {}
+    return {str(url): "curated" for url in items if isinstance(url, str) and url}
+
+
 def parse_streams(
     m3u_dir: Path,
     report: Report,
