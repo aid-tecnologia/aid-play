@@ -345,7 +345,20 @@ class _HeroCollage extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(floater.$1, size: 16, color: floater.$3),
+                  if (index == 2)
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        for (var star = 0; star < 5; star++)
+                          Icon(
+                            Icons.star_rounded,
+                            size: 14,
+                            color: colors.tertiary,
+                          ),
+                      ],
+                    )
+                  else
+                    Icon(floater.$1, size: 16, color: floater.$3),
                   const SizedBox(width: 8),
                   Text(
                     floater.$2,

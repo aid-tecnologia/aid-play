@@ -140,17 +140,18 @@ class AppLocalizationsPt extends AppLocalizations {
       'Descubra canais de todo o mundo e assista onde estiver.';
 
   @override
-  String get onboarding2Title => 'Guarde o que você ama';
+  String get onboarding2Title => 'Assista ao vivo com baixa latência';
 
   @override
   String get onboarding2Body =>
-      'Salve seus canais favoritos e encontre tudo em um só lugar.';
+      'Troca de canal instantânea e reprodução 4K HDR adaptada à sua conexão.';
 
   @override
-  String get onboarding3Title => 'Compartilhe sua opinião';
+  String get onboarding3Title => 'Avalie, comente e sincronize';
 
   @override
-  String get onboarding3Body => 'Avalie canais e comente com a comunidade.';
+  String get onboarding3Body =>
+      'Crie listas, compartilhe avaliações e retome a transmissão em qualquer tela.';
 
   @override
   String get noFavorites => 'Você ainda não tem favoritos';
@@ -201,10 +202,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get pillar01 => 'PILAR 01 • TV AO VIVO MUNDIAL';
 
   @override
-  String get pillar02 => 'PILAR 02 • SEUS FAVORITOS';
+  String get pillar02 => 'PILAR 02 • PERFORMANCE';
 
   @override
-  String get pillar03 => 'PILAR 03 • AVALIE E COMENTE';
+  String get pillar03 => 'PILAR 03 • COMUNIDADE';
 
   @override
   String get sample1 => 'Sky Arena HD • Premier League';
@@ -883,17 +884,18 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
       'Descubra canais de todo o mundo e assista onde estiver.';
 
   @override
-  String get onboarding2Title => 'Guarde o que você ama';
+  String get onboarding2Title => 'Assista ao vivo com baixa latência';
 
   @override
   String get onboarding2Body =>
-      'Salve seus canais favoritos e encontre tudo em um só lugar.';
+      'Troca de canal instantânea e reprodução 4K HDR adaptada à sua conexão.';
 
   @override
-  String get onboarding3Title => 'Compartilhe sua opinião';
+  String get onboarding3Title => 'Avalie, comente e sincronize';
 
   @override
-  String get onboarding3Body => 'Avalie canais e comente com a comunidade.';
+  String get onboarding3Body =>
+      'Crie listas, compartilhe avaliações e retome a transmissão em qualquer tela.';
 
   @override
   String get noFavorites => 'Você ainda não tem favoritos';
@@ -944,10 +946,10 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get pillar01 => 'PILAR 01 • TV AO VIVO MUNDIAL';
 
   @override
-  String get pillar02 => 'PILAR 02 • SEUS FAVORITOS';
+  String get pillar02 => 'PILAR 02 • PERFORMANCE';
 
   @override
-  String get pillar03 => 'PILAR 03 • AVALIE E COMENTE';
+  String get pillar03 => 'PILAR 03 • COMUNIDADE';
 
   @override
   String get sample1 => 'Sky Arena HD • Premier League';

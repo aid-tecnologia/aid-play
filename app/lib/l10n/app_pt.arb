@@ -172,19 +172,19 @@
   "@onboarding1Body": {
     "description": "Texto da primeira tela de introdução."
   },
-  "onboarding2Title": "Guarde o que você ama",
+  "onboarding2Title": "Assista ao vivo com baixa latência",
   "@onboarding2Title": {
     "description": "Título da segunda tela de introdução, sobre favoritos."
   },
-  "onboarding2Body": "Salve seus canais favoritos e encontre tudo em um só lugar.",
+  "onboarding2Body": "Troca de canal instantânea e reprodução 4K HDR adaptada à sua conexão.",
   "@onboarding2Body": {
     "description": "Texto da segunda tela de introdução, sobre favoritos."
   },
-  "onboarding3Title": "Compartilhe sua opinião",
+  "onboarding3Title": "Avalie, comente e sincronize",
   "@onboarding3Title": {
     "description": "Título da terceira tela de introdução, sobre avaliações."
   },
-  "onboarding3Body": "Avalie canais e comente com a comunidade.",
+  "onboarding3Body": "Crie listas, compartilhe avaliações e retome a transmissão em qualquer tela.",
   "@onboarding3Body": {
     "description": "Texto da terceira tela de introdução, sobre avaliações."
   },
@@ -252,11 +252,11 @@
   "@pillar01": {
     "description": "Eyebrow do onboarding 1"
   },
-  "pillar02": "PILAR 02 • SEUS FAVORITOS",
+  "pillar02": "PILAR 02 • PERFORMANCE",
   "@pillar02": {
     "description": "Eyebrow do onboarding 2"
   },
-  "pillar03": "PILAR 03 • AVALIE E COMENTE",
+  "pillar03": "PILAR 03 • COMUNIDADE",
   "@pillar03": {
     "description": "Eyebrow do onboarding 3"
   },

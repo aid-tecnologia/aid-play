@@ -358,25 +358,25 @@ abstract class AppLocalizations {
   /// Título da segunda tela de introdução, sobre favoritos.
   ///
   /// In pt, this message translates to:
-  /// **'Guarde o que você ama'**
+  /// **'Assista ao vivo com baixa latência'**
   String get onboarding2Title;
 
   /// Texto da segunda tela de introdução, sobre favoritos.
   ///
   /// In pt, this message translates to:
-  /// **'Salve seus canais favoritos e encontre tudo em um só lugar.'**
+  /// **'Troca de canal instantânea e reprodução 4K HDR adaptada à sua conexão.'**
   String get onboarding2Body;
 
   /// Título da terceira tela de introdução, sobre avaliações.
   ///
   /// In pt, this message translates to:
-  /// **'Compartilhe sua opinião'**
+  /// **'Avalie, comente e sincronize'**
   String get onboarding3Title;
 
   /// Texto da terceira tela de introdução, sobre avaliações.
   ///
   /// In pt, this message translates to:
-  /// **'Avalie canais e comente com a comunidade.'**
+  /// **'Crie listas, compartilhe avaliações e retome a transmissão em qualquer tela.'**
   String get onboarding3Body;
 
   /// Mensagem exibida quando a lista de favoritos está vazia.
@@ -478,13 +478,13 @@ abstract class AppLocalizations {
   /// Eyebrow do onboarding 2
   ///
   /// In pt, this message translates to:
-  /// **'PILAR 02 • SEUS FAVORITOS'**
+  /// **'PILAR 02 • PERFORMANCE'**
   String get pillar02;
 
   /// Eyebrow do onboarding 3
   ///
   /// In pt, this message translates to:
-  /// **'PILAR 03 • AVALIE E COMENTE'**
+  /// **'PILAR 03 • COMUNIDADE'**
   String get pillar03;
 
   /// Exemplo de canal no onboarding
