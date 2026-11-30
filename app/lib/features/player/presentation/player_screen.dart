@@ -51,6 +51,9 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
 
   static const _fallbackTimeout = Duration(seconds: 8);
   static const _controlsTimeout = Duration(seconds: 4);
+  static const _iconShadow = <Shadow>[
+    Shadow(offset: Offset(0, 1), blurRadius: 4, color: Colors.black54),
+  ];
 
   @override
   void initState() {
@@ -373,42 +376,46 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
             )
           else if (_controlsVisible)
             Center(
-              child: IconButton.filledTonal(
-                iconSize: 36,
+              child: IconButton(
+                iconSize: 42,
+                color: Colors.white,
                 icon: Icon(
                   _port.isPlaying
                       ? Icons.pause_rounded
                       : Icons.play_arrow_rounded,
+                  shadows: _iconShadow,
                 ),
                 onPressed: _togglePlay,
               ),
             ),
-          Positioned(
-            top: 12,
-            left: 12,
-            child: _GlassPill(
-              color: Colors.redAccent.withValues(alpha: 0.85),
-              child: Text(
-                l10n.liveNow,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
+          if (_controlsVisible)
+            Positioned(
+              top: 12,
+              left: 12,
+              child: _GlassPill(
+                color: Colors.redAccent.withValues(alpha: 0.85),
+                child: Text(
+                  l10n.liveNow,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
             ),
-          ),
-          Positioned(
-            top: 12,
-            right: 12,
-            child: _GlassPill(
-              child: Text(
-                'HD 1080p • ${l10n.source} ${_sourceIndex + 1}',
-                style: const TextStyle(color: Colors.white, fontSize: 11),
+          if (_controlsVisible)
+            Positioned(
+              top: 12,
+              right: 12,
+              child: _GlassPill(
+                child: Text(
+                  'HD 1080p • ${l10n.source} ${_sourceIndex + 1}',
+                  style: const TextStyle(color: Colors.white, fontSize: 11),
+                ),
               ),
             ),
-          ),
-          if (title.isNotEmpty)
+          if (_controlsVisible && title.isNotEmpty)
             Positioned(
               bottom: 12,
               left: 12,
@@ -440,21 +447,24 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
                 ],
               ),
             ),
-          Positioned(
-            bottom: 12,
-            right: 12,
-            child: IconButton.filledTonal(
-              tooltip: _isFullscreen ? l10n.exitFullscreen : l10n.fullscreen,
-              icon: Icon(
-                _isFullscreen
-                    ? Icons.fullscreen_exit_rounded
-                    : Icons.fullscreen_rounded,
-              ),
-              onPressed: () => unawaited(
-                _isFullscreen ? _exitFullscreen() : _enterFullscreen(),
+          if (_controlsVisible)
+            Positioned(
+              bottom: 12,
+              right: 12,
+              child: IconButton(
+                tooltip: _isFullscreen ? l10n.exitFullscreen : l10n.fullscreen,
+                color: Colors.white,
+                icon: Icon(
+                  _isFullscreen
+                      ? Icons.fullscreen_exit_rounded
+                      : Icons.fullscreen_rounded,
+                  shadows: _iconShadow,
+                ),
+                onPressed: () => unawaited(
+                  _isFullscreen ? _exitFullscreen() : _enterFullscreen(),
+                ),
               ),
             ),
-          ),
         ],
       ),
     );
@@ -675,29 +685,34 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
             ),
           if (_controlsVisible)
             Center(
-              child: IconButton.filledTonal(
-                iconSize: 36,
+              child: IconButton(
+                iconSize: 42,
+                color: Colors.white,
                 icon: Icon(
                   _port.isPlaying
                       ? Icons.pause_rounded
                       : Icons.play_arrow_rounded,
+                  shadows: _iconShadow,
                 ),
                 onPressed: _togglePlay,
               ),
             ),
-          Positioned(
-            top: 24,
-            left: 24,
-            child: IconButton(
-              tooltip: AppLocalizations.of(context)!.exitFullscreen,
-              icon: const Icon(
-                Icons.fullscreen_exit_rounded,
+          if (_controlsVisible)
+            Positioned(
+              top: 24,
+              left: 24,
+              child: IconButton(
+                tooltip: AppLocalizations.of(context)!.exitFullscreen,
                 color: Colors.white,
+                icon: const Icon(
+                  Icons.fullscreen_exit_rounded,
+                  shadows: _iconShadow,
+                ),
+                onPressed: () => unawaited(_exitFullscreen()),
               ),
-              onPressed: () => unawaited(_exitFullscreen()),
             ),
-          ),
-          Positioned(top: 24, right: 24, child: LiveBadge()),
+          if (_controlsVisible)
+            Positioned(top: 24, right: 24, child: LiveBadge()),
         ],
       ),
     );

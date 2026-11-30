@@ -204,7 +204,7 @@ void main() {
     expect(port.isPlaying, isTrue);
   });
 
-  testWidgets('player esconde play/pause e mostra ao tocar no vídeo', (
+  testWidgets('player esconde os controles e mostra ao tocar no vídeo', (
     tester,
   ) async {
     final port = FakeVideoPlayerPort();
@@ -218,12 +218,15 @@ void main() {
     await settle(tester);
 
     expect(find.byIcon(Icons.pause_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.fullscreen_rounded), findsOneWidget);
     await tester.pump(const Duration(seconds: 5));
     expect(find.byIcon(Icons.pause_rounded), findsNothing);
+    expect(find.byIcon(Icons.fullscreen_rounded), findsNothing);
 
     await tester.tapAt(const Offset(400, 281));
     await tester.pump();
     expect(find.byIcon(Icons.pause_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.fullscreen_rounded), findsOneWidget);
   });
 
   testWidgets('player entra em tela cheia e permite sair', (tester) async {
