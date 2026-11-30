@@ -91,7 +91,7 @@ Legenda: **P** = parcial (seções/elementos faltando) · **E** = estruturalment
 | 12 | `aid_play_email_verification` | `EmailVerificationScreen` | E | Contador regressivo do reenvio ausente; OTP sem glow; textos fixos do spec substituídos |
 | 13 | `aid_play_history` | `HistoryScreen` | **P** | Cards ricos (thumbnail/LIVE/4K/more_vert) → `ListTile`; sheet de opções e CTA "Explore Live TV" ausentes |
 | 14 | `aid_play_profile` | `ProfileScreen` | **P** | Badge verificado, foto, share, "Sync Active"; card de review; Audio/Subtitles, Assinatura, Notificações e Legal ausentes |
-| 15 | `aid_play_settings` | `SettingsScreen` | **P** | 6 seções do spec, 4 presentes: faltam perfil/VIP, buffer, User-Agent, áudio/legendas, tema do player, densidade EPG e legal |
+| 15 | `aid_play_settings` | `SettingsScreen` | ✅/⚠️ | Perfil/VIP, buffer, ambiente do player, densidade EPG e links legais adicionados (`bdbfd27`); restam User-Agent/playlists e Audio & Subtitles |
 | 16 | `aid_play_ratings_reviews` | `RatingsReviewsScreen` | E | Números dinâmicos no lugar dos fixos; faltam pills de qualidade, 5 chips de sort, "Verified Viewer"/"24 Helpful" |
 | 17 | `aid_play_create_list` | `CreateListSheet` | E | Sheet completo e funcional; dimensões, blur do scrim e widgets M3 diferentes |
 | 18 | `specs/aid_play/DESIGN.md` | sistema visual | **P** | Tokens primários corretos; Inter não embarcada, escala tipográfica e superfícies divergentes; sem glassmorphism/mini-player/grid responsivo generalizado |
@@ -131,7 +131,7 @@ Isso resolve o item "logo ausente" levantado na auditoria, mas **não altera os 
 - ✅ **1. Inter + escala tipográfica** — fonte variável embarcada em `app/assets/fonts/`, `textTheme` explícito com os 15 estilos do `DESIGN.md` (commit `8431e68`).
 - ✅ **2. Tokens de superfície** — `surfaceContainer*` fixados com `AppColors` e cobertos por testes de regressão (commit `8431e68`).
 - ✅ **3. Assets/thumbnails — decisão: manter como está.** O catálogo expõe apenas `logo` (`catalog_models.dart:32`, `parse.py:180`) e `ChannelCard` usa esse logo sobre fundo escuro. Não haverá campo `thumbnail` nem URLs das specs; a diferença em relação às fotos dos protótipos passa a ser **limitação Aceita**, não pendência.
-- ⏳ **4. Componentes base** — AppBar translúcida com blur e chips/pills ainda pendentes. Já feitos: radius 12 nos cards (`5f02087`), splash com auras/estados progressivos/loader determinístico (`5f02087`), slides 2–3 do onboarding alinhados às specs (`64d50f5`) e nav inferior translúcida com blur (`main_shell.dart`).
+- ⏳ **4. Componentes base** — AppBar translúcida com blur e chips/pills ainda pendentes. Já feitos: radius 12 nos cards (`5f02087`), splash com auras/estados progressivos/loader determinístico (`5f02087`), slides 2–3 do onboarding alinhados às specs (`64d50f5`), nav inferior translúcida com blur (`9b3a50a`) e seções restantes de configurações (`bdbfd27`).
 - ⏳ **5–7. Capturas, golden tests e reclassificação** — capturas começaram no dispositivo; falta o conjunto completo das 18 telas.
 
 Validação após os itens 1–2: `flutter analyze` limpo e **94 testes Dart passando**.
