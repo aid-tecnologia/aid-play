@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:ui' as ui;
+
 import 'package:aid_play/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -15,10 +18,26 @@ class SplashScreen extends ConsumerStatefulWidget {
 }
 
 class _SplashScreenState extends ConsumerState<SplashScreen> {
+  Timer? _statusTimer;
+  int _statusIndex = 0;
+
   @override
   void initState() {
     super.initState();
+    _statusTimer = Timer.periodic(const Duration(milliseconds: 350), (timer) {
+      if (!mounted) {
+        timer.cancel();
+        return;
+      }
+      setState(() => _statusIndex = (_statusIndex + 1) % 4);
+    });
     _navigate();
+  }
+
+  @override
+  void dispose() {
+    _statusTimer?.cancel();
+    super.dispose();
   }
 
   Future<void> _navigate() async {
@@ -45,8 +64,11 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
             ],
           ),
         ),
-        child: SafeArea(
-          child: Column(
+        child: Stack(
+          children: [
+            const _AmbientGlows(),
+            SafeArea(
+              child: Column(
             children: [
               const Spacer(),
               Stack(
@@ -153,19 +175,63 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
-                            l10n.syncingEpg,
+                            [
+                              l10n.syncingEpg,
+                              l10n.syncing,
+                              l10n.loading,
+                              l10n.syncComplete,
+                            ][_statusIndex],
                             style: Theme.of(context).textTheme.bodyMedium,
                           ),
                         ),
                       ],
                     ),
                     const SizedBox(height: 12),
-                    const LinearProgressIndicator(minHeight: 3),
+                    SizedBox(
+                      width: double.infinity,
+                      height: 6,
+                      child: TweenAnimationBuilder<double>(
+                        tween: Tween<double>(begin: 0.28, end: 1),
+                        duration: const Duration(milliseconds: 1400),
+                        curve: Curves.easeOut,
+                        builder: (context, value, _) => ClipRRect(
+                          borderRadius: BorderRadius.circular(9999),
+                          child: Stack(
+                            children: [
+                              Container(color: colors.surfaceContainerHighest),
+                              FractionallySizedBox(
+                                alignment: Alignment.centerLeft,
+                                widthFactor: value,
+                                child: Container(
+                                  decoration: BoxDecoration(
+                                    gradient: LinearGradient(colors: [
+                                      colors.primaryContainer,
+                                      colors.secondaryContainer,
+                                    ]),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
                     const SizedBox(height: 16),
-                    Text(
-                      l10n.versionLabel,
-                      style: Theme.of(context).textTheme.bodySmall
-                          ?.copyWith(color: colors.onSurfaceVariant),
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.verified_user_outlined,
+                          size: 14,
+                          color: colors.onSurfaceVariant,
+                        ),
+                        const SizedBox(width: 6),
+                        Text(
+                          l10n.versionLabel,
+                          style: Theme.of(context).textTheme.bodySmall
+                              ?.copyWith(color: colors.onSurfaceVariant),
+                        ),
+                      ],
                     ),
                   ],
                 ),
@@ -173,6 +239,8 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
               const SizedBox(height: 24),
             ],
           ),
+        ),
+          ],
         ),
       ),
     );
@@ -205,6 +273,70 @@ class _FeatureChip extends StatelessWidget {
                 ?.copyWith(fontSize: 11, color: colors.onSurface),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Quatro auras desfocadas do protótipo, atrás do conteúdo do splash.
+class _AmbientGlows extends StatelessWidget {
+  const _AmbientGlows();
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return IgnorePointer(
+      child: Stack(
+        children: [
+          _glow(
+            top: -90,
+            left: -70,
+            size: 260,
+            color: colors.primaryContainer.withValues(alpha: 0.26),
+          ),
+          _glow(
+            top: 80,
+            right: -110,
+            size: 300,
+            color: colors.secondaryContainer.withValues(alpha: 0.16),
+          ),
+          _glow(
+            bottom: 120,
+            left: -120,
+            size: 280,
+            color: colors.tertiaryContainer.withValues(alpha: 0.14),
+          ),
+          _glow(
+            bottom: -100,
+            right: -60,
+            size: 320,
+            color: colors.primaryContainer.withValues(alpha: 0.18),
+          ),
+        ],
+      ),
+    );
+  }
+
+  static Widget _glow({
+    double? top,
+    double? bottom,
+    double? left,
+    double? right,
+    required double size,
+    required Color color,
+  }) {
+    return Positioned(
+      top: top,
+      bottom: bottom,
+      left: left,
+      right: right,
+      child: ImageFiltered(
+        imageFilter: ui.ImageFilter.blur(sigmaX: 52, sigmaY: 52),
+        child: Container(
+          width: size,
+          height: size,
+          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+        ),
       ),
     );
   }

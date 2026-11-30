@@ -34,7 +34,7 @@ class ChannelCard extends StatelessWidget {
       width: width,
       child: Material(
         color: colors.surfaceContainer,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(12),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,
