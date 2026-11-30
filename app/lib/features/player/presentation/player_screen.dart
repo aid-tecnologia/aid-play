@@ -39,6 +39,8 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
   StreamSubscription<PlayerState>? _subscription;
   Timer? _bufferingTimer;
   Timer? _errorTimer;
+  Timer? _controlsTimer;
+  bool _controlsVisible = true;
   Future<void> _preparing = Future.value();
   int _prepareGeneration = 0;
   List<CatalogStream> _streams = const [];
@@ -48,6 +50,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
   bool _historyRecorded = false;
 
   static const _fallbackTimeout = Duration(seconds: 8);
+  static const _controlsTimeout = Duration(seconds: 4);
 
   @override
   void initState() {
@@ -64,6 +67,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
     switch (state.status) {
       case PlaybackStatus.ready:
         _bufferingTimer?.cancel();
+        _showControls();
         unawaited(
           AppTelemetry.logEvent('first_frame', {
             'channel_id': widget.channelId,
@@ -84,6 +88,18 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
   void _startBufferingTimer() {
     _bufferingTimer?.cancel();
     _bufferingTimer = Timer(_fallbackTimeout, _useNextSource);
+  }
+
+  /// Mostra o botão de play/pause ao tocar no vídeo e o esconde durante a
+  /// reprodução, como em players de TV (pausado ele permanece visível).
+  void _showControls() {
+    if (!mounted) return;
+    if (!_controlsVisible) setState(() => _controlsVisible = true);
+    _controlsTimer?.cancel();
+    _controlsTimer = Timer(_controlsTimeout, () {
+      if (!mounted || !_port.isPlaying) return;
+      setState(() => _controlsVisible = false);
+    });
   }
 
   void _useNextSource() {
@@ -131,11 +147,15 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
     } else {
       await _port.play();
     }
-    if (mounted) setState(() {});
+    if (mounted) {
+      setState(() {});
+      _showControls();
+    }
   }
 
   Future<void> _enterFullscreen() async {
     if (mounted) setState(() => _isFullscreen = true);
+    _showControls();
     await SystemChrome.setPreferredOrientations([
       DeviceOrientation.landscapeLeft,
       DeviceOrientation.landscapeRight,
@@ -145,6 +165,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
 
   Future<void> _exitFullscreen() async {
     if (mounted) setState(() => _isFullscreen = false);
+    _showControls();
     await SystemChrome.setPreferredOrientations(DeviceOrientation.values);
     await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   }
@@ -154,6 +175,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
     _prepareGeneration++;
     _bufferingTimer?.cancel();
     _errorTimer?.cancel();
+    _controlsTimer?.cancel();
     _subscription?.cancel();
     unawaited(WakelockPlus.disable());
     unawaited(SystemChrome.setPreferredOrientations(DeviceOrientation.values));
@@ -301,6 +323,12 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
         children: [
           const ColoredBox(color: Colors.black),
           Positioned.fill(child: _port.buildView()),
+          Positioned.fill(
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: _showControls,
+            ),
+          ),
           // Scrim de legibilidade dos controles sobre o vídeo.
           Positioned.fill(
             child: IgnorePointer(
@@ -343,7 +371,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
                 ],
               ),
             )
-          else
+          else if (_controlsVisible)
             Center(
               child: IconButton.filledTonal(
                 iconSize: 36,
@@ -632,6 +660,12 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
         fit: StackFit.expand,
         children: [
           _port.buildView(),
+          Positioned.fill(
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: _showControls,
+            ),
+          ),
           if (_playerState.status == PlaybackStatus.error)
             _VideoError(
               message: AppLocalizations.of(context)!.playbackError,
@@ -639,17 +673,18 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
               onRetry: () => unawaited(_prepare(_sourceIndex)),
               label: AppLocalizations.of(context)!.retrySource,
             ),
-          Center(
-            child: IconButton.filledTonal(
-              iconSize: 36,
-              icon: Icon(
-                _port.isPlaying
-                    ? Icons.pause_rounded
-                    : Icons.play_arrow_rounded,
+          if (_controlsVisible)
+            Center(
+              child: IconButton.filledTonal(
+                iconSize: 36,
+                icon: Icon(
+                  _port.isPlaying
+                      ? Icons.pause_rounded
+                      : Icons.play_arrow_rounded,
+                ),
+                onPressed: _togglePlay,
               ),
-              onPressed: _togglePlay,
             ),
-          ),
           Positioned(
             top: 24,
             left: 24,

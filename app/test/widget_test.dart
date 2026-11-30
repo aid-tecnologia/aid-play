@@ -204,6 +204,28 @@ void main() {
     expect(port.isPlaying, isTrue);
   });
 
+  testWidgets('player esconde play/pause e mostra ao tocar no vídeo', (
+    tester,
+  ) async {
+    final port = FakeVideoPlayerPort();
+    await pumpApp(
+      tester,
+      location: '/player/Globo.br',
+      overrides: [
+        videoPlayerPortProvider('Globo.br').overrideWith((ref) => port),
+      ],
+    );
+    await settle(tester);
+
+    expect(find.byIcon(Icons.pause_rounded), findsOneWidget);
+    await tester.pump(const Duration(seconds: 5));
+    expect(find.byIcon(Icons.pause_rounded), findsNothing);
+
+    await tester.tapAt(const Offset(400, 281));
+    await tester.pump();
+    expect(find.byIcon(Icons.pause_rounded), findsOneWidget);
+  });
+
   testWidgets('player entra em tela cheia e permite sair', (tester) async {
     final port = FakeVideoPlayerPort();
     await pumpApp(
