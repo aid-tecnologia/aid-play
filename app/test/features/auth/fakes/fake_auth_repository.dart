@@ -105,6 +105,9 @@ class FakeAuthRepository implements AuthRepository {
   @override
   bool isEmailVerified() => _user?.emailVerified ?? false;
 
+  @override
+  Future<void> refreshSession() async {}
+
   /// Simula o clique no link de confirmação enviado por e-mail.
   void markVerified() {
     final user = _user;

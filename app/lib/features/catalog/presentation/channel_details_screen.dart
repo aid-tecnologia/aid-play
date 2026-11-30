@@ -201,7 +201,7 @@ class _ChannelDetailsScreenState extends ConsumerState<ChannelDetailsScreen> {
                     SizedBox(
                       height: 52,
                       child: FilledButton.icon(
-                        onPressed: () => context.go('/player/${data.id}'),
+                        onPressed: () => context.push('/player/${data.id}'),
                         icon: const Icon(Icons.play_arrow_rounded),
                         label: Text(l10n.watchLive),
                       ),
@@ -263,7 +263,7 @@ class _ChannelDetailsScreenState extends ConsumerState<ChannelDetailsScreen> {
                             ),
                             TextButton(
                               onPressed: () =>
-                                  context.go('/channel/${data.id}/reviews'),
+                                  context.push('/channel/${data.id}/reviews'),
                               child: Text(l10n.reviews),
                             ),
                           ],
@@ -304,7 +304,7 @@ class _ChannelDetailsScreenState extends ConsumerState<ChannelDetailsScreen> {
                       leading: const Icon(Icons.play_circle_outline_rounded),
                       title: Text(items[index].name),
                       subtitle: Text(items[index].format.toUpperCase()),
-                      onTap: () => context.go('/player/${data.id}'),
+                      onTap: () => context.push('/player/${data.id}'),
                     ),
                   );
                 },

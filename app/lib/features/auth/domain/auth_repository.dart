@@ -22,4 +22,7 @@ abstract interface class AuthRepository {
   Future<void> resendVerification({String? email});
 
   bool isEmailVerified();
+
+  /// Atualiza a sessão após o usuário confirmar o e-mail no navegador.
+  Future<void> refreshSession();
 }

@@ -12,7 +12,7 @@ class CatalogRepositoryImpl implements CatalogRepository {
   static const defaultCountries = <String>{
     'br',
     'us',
-    'gb',
+    'uk',
     'pt',
     'es',
     'fr',
@@ -75,9 +75,14 @@ class CatalogRepositoryImpl implements CatalogRepository {
     }
 
     final aliasesChecksum = manifest.checksums['aliases.json.gz'];
-    final aliases = aliasesChecksum == null
-        ? const <String, String>{}
-        : await remote.fetchAliases(aliasesChecksum);
+    Map<String, String> aliases = const <String, String>{};
+    if (aliasesChecksum != null) {
+      try {
+        aliases = await remote.fetchAliases(aliasesChecksum);
+      } catch (_) {
+        // Alias indisponível não deve impedir o uso do catálogo em cache.
+      }
+    }
 
     await local.replaceAll(
       channels: channels,

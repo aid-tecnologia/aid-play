@@ -84,6 +84,11 @@ class SupabaseAuthRepository implements AuthRepository {
   @override
   bool isEmailVerified() => _auth.currentUser?.emailConfirmedAt != null;
 
+  @override
+  Future<void> refreshSession() async {
+    await _auth.refreshSession();
+  }
+
   AuthUser? _mapUser(User? user) {
     if (user == null) return null;
     final metadata = user.userMetadata;

@@ -41,6 +41,7 @@ Aplicativo de **televisão ao vivo pela internet (IPTV)** da **AID Tecnologia**.
 | [Telemetria](docs/product/telemetry-events.md) | Eventos enviados e auditoria de PII |
 | [Segurança](docs/product/security-check.md) | RLS, chaves e varredura de segredos |
 | [Matriz de dispositivos](docs/product/device-matrix.md) | API levels testados e limitações |
+| [Relatório E2E](docs/product/e2e-report.md) | Fluxos testados, bugs encontrados/corrigidos e pendências |
 
 ## Protótipos de tela
 

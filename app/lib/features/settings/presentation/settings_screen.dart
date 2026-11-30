@@ -29,6 +29,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     _autoRotate: true,
   };
   String _quality = 'auto';
+  bool _syncing = false;
 
   @override
   void initState() {
@@ -63,18 +64,28 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
 
   Future<void> _syncNow() async {
     final l10n = AppLocalizations.of(context)!;
-    final service = await ref.read(userSyncServiceProvider.future);
-    final result = await service.migrate();
-    if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          result.alreadyMigrated
-              ? '${l10n.lastSynced}: ${result.migratedAt ?? l10n.today}'
-              : '${l10n.syncNow}: ${result.favoritesCount} ${l10n.favoritesCountLabel}',
+    setState(() => _syncing = true);
+    try {
+      final service = await ref.read(userSyncServiceProvider.future);
+      final result = await service.migrate();
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            result.alreadyMigrated
+                ? '${l10n.lastSynced}: ${result.migratedAt ?? l10n.today}'
+                : '${l10n.syncComplete}: ${result.favoritesCount} ${l10n.favoritesCountLabel}',
+          ),
         ),
-      ),
-    );
+      );
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(l10n.syncFailed)));
+      }
+    } finally {
+      if (mounted) setState(() => _syncing = false);
+    }
   }
 
   Future<void> _clearCache() async {
@@ -166,7 +177,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 title: Text(l10n.syncNow),
                 subtitle: Text(l10n.syncedLocally),
                 trailing: const Icon(Icons.chevron_right_rounded),
-                onTap: _syncNow,
+                onTap: _syncing ? null : _syncNow,
               ),
               ListTile(
                 leading: Icon(Icons.storage_rounded, color: colors.primary),

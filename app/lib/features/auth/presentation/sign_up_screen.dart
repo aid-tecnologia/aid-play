@@ -1,7 +1,11 @@
+import 'package:aid_play/core/sync/user_sync_service.dart';
 import 'package:aid_play/features/auth/data/auth_providers.dart';
 import 'package:aid_play/features/auth/domain/auth_failure.dart';
 import 'package:aid_play/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import 'dart:async';
+
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -63,6 +67,14 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
     });
     try {
       await ref.read(authRepositoryProvider).signUp(email, password, name);
+      unawaited(() async {
+        try {
+          final service = await ref.read(userSyncServiceProvider.future);
+          await service.migrate();
+        } catch (_) {
+          // Best-effort: falha de rede não impede o cadastro.
+        }
+      }());
       if (!mounted) return;
       context.go('/verify-email');
     } on AuthFailure catch (failure) {

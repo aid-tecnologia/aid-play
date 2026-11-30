@@ -1,7 +1,11 @@
 import 'package:aid_play/features/auth/data/auth_providers.dart';
+import 'package:aid_play/core/sync/user_sync_service.dart';
 import 'package:aid_play/features/auth/domain/auth_failure.dart';
 import 'package:aid_play/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import 'dart:async';
+
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -50,6 +54,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
     });
     try {
       await ref.read(authRepositoryProvider).signIn(email, password);
+      unawaited(_syncLocalData());
       if (!mounted) return;
       context.go('/');
     } on AuthFailure catch (failure) {
@@ -60,6 +65,19 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
       setState(() => _error = l10n.authError);
     } finally {
       if (mounted) setState(() => _loading = false);
+    }
+  }
+
+  Future<void> _syncLocalData() async {
+    try {
+      final service = await ref.read(userSyncServiceProvider.future);
+      final result = await service.migrate();
+      if (!mounted || !result.hadConflicts) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppLocalizations.of(context)!.syncComplete)),
+      );
+    } catch (_) {
+      // A sincronização é best-effort: o login não deve falhar por causa dela.
     }
   }
 

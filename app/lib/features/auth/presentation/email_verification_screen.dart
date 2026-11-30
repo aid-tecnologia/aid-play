@@ -71,6 +71,7 @@ class _EmailVerificationScreenState
       _error = null;
     });
     try {
+      await repository.refreshSession();
       final verified = repository.isEmailVerified();
       if (!mounted) return;
       if (verified) {

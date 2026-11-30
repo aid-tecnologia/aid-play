@@ -1,3 +1,4 @@
+import 'package:aid_play/features/auth/data/auth_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -23,7 +24,7 @@ final playlistSupabaseClientProvider = Provider<SupabaseClient?>((ref) {
 
 /// Usuário autenticado, usado pelas telas para decidir o pedido de login.
 final playlistCurrentUserIdProvider = Provider<String?>((ref) {
-  return ref.watch(playlistSupabaseClientProvider)?.auth.currentUser?.id;
+  return ref.watch(authStateProvider).value?.id;
 });
 
 /// Repositório de listas — substituível em testes com `overrides`.

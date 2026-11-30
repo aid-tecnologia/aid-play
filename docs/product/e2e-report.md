@@ -1,0 +1,79 @@
+# Relatório de testes E2E e auditoria (Fase 7 → 8)
+
+Data: 29–30/11/2026. Ambiente: Flutter 3.50.1, dispositivo físico M8 4G (Android 10 / API 29), emulador `listai` (Android 12 / API 32), Supabase `gvqaorgjqfaljyfyhcfm`, catálogo IPTV-org publicado no GitHub.
+
+## 1. Execução automatizada
+
+| Comando | Resultado |
+|---|---|
+| `flutter analyze` | ✅ sem issues |
+| `dart format --set-exit-if-changed lib test` | ✅ |
+| `flutter test --timeout 60s` | ✅ 81 testes |
+| `python3 -m unittest discover -s tests` (importador) | ✅ 16 testes |
+| `dart run tool/verify_catalog.dart` | ✅ manifest + chunk `br` + aliases com checksum |
+| `flutter build apk --debug --flavor dev` | ✅ |
+
+## 2. Fluxos validados no dispositivo/emulador
+
+| # | Fluxo | Resultado |
+|---|---|---|
+| 1 | Splash → onboarding → home (dados reais do catálogo) | ✅ |
+| 2 | Home: destaques, categorias, países, populares, mais bem avaliados (RPC) | ✅ |
+| 3 | Explorar: busca "Globo" (14 canais), filtros, ordenação | ✅ |
+| 4 | Detalhes do canal: logo, metadados, streams, avaliações, comentários, similares, adicionar à lista | ✅ |
+| 5 | Player: stream HLS real no emulador, erro amigável no M8 4G (limitação de codec), tela cheia e rotação | ✅ |
+| 6 | Favoritos: adicionar, persistir após reinício, remover | ✅ |
+| 7 | Histórico: registrar, "continuar assistindo", agrupar por data, limpar | ✅ |
+| 8 | Perfil: nome/e-mail do usuário logado, contadores reais, atalhos | ✅ |
+| 9 | Configurações: preferências persistidas, sincronização manual | ✅ |
+| 10 | Sign in / sign up no aparelho com usuário real do Supabase | ✅ |
+| 11 | Avaliação 5★ + comentário salvos e exibidos | ✅ |
+| 12 | Denúncia → ocultação automática aos 3 votos → reversão por admin, com log | ✅ |
+| 13 | Listas: criar (pública/privada), adicionar canal, ver no aparelho | ✅ |
+| 14 | Rankings: RPCs retornaram canais corretos e seção da home exibiu resultado | ✅ |
+| 15 | Offline: cache do catálogo preservado quando manifest/chunk falham (teste automatizado) | ✅ |
+
+## 3. Backend validado via REST (RLS)
+
+- Leitura pública de `profiles`, `comments` e `ratings` (200).
+- Isolamento de favoritos entre usuários (vazio para outro token).
+- Edição de comentário alheia negada (nenhuma linha alterada).
+- Denúncia duplicada → 409.
+- `set_comment_status` por não-admin → 403; por admin → 204 + log `manual_visible`.
+- `get_popular_channels` → Globo.br (3), RedeGlobo.br (1).
+- `get_top_rated_channels` → RedeGlobo.br (5,0), Globo.br (4,0).
+- `playlists` com GRANT SELECT público aplicado (200) — listas privadas continuam filtradas pela RLS.
+
+## 4. Bugs encontrados pelas auditorias e corrigidos
+
+| # | Bug | Correção |
+|---|---|---|
+| 1 | **Player "Próximos" reutilizava a tela**: `context.go('/player/:id')` mantinha o mesmo `pageKey`, então `initState` não rodava e vídeo/fonte/histórico permaneciam do canal anterior | `ValueKey('player-<channelId>')` na rota + troca para `context.push` |
+| 2 | **Preparo concorrente do player**: retry/fallback/troca manual podiam sobrepor controllers e emitir eventos de geração antiga | Geração monotonicamente crescente + fila serial de preparos + cancelamento dos timers |
+| 3 | **`currentUserIdProvider` estático**: login após abrir comentários deixava a comunidade achando que ainda era anônimo | Provider derivado de `authStateProvider` (reativo) em ratings e listas |
+| 4 | **Anônimo não via avaliações**: `listByChannel` retornava vazio sem sessão, apesar da RLS pública | Early return removido |
+| 5 | **Sincronização ADR-003 só manual**: dados locais nunca subiam no login | `migrate()` disparada (fire-and-forget) no sign-in/sign-up; timestamp real devolvido quando já migrado; snackbar de conflito |
+| 6 | **Reconciliação apagava nome/logo** dos favoritos vindos do remoto | Mesclagem preserva metadados locais |
+| 7 | **Histórico remoto duplicava** em cada sincronização | `onConflict: 'user_id,channel_id'` + migration `0003_history_unique.sql` |
+| 8 | **`gb` não existe no catálogo** (o código é `uk`) e aliases com checksum inválido quebravam o provider | `uk` corrigido; aliases dentro do tratamento de erro |
+| 9 | **Verificação de e-mail ignorava o OTP e não atualizava a sessão** | `refreshSession()` adicionado à porta e chamado no botão "Verificar" |
+| 10 | **`_syncNow` sem try/catch** e botão sempre ativo | Try/catch, snackbar de falha e estado `_syncing` |
+| 11 | **GRANT SELECT faltando em `playlists`** para listas públicas | Concedido e registrado na migration 0002 |
+
+## 5. Pendências / lacunas conhecidas (não bloqueiam a publicação)
+
+- **Verificação de e-mail por código**: o app usa link de confirmação do Supabase; as caixas de OTP do protótipo ainda não validam os 6 dígitos. O botão agora atualiza a sessão, o que cobre o fluxo real.
+- **Fidelidade visual**: podem ser refinados hero de categoria, glassmorphism do player, sentiment do modal de avaliação, "Assistidos recentemente" na home e acabamento das telas de autenticação (OAuth e ajuda são decorativos). Ver `docs/product/ui-fidelity.md`.
+- **Mensagens de erro cruas** (`'$error'`) em alguns estados de erro: mapear para `l10n.errorGeneric`.
+- **ADR-005**: terceiro dispositivo/API level e fallback com duas fontes reais pendentes.
+- **Dados de teste**: usuários `mailinator.com` e `aidplay_teste2` com `role='admin'` devem ser limpos/revertidos antes da produção.
+- **Migration 0003**: `GRANT SELECT ON playlists` confirmado aplicado; a UNIQUE em `watch_history` foi disponibilizada em `supabase/migrations/0003_history_unique.sql`.
+
+## 6. Cenários ainda manuais recomendados
+
+1. Trocar entre canais em "Próximos" e conferir que o vídeo e o histórico acompanham o canal.
+2. Tocar rapidamente entre fontes + retry e verificar congelamento/estado tardio.
+3. Login anônimo → avaliar → editar/excluir próprio comentário sem novo pedido de login.
+4. Sincronizar 3× seguidas e confirmar no Supabase que `watch_history` não duplicou.
+5. Confirmar e-mail no navegador e voltar ao app sem reinstalar.
+6. `- Modo avião`: catálogo em cache e erro amigável na sincronização.

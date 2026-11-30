@@ -44,8 +44,22 @@ class UserSyncService {
 
     final localFavorites = await favorites.all();
     final localHistory = await history.all();
-    final mergedFavorites = reconcileFavorites(localFavorites, remoteFavorites);
+    final localById = {for (final item in localFavorites) item.id: item};
+    final remoteFavoritesWithMeta = remoteFavorites.map((item) {
+      final local = localById[item.id];
+      return local == null
+          ? item
+          : item.copyWith(name: local.name, logo: local.logo);
+    }).toList();
+    final mergedFavorites = reconcileFavorites(
+      localFavorites,
+      remoteFavoritesWithMeta,
+    );
     final mergedHistory = reconcileHistory(localHistory, remoteHistory);
+
+    // A reconciliação local (ADR-003) deve ser a fonte da verdade do dispositivo.
+    await favorites.replaceAll(mergedFavorites);
+    await history.replaceAll(mergedHistory);
 
     await _upsertFavorites(user.id, mergedFavorites);
     await _upsertHistory(user.id, mergedHistory);
@@ -121,6 +135,7 @@ class UserSyncService {
                 },
               )
               .toList(),
+          onConflict: 'user_id,channel_id',
         );
   }
 }

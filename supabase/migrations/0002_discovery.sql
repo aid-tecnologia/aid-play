@@ -56,6 +56,9 @@ AS $$
      LIMIT least(greatest(p_limit, 1), 100);
 $$;
 
+-- Listas públicas precisam de SELECT anônimo; a RLS filtra as privadas.
+GRANT SELECT ON public.playlists TO anon, authenticated;
+
 REVOKE ALL ON FUNCTION public.get_top_rated_channels(integer) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.get_top_rated_channels(integer) TO anon, authenticated;
 

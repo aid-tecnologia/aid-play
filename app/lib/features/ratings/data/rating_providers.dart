@@ -1,3 +1,4 @@
+import 'package:aid_play/features/auth/data/auth_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -23,7 +24,7 @@ final supabaseClientProvider = Provider<SupabaseClient?>((ref) {
 
 /// Usuário autenticado (nulo para navegação anônima).
 final currentUserIdProvider = Provider<String?>((ref) {
-  return ref.watch(supabaseClientProvider)?.auth.currentUser?.id;
+  return ref.watch(authStateProvider).value?.id;
 });
 
 /// Repositório de avaliações — substituível em testes com `overrides`.

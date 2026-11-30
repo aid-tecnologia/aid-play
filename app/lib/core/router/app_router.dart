@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter/widgets.dart' show ValueKey;
 import 'package:go_router/go_router.dart';
 
 import '../../features/auth/presentation/email_verification_screen.dart';
@@ -97,8 +98,10 @@ GoRouter createAppRouter({String initialLocation = '/splash'}) {
       ),
       GoRoute(
         path: '/player/:channelId',
-        builder: (_, state) =>
-            PlayerScreen(channelId: state.pathParameters['channelId']!),
+        builder: (_, state) => PlayerScreen(
+          key: ValueKey('player-${state.pathParameters['channelId']}'),
+          channelId: state.pathParameters['channelId']!,
+        ),
       ),
       GoRoute(
         path: '/category/:categoryId',

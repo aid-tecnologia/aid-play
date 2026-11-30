@@ -247,7 +247,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
             ),
             trailing: IconButton.filled(
               icon: const Icon(Icons.play_arrow_rounded),
-              onPressed: () => context.go('/player/${entry.channelId}'),
+              onPressed: () => context.push('/player/${entry.channelId}'),
             ),
             onTap: () => context.push('/channel/${entry.channelId}'),
           ),
@@ -276,7 +276,7 @@ class _ContinueWatching extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         InkWell(
-          onTap: () => context.go('/player/${entry.channelId}'),
+          onTap: () => context.push('/player/${entry.channelId}'),
           borderRadius: BorderRadius.circular(16),
           child: Container(
             padding: const EdgeInsets.all(12),

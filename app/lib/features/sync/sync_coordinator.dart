@@ -77,12 +77,15 @@ class SyncCoordinator {
     final effectiveRatings = remoteRatingsOverride ?? remoteRatings;
 
     if (isMigrated && !force) {
-      return const SyncMigrationResult(
+      return SyncMigrationResult(
         alreadyMigrated: true,
         favoritesCount: 0,
         historyCount: 0,
         ratingsCount: 0,
         hadConflicts: false,
+        migratedAt: DateTime.tryParse(
+          preferences.getString(syncMigratedAtKey) ?? '',
+        ),
       );
     }
 

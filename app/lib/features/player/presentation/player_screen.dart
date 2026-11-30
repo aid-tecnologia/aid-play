@@ -36,6 +36,9 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
   late final VideoPlayerPort _port;
   StreamSubscription<PlayerState>? _subscription;
   Timer? _bufferingTimer;
+  Timer? _errorTimer;
+  Future<void> _preparing = Future.value();
+  int _prepareGeneration = 0;
   List<CatalogStream> _streams = const [];
   int _sourceIndex = 0;
   PlayerState _playerState = const PlayerState(PlaybackStatus.initial);
@@ -69,7 +72,8 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
         _startBufferingTimer();
       case PlaybackStatus.error:
         _bufferingTimer?.cancel();
-        Timer(const Duration(milliseconds: 500), _useNextSource);
+        _errorTimer?.cancel();
+        _errorTimer = Timer(const Duration(milliseconds: 500), _useNextSource);
       case _:
         break;
     }
@@ -93,20 +97,30 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
 
   Future<void> _prepare(int index) async {
     if (index >= _streams.length) return;
-    setState(() {
-      _sourceIndex = index;
-      _playerState = const PlayerState(PlaybackStatus.loading);
+    _bufferingTimer?.cancel();
+    _errorTimer?.cancel();
+    final generation = ++_prepareGeneration;
+    if (mounted) {
+      setState(() {
+        _sourceIndex = index;
+        _playerState = const PlayerState(PlaybackStatus.loading);
+      });
+    }
+
+    // Serializa os preparos e ignora eventos de gerações antigas.
+    _preparing = _preparing.then((_) async {
+      await _port.prepare(_streams[index].url);
+      if (generation != _prepareGeneration || !mounted) return;
+      await _port.play();
+      if (generation != _prepareGeneration || !mounted) return;
+      unawaited(
+        AppTelemetry.logEvent('playback_start', {
+          'channel_id': widget.channelId,
+          'source_index': index,
+        }),
+      );
     });
-    await _port.prepare(_streams[index].url);
-    if (!mounted) return;
-    await _port.play();
-    if (!mounted) return;
-    unawaited(
-      AppTelemetry.logEvent('playback_start', {
-        'channel_id': widget.channelId,
-        'source_index': index,
-      }),
-    );
+    await _preparing;
   }
 
   Future<void> _togglePlay() async {
@@ -135,7 +149,9 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
 
   @override
   void dispose() {
+    _prepareGeneration++;
     _bufferingTimer?.cancel();
+    _errorTimer?.cancel();
     _subscription?.cancel();
     unawaited(WakelockPlus.disable());
     unawaited(SystemChrome.setPreferredOrientations(DeviceOrientation.values));
@@ -236,7 +252,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
                         subtitle: Text(
                           '${countryFlag(item.country)} ${item.categories.isEmpty ? '' : item.categories.first}',
                         ),
-                        onTap: () => context.go('/player/${item.id}'),
+                        onTap: () => context.push('/player/${item.id}'),
                       ),
                     )
                     .toList(),

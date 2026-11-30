@@ -31,8 +31,7 @@ class SupabaseRatingRepository implements RatingRepository {
 
   @override
   Future<List<Rating>> listByChannel(String channelId) async {
-    // Leitura pública: usuários anônimos apenas não veem avaliações próprias.
-    if (client.auth.currentUser == null) return const <Rating>[];
+    // ADR-007: notas são públicas; RLS/GRANT permitem leitura anônima.
     final rows = await client
         .from('ratings')
         .select(_columns)
