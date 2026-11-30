@@ -883,5 +883,17 @@
   "deleteList": "Excluir lista",
   "@deleteList": {
     "description": "deleteList"
+  },
+  "networkData": "Rede e dados",
+  "@networkData": {
+    "description": "networkData"
+  },
+  "cinemaDark": "Cinema escuro",
+  "@cinemaDark": {
+    "description": "cinemaDark"
+  },
+  "getStarted": "Começar",
+  "@getStarted": {
+    "description": "getStarted"
   }
 }

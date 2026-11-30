@@ -78,7 +78,7 @@ void main() {
     await pumpApp(tester, location: '/onboarding');
 
     for (var i = 0; i < 3; i++) {
-      await tester.tap(find.text('Continuar'));
+      await tester.tap(find.byKey(const Key('onboarding-continue')));
       await settle(tester);
     }
     await settle(tester);

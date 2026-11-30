@@ -1422,6 +1422,24 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Excluir lista'**
   String get deleteList;
+
+  /// networkData
+  ///
+  /// In pt, this message translates to:
+  /// **'Rede e dados'**
+  String get networkData;
+
+  /// cinemaDark
+  ///
+  /// In pt, this message translates to:
+  /// **'Cinema escuro'**
+  String get cinemaDark;
+
+  /// getStarted
+  ///
+  /// In pt, this message translates to:
+  /// **'Começar'**
+  String get getStarted;
 }
 
 class _AppLocalizationsDelegate

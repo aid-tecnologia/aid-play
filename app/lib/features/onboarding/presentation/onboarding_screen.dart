@@ -29,7 +29,12 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       _finish();
       return;
     }
-    _controller.nextPage(
+    _goTo(_page + 1);
+  }
+
+  void _goTo(int index) {
+    _controller.animateToPage(
+      index,
       duration: const Duration(milliseconds: 300),
       curve: Curves.easeOut,
     );
@@ -87,8 +92,6 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
           child: Column(
             children: [
-              _HeroCollage(l10n: l10n, colors: colors),
-              const SizedBox(height: 24),
               Expanded(
                 child: PageView.builder(
                   controller: _controller,
@@ -102,6 +105,12 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                         mainAxisSize: MainAxisSize.min,
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
+                          _HeroCollage(
+                            l10n: l10n,
+                            colors: colors,
+                            index: index,
+                          ),
+                          const SizedBox(height: 20),
                           Text(
                             item.$3,
                             textAlign: TextAlign.center,
@@ -134,16 +143,26 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: List.generate(
                   pillars.length,
-                  (index) => AnimatedContainer(
-                    duration: const Duration(milliseconds: 200),
-                    margin: const EdgeInsets.symmetric(horizontal: 4),
-                    width: index == _page ? 24 : 8,
-                    height: 8,
-                    decoration: BoxDecoration(
-                      color: index == _page
-                          ? colors.primary
-                          : colors.surfaceContainerHighest,
-                      borderRadius: BorderRadius.circular(9999),
+                  (index) => Semantics(
+                    button: true,
+                    label: '${index + 1}',
+                    child: GestureDetector(
+                      key: Key('onboarding-dot-$index'),
+                      onTap: () => _goTo(index),
+                      behavior: HitTestBehavior.opaque,
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 200),
+                        margin: const EdgeInsets.symmetric(horizontal: 4),
+                        padding: const EdgeInsets.symmetric(vertical: 8),
+                        width: index == _page ? 24 : 8,
+                        height: 8,
+                        decoration: BoxDecoration(
+                          color: index == _page
+                              ? colors.primary
+                              : colors.surfaceContainerHighest,
+                          borderRadius: BorderRadius.circular(9999),
+                        ),
+                      ),
                     ),
                   ),
                 ),
@@ -165,6 +184,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   child: Material(
                     color: Colors.transparent,
                     child: InkWell(
+                      key: const Key('onboarding-continue'),
                       onTap: _next,
                       borderRadius: BorderRadius.circular(16),
                       child: Center(
@@ -172,7 +192,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Text(
-                              l10n.continueLabel,
+                              _page == pillars.length - 1
+                                  ? l10n.getStarted
+                                  : l10n.continueLabel,
                               style: Theme.of(context).textTheme.titleMedium
                                   ?.copyWith(color: colors.onPrimaryContainer),
                             ),
@@ -212,15 +234,71 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 }
 
 class _HeroCollage extends StatelessWidget {
-  const _HeroCollage({required this.l10n, required this.colors});
+  const _HeroCollage({
+    required this.l10n,
+    required this.colors,
+    required this.index,
+  });
 
   final AppLocalizations l10n;
   final ColorScheme colors;
+  final int index;
 
   @override
   Widget build(BuildContext context) {
+    // Cada slide do protótipo tem a própria composição visual.
+    final cards = switch (index) {
+      0 => [
+          (
+            Icons.sports_soccer_rounded,
+            l10n.sample1,
+            l10n.live,
+            colors.secondary
+          ),
+          (
+            Icons.movie_rounded,
+            l10n.sample2,
+            '4K UHD',
+            colors.surfaceContainerHighest
+          ),
+        ],
+      1 => [
+          (
+            Icons.bolt_rounded,
+            l10n.lowLatency,
+            l10n.chipZeroLag,
+            colors.secondary
+          ),
+          (
+            Icons.sync_rounded,
+            l10n.quickSwitch,
+            l10n.chipUltraHd,
+            colors.primaryContainer
+          ),
+        ],
+      _ => [
+          (
+            Icons.star_rounded,
+            l10n.communityReviews,
+            '4.9 / 5.0',
+            colors.tertiaryContainer
+          ),
+          (
+            Icons.cloud_sync_rounded,
+            l10n.cloudSync,
+            l10n.verified,
+            colors.secondaryContainer
+          ),
+        ],
+    };
+    final floater = switch (index) {
+      0 => (Icons.public_rounded, l10n.sample3, colors.secondary),
+      1 => (Icons.speed_rounded, l10n.bufferSize, colors.primary),
+      _ => (Icons.reviews_rounded, l10n.ratingCount, colors.tertiary),
+    };
+
     return Container(
-      height: 248,
+      height: 210,
       width: double.infinity,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20),
@@ -235,29 +313,29 @@ class _HeroCollage extends StatelessWidget {
         alignment: Alignment.center,
         children: [
           Positioned(
-            top: 36,
+            top: 24,
             left: 16,
             right: 16,
             child: _SampleCard(
-              icon: Icons.sports_soccer_rounded,
-              title: l10n.sample1,
-              badge: l10n.live,
-              badgeColor: colors.secondary,
+              icon: cards[0].$1,
+              title: cards[0].$2,
+              badge: cards[0].$3,
+              badgeColor: cards[0].$4,
             ),
           ),
           Positioned(
-            top: 104,
+            top: 88,
             left: 32,
             right: 32,
             child: _SampleCard(
-              icon: Icons.movie_rounded,
-              title: l10n.sample2,
-              badge: '4K UHD',
-              badgeColor: colors.surfaceContainerHighest,
+              icon: cards[1].$1,
+              title: cards[1].$2,
+              badge: cards[1].$3,
+              badgeColor: cards[1].$4,
             ),
           ),
           Positioned(
-            bottom: 20,
+            bottom: 10,
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               decoration: BoxDecoration(
@@ -267,10 +345,10 @@ class _HeroCollage extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.public_rounded, size: 16, color: colors.secondary),
+                  Icon(floater.$1, size: 16, color: floater.$3),
                   const SizedBox(width: 8),
                   Text(
-                    l10n.sample3,
+                    floater.$2,
                     style: Theme.of(context).textTheme.labelLarge,
                   ),
                 ],

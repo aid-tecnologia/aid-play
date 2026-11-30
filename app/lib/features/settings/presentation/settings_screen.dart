@@ -143,7 +143,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             ],
           ),
           _Section(
-            title: 'NETWORK & DATA',
+            title: l10n.networkData,
             children: [
               _Toggle(
                 icon: Icons.wifi_rounded,
@@ -165,7 +165,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               ListTile(
                 leading: Icon(Icons.dark_mode_rounded, color: colors.primary),
                 title: Text(l10n.appearanceTheme),
-                subtitle: Text('Cinema Dark'),
+                subtitle: Text(l10n.cinemaDark),
               ),
             ],
           ),

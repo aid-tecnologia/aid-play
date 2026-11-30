@@ -680,6 +680,15 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get deleteList => 'Excluir lista';
+
+  @override
+  String get networkData => 'Rede e dados';
+
+  @override
+  String get cinemaDark => 'Cinema escuro';
+
+  @override
+  String get getStarted => 'Começar';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -1357,4 +1366,13 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get deleteList => 'Excluir lista';
+
+  @override
+  String get networkData => 'Rede e dados';
+
+  @override
+  String get cinemaDark => 'Cinema escuro';
+
+  @override
+  String get getStarted => 'Começar';
 }
