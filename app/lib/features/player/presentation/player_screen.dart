@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui' as ui;
 
 import 'package:aid_play/l10n/app_localizations.dart';
 import 'package:flutter/services.dart';
@@ -188,6 +189,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
     );
     final favorites = ref.watch(favoritesStreamProvider);
     final ratingSummary = ref.watch(ratingSummaryProvider(widget.channelId));
+    final upNextRatings = ref.watch(allRatingSummariesProvider).value;
     final isFavorite =
         favorites.value?.any((item) => item.id == widget.channelId) ?? false;
 
@@ -213,7 +215,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _buildVideo(l10n),
+            _buildVideo(l10n, channelData?.name ?? ''),
             const SizedBox(height: 16),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -246,13 +248,36 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
                     .where((item) => item.id != widget.channelId)
                     .take(4)
                     .map(
-                      (item) => ListTile(
-                        leading: const Icon(Icons.live_tv_rounded),
-                        title: Text(item.name),
-                        subtitle: Text(
-                          '${countryFlag(item.country)} ${item.categories.isEmpty ? '' : item.categories.first}',
+                      (item) => Card(
+                        child: ListTile(
+                          leading: SizedBox(
+                            width: 56,
+                            height: 40,
+                            child: item.logo.isEmpty
+                                ? const Icon(Icons.live_tv_rounded)
+                                : Image.network(
+                                    item.logo,
+                                    fit: BoxFit.contain,
+                                    errorBuilder: (_, _, _) => const Icon(
+                                      Icons.live_tv_rounded,
+                                    ),
+                                  ),
+                          ),
+                          title: Row(
+                            children: [
+                              Flexible(child: Text(item.name)),
+                              if (item.active) const LiveBadge(),
+                            ],
+                          ),
+                          subtitle: Text(
+                            '${countryFlag(item.country)} ${item.categories.isEmpty ? '' : item.categories.first}'
+                            '${upNextRatings?[item.id]?.formattedAverage == null ? '' : '  ★ ${upNextRatings![item.id]!.formattedAverage}'}',
+                          ),
+                          trailing: const Icon(
+                            Icons.play_circle_outline_rounded,
+                          ),
+                          onTap: () => context.push('/player/${item.id}'),
                         ),
-                        onTap: () => context.push('/player/${item.id}'),
                       ),
                     )
                     .toList(),
@@ -266,7 +291,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
     );
   }
 
-  Widget _buildVideo(AppLocalizations l10n) {
+  Widget _buildVideo(AppLocalizations l10n, String title) {
     return AspectRatio(
       aspectRatio: 16 / 9,
       child: Stack(
@@ -274,6 +299,26 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
         children: [
           const ColoredBox(color: Colors.black),
           Positioned.fill(child: _port.buildView()),
+          // Scrim de legibilidade dos controles sobre o vídeo.
+          Positioned.fill(
+            child: IgnorePointer(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      Colors.black54,
+                      Colors.transparent,
+                      Colors.transparent,
+                      Colors.black54,
+                    ],
+                    stops: const [0, 0.25, 0.65, 1],
+                  ),
+                ),
+              ),
+            ),
+          ),
           if (_playerState.status == PlaybackStatus.error)
             _VideoError(
               message: l10n.playbackError,
@@ -311,12 +356,8 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
           Positioned(
             top: 12,
             left: 12,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-              decoration: BoxDecoration(
-                color: Colors.redAccent,
-                borderRadius: BorderRadius.circular(9999),
-              ),
+            child: _GlassPill(
+              color: Colors.redAccent.withValues(alpha: 0.85),
               child: Text(
                 l10n.liveNow,
                 style: const TextStyle(
@@ -330,18 +371,45 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
           Positioned(
             top: 12,
             right: 12,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-              decoration: BoxDecoration(
-                color: Colors.black54,
-                borderRadius: BorderRadius.circular(9999),
-              ),
+            child: _GlassPill(
               child: Text(
                 'HD 1080p • ${l10n.source} ${_sourceIndex + 1}',
                 style: const TextStyle(color: Colors.white, fontSize: 11),
               ),
             ),
           ),
+          if (title.isNotEmpty)
+            Positioned(
+              bottom: 12,
+              left: 12,
+              right: 64,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    l10n.onAirNow.toUpperCase(),
+                    style: const TextStyle(
+                      color: Colors.white70,
+                      fontSize: 10,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 1,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ],
+              ),
+            ),
           Positioned(
             bottom: 12,
             right: 12,
@@ -650,6 +718,29 @@ class _VideoError extends StatelessWidget {
             const SizedBox(height: 16),
             FilledButton(onPressed: onRetry, child: Text(label)),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Pílula translúcida com blur, como no protótipo do player.
+class _GlassPill extends StatelessWidget {
+  const _GlassPill({required this.child, this.color});
+
+  final Widget child;
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(9999),
+      child: BackdropFilter(
+        filter: ui.ImageFilter.blur(sigmaX: 8, sigmaY: 8),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+          color: color ?? Colors.black45,
+          child: child,
         ),
       ),
     );
