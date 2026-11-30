@@ -17,8 +17,9 @@ void main() {
     final source = File(
       'lib/features/catalog/data/catalog_local_source.dart',
     ).readAsStringSync();
-    expect(source, contains("lower(s.name) LIKE '%geo-block%'"));
-    expect(source, contains("lower(s.name) LIKE '%geoblock%'"));
+    expect(source, contains("lower(s.name) NOT LIKE '%geo-block%'"));
+    expect(source, contains("lower(s.name) NOT LIKE '%geoblock%'"));
+    expect(source, contains('h.reason IS NULL'));
     expect(source, contains("StringBuffer('active = 1 AND ')"));
   });
 
@@ -29,6 +30,7 @@ void main() {
     expect(local, contains('CREATE TABLE stream_health'));
     expect(local, contains('batch.execute(_recomputeActive)'));
     expect(local, contains('if (oldVersion < 5)'));
+    expect(local, contains('if (oldVersion < 6)'));
 
     final remote = File(
       'lib/features/catalog/data/catalog_remote_source.dart',

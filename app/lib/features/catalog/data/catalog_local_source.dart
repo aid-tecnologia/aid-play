@@ -44,19 +44,18 @@ class SqliteCatalogSource implements CatalogLocalSource {
 
   final Database _db;
 
-  /// Só permanece ativo o canal sem nenhuma fonte com falha conhecida.
-  /// Um canal com fonte boa e outra morta também é desativado: a cura é feita
-  /// no importador, que remove a fonte morta na próxima geração do catálogo.
+  /// Um canal permanece ativo quando tem pelo menos uma fonte sem falha
+  /// conhecida e sem geobloqueio. Fontes mortas convivem com as boas até que
+  /// o importador as remova na próxima geração do catálogo.
   static const _recomputeActive = '''
     UPDATE channels SET active = CASE
       WHEN deprecated = 0
-        AND EXISTS (SELECT 1 FROM streams s WHERE s.channel_id = channels.id)
-        AND NOT EXISTS (
+        AND EXISTS (
           SELECT 1 FROM streams s LEFT JOIN stream_health h ON h.url = s.url
           WHERE s.channel_id = channels.id
-            AND (h.reason IS NOT NULL
-              OR lower(s.name) LIKE '%geo-block%'
-              OR lower(s.name) LIKE '%geoblock%')
+            AND h.reason IS NULL
+            AND lower(s.name) NOT LIKE '%geo-block%'
+            AND lower(s.name) NOT LIKE '%geoblock%'
         )
       THEN 1 ELSE 0 END
   ''';
@@ -65,7 +64,7 @@ class SqliteCatalogSource implements CatalogLocalSource {
     final directory = await getApplicationDocumentsDirectory();
     final db = await openDatabase(
       p.join(directory.path, 'aid_play_catalog.db'),
-      version: 5,
+      version: 6,
       onCreate: (database, _) async {
         await _createSchema(database);
       },
@@ -112,6 +111,10 @@ class SqliteCatalogSource implements CatalogLocalSource {
           await database.execute(
             "DELETE FROM meta WHERE key = 'manifest_version'",
           );
+          await database.execute(_recomputeActive);
+        }
+        if (oldVersion < 6) {
+          // Regra ajustada: basta uma fonte funcionando para o canal aparecer.
           await database.execute(_recomputeActive);
         }
       },
