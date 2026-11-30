@@ -17,22 +17,31 @@ void main() {
     final source = File(
       'lib/features/catalog/data/catalog_local_source.dart',
     ).readAsStringSync();
-    expect(source, contains("lower(name) NOT LIKE '%geo-block%'"));
-    expect(source, contains("lower(name) NOT LIKE '%geoblock%'"));
+    expect(source, contains("lower(s.name) LIKE '%geo-block%'"));
+    expect(source, contains("lower(s.name) LIKE '%geoblock%'"));
     expect(source, contains("StringBuffer('active = 1 AND ')"));
   });
 
-  test('lista curada de fontes mortas é aplicada no app e no importador', () {
-    final source = File(
+  test('saúde das fontes vem do relatório remoto e controla o active', () {
+    final local = File(
       'lib/features/catalog/data/catalog_local_source.dart',
     ).readAsStringSync();
-    expect(source, contains("rootBundle.loadString('assets/blocked_streams.json')"));
-    expect(source, contains('if (oldVersion < 4)'));
-    expect(source, contains('blockedUrls.contains(stream.url)'));
+    expect(local, contains('CREATE TABLE stream_health'));
+    expect(local, contains('batch.execute(_recomputeActive)'));
+    expect(local, contains('if (oldVersion < 5)'));
 
-    final pubspec = File('pubspec.yaml').readAsStringSync();
-    expect(pubspec, contains('- assets/blocked_streams.json'));
-    expect(File('assets/blocked_streams.json').existsSync(), isTrue);
+    final remote = File(
+      'lib/features/catalog/data/catalog_remote_source.dart',
+    ).readAsStringSync();
+    expect(remote, contains('fetchInvalidStreams'));
+    expect(remote, contains('invalid-streams.json'));
+
+    final repository = File(
+      'lib/features/catalog/data/catalog_repository_impl.dart',
+    ).readAsStringSync();
+    expect(repository, contains('local.updateStreamHealth'));
+
+    expect(File('../catalog/reports/invalid-streams.json').existsSync(), isTrue);
     expect(File('../catalog/curation/blocked-streams.json').existsSync(), isTrue);
   });
 

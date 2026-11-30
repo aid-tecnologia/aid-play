@@ -13,6 +13,9 @@ abstract interface class CatalogRemoteSource {
   Future<List<dynamic>> fetchChunk(CatalogChunk chunk);
 
   Future<Map<String, String>> fetchAliases(String checksum);
+
+  /// Retrato de saúde das fontes (URL → motivo da falha), publicado pelo job diário.
+  Future<Map<String, String>> fetchInvalidStreams();
 }
 
 class CatalogChecksumException implements Exception {
@@ -37,6 +40,8 @@ class HttpCatalogRemoteSource implements CatalogRemoteSource {
 
   static const defaultBaseUrl =
       'https://raw.githubusercontent.com/aid-tecnologia/aid-play/main/catalog/generated';
+  static const reportsBaseUrl =
+      'https://raw.githubusercontent.com/aid-tecnologia/aid-play/main/catalog/reports';
 
   final Dio _dio;
   final String baseUrl;
@@ -59,6 +64,20 @@ class HttpCatalogRemoteSource implements CatalogRemoteSource {
       throw FormatException('Chunk não é uma lista: ${chunk.path}');
     }
     return decoded;
+  }
+
+  @override
+  Future<Map<String, String>> fetchInvalidStreams() async {
+    final response = await _dio.get<String>(
+      '$reportsBaseUrl/invalid-streams.json',
+      options: Options(responseType: ResponseType.plain),
+    );
+    final decoded = jsonDecode(response.data!) as List<dynamic>;
+    return {
+      for (final item in decoded)
+        if (item is Map<String, dynamic> && item['url'] is String)
+          item['url'] as String: (item['reason'] as String?) ?? '',
+    };
   }
 
   @override

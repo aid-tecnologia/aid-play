@@ -26,7 +26,7 @@ cd catalog/importer
 python3 -m unittest discover -s tests -v
 ```
 
-Os testes cobrem: validação de registros, bloqueio por DMCA/NSFW, rejeição de fontes `[Geo-blocked]` (ADR-008), descarte de URLs com falha permanente no relatório de saúde e da lista curada `curation/blocked-streams.json`, aliases, deduplicação de streams, desambiguação de ids repetidos, geração de manifest/chunks, determinismo da versão e checksums.
+Os testes cobrem: validação de registros, bloqueio por DMCA/NSFW, rejeição de fontes `[Geo-blocked]` (ADR-008), descarte de URLs com falha no relatório de saúde e da lista curada `curation/blocked-streams.json`, aliases, deduplicação de streams, desambiguação de ids repetidos, geração de manifest/chunks, determinismo da versão e checksums.
 
 ## Módulos
 

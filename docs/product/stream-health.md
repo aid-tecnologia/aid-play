@@ -49,7 +49,14 @@ O job `.github/workflows/stream-health.yml` roda diariamente (05:23 UTC) e tamb�
 
 **O monitoramento nunca reescreve chunks nem o manifest** — isso evita churn de versão/checksum. Desde 30/11/2026, porém, o importador normal consome `catalog/reports/invalid-streams.json` (padrão em `--invalid-streams`) e **descarta apenas falhas permanentes** (`http_error`, `invalid_playlist`); `timeout` e `network_error` são mantidos por poderem ser transitórios. Canais que ficam sem nenhuma fonte após o filtro são marcados como inativos na regeneração seguinte (workflow `catalog.yml`). O app também desativa localmente canais sem fonte reproduzível (migração v3 do SQLite).
 
-Além das falhas detectadas por amostragem, existe a lista curada `catalog/curation/blocked-streams.json` para URLs confirmadas como mortas ou restritas fora da amostra (ex.: fontes de `RedeGlobo.br` com HTTP 403 e de `SporTV2.br`). Ela é consumida pelo importador (`--blocked-streams`) e embarcada no app como `assets/blocked_streams.json`; a migração v4 do SQLite remove essas URLs e desativa os canais afetados imediatamente, sem esperar a próxima geração. Mantenha os dois arquivos JSON sincronizados.
+Em 30/11/2026 foi executada uma auditoria completa (16.973 URLs, curl paralelo, timeout 8 s): **11.222 OK e 5.751 falhas** (2.979 `http_error`, 1.504 `timeout`, 1.112 `network_error`, 156 `invalid_playlist`). O relatório `invalid-streams.json` publicado passou a conter esse retrato completo, mais a lista curada `catalog/curation/blocked-streams.json` (consumida pelo importador via `--blocked-streams`).
+
+O app busca `catalog/reports/invalid-streams.json` em **cada sincronização**, grava o resultado na tabela `stream_health` (migração v5) e recalcula `active`: **só aparece nas listagens o canal cujas fontes não têm nenhuma falha conhecida**. Consequências:
+- se uma fonte falha, o canal é oculto; se o importador remover essa fonte na próxima geração, o canal volta com as demais;
+- se uma URL voltar a funcionar e sair do relatório, o canal reaparece automaticamente na sincronização seguinte;
+- canais novos entram quando a versão do manifest muda (workflow diário).
+
+A auditoria é um retrato: `timeout`/`network_error` podem ser transitórios e saem do relatório na próxima execução do job de saúde.
 
 ## Formato dos relatórios
 

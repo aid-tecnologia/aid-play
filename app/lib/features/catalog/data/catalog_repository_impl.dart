@@ -36,6 +36,13 @@ class CatalogRepositoryImpl implements CatalogRepository {
       // Sem rede: mantém o catálogo já persistido e segue em modo offline.
       return null;
     }
+    // O relatório de saúde muda mais vezes que o catálogo; buscar sempre mantém
+    // a visibilidade dos canais sincronizada com a curadoria mais recente.
+    try {
+      await local.updateStreamHealth(await remote.fetchInvalidStreams());
+    } catch (_) {
+      // Sem relatório, mantém o último retrato de saúde conhecido.
+    }
     final cached = await local.manifestVersion();
     if (!force && cached == manifest.version) return manifest;
 

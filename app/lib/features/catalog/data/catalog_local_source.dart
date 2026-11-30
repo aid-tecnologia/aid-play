@@ -1,6 +1,3 @@
-import 'dart:convert';
-
-import 'package:flutter/services.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:sqflite/sqflite.dart';
@@ -14,6 +11,9 @@ abstract interface class CatalogLocalSource {
     required List<CatalogStream> streams,
     required Map<String, String> aliases,
   });
+
+  /// Atualiza o retrato de saúde das fontes e recalcula canais ativos.
+  Future<void> updateStreamHealth(Map<String, String> failures);
 
   Future<CatalogPage> query(CatalogQuery query);
 
@@ -40,37 +40,32 @@ extension _Encode on List<String> {
 }
 
 class SqliteCatalogSource implements CatalogLocalSource {
-  SqliteCatalogSource(this._db, {this.blockedUrls = const {}});
+  SqliteCatalogSource(this._db);
 
   final Database _db;
 
-  /// URLs curadas como mortas (sincronizadas com catalog/curation/).
-  final Set<String> blockedUrls;
-
-  static Future<Set<String>> _loadBlockedUrls() async {
-    try {
-      final raw = await rootBundle.loadString('assets/blocked_streams.json');
-      final decoded = jsonDecode(raw) as List<dynamic>;
-      return decoded.map((item) => item.toString()).toSet();
-    } catch (_) {
-      return const <String>{};
-    }
-  }
-
-  static const _deactivateWithoutPlayableStreams = '''
-    UPDATE channels SET active = 0 WHERE id NOT IN (
-      SELECT DISTINCT channel_id FROM streams
-      WHERE lower(name) NOT LIKE '%geo-block%'
-        AND lower(name) NOT LIKE '%geoblock%'
-    )
+  /// Só permanece ativo o canal sem nenhuma fonte com falha conhecida.
+  /// Um canal com fonte boa e outra morta também é desativado: a cura é feita
+  /// no importador, que remove a fonte morta na próxima geração do catálogo.
+  static const _recomputeActive = '''
+    UPDATE channels SET active = CASE
+      WHEN deprecated = 0
+        AND EXISTS (SELECT 1 FROM streams s WHERE s.channel_id = channels.id)
+        AND NOT EXISTS (
+          SELECT 1 FROM streams s LEFT JOIN stream_health h ON h.url = s.url
+          WHERE s.channel_id = channels.id
+            AND (h.reason IS NOT NULL
+              OR lower(s.name) LIKE '%geo-block%'
+              OR lower(s.name) LIKE '%geoblock%')
+        )
+      THEN 1 ELSE 0 END
   ''';
 
   static Future<SqliteCatalogSource> create() async {
     final directory = await getApplicationDocumentsDirectory();
-    final blocked = await _loadBlockedUrls();
     final db = await openDatabase(
       p.join(directory.path, 'aid_play_catalog.db'),
-      version: 4,
+      version: 5,
       onCreate: (database, _) async {
         await _createSchema(database);
       },
@@ -105,26 +100,23 @@ class SqliteCatalogSource implements CatalogLocalSource {
             "DELETE FROM meta WHERE key = 'manifest_version'",
           );
         }
-        if (oldVersion < 3) {
-          // Canais cujas únicas fontes têm geobloqueio apareciam como
-          // "AO VIVO" mas nunca reproduziam (ADR-008).
-          await database.execute(_deactivateWithoutPlayableStreams);
-        }
-        if (oldVersion < 4) {
-          // Remove imediatamente as URLs curadas como mortas e desativa os
-          // canais que ficaram sem fonte — sem esperar a próxima geração.
-          for (final url in blocked) {
-            await database.delete(
-              'streams',
-              where: 'url = ?',
-              whereArgs: [url],
-            );
-          }
-          await database.execute(_deactivateWithoutPlayableStreams);
+        if (oldVersion < 5) {
+          // Saúde das fontes passa a vir do relatório remoto, atualizado pelo
+          // job diário. Recalcula os ativos assim que o sync buscar o relatório.
+          await database.execute('''
+            CREATE TABLE IF NOT EXISTS stream_health (
+              url TEXT PRIMARY KEY,
+              reason TEXT NOT NULL
+            )
+          ''');
+          await database.execute(
+            "DELETE FROM meta WHERE key = 'manifest_version'",
+          );
+          await database.execute(_recomputeActive);
         }
       },
     );
-    return SqliteCatalogSource(db, blockedUrls: blocked);
+    return SqliteCatalogSource(db);
   }
 
   static Future<void> _createSchema(Database database) async {
@@ -166,6 +158,12 @@ class SqliteCatalogSource implements CatalogLocalSource {
     await database.execute(
       'CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)',
     );
+    await database.execute('''
+      CREATE TABLE stream_health (
+        url TEXT PRIMARY KEY,
+        reason TEXT NOT NULL
+      )
+    ''');
   }
 
   @override
@@ -195,7 +193,6 @@ class SqliteCatalogSource implements CatalogLocalSource {
       }, conflictAlgorithm: ConflictAlgorithm.replace);
     }
     for (final stream in streams) {
-      if (blockedUrls.contains(stream.url)) continue;
       batch.insert('streams', {
         'id': stream.id,
         'channel_id': stream.channelId,
@@ -204,13 +201,27 @@ class SqliteCatalogSource implements CatalogLocalSource {
         'format': stream.format,
       }, conflictAlgorithm: ConflictAlgorithm.replace);
     }
-    batch.execute(_deactivateWithoutPlayableStreams);
+    batch.execute(_recomputeActive);
     for (final entry in aliases.entries) {
       batch.insert('aliases', {
         'old_id': entry.key,
         'canonical_id': entry.value,
       }, conflictAlgorithm: ConflictAlgorithm.replace);
     }
+    await batch.commit(noResult: true);
+  }
+
+  @override
+  Future<void> updateStreamHealth(Map<String, String> failures) async {
+    final batch = _db.batch();
+    batch.delete('stream_health');
+    for (final entry in failures.entries) {
+      batch.insert('stream_health', {
+        'url': entry.key,
+        'reason': entry.value,
+      });
+    }
+    batch.execute(_recomputeActive);
     await batch.commit(noResult: true);
   }
 
@@ -361,6 +372,7 @@ class SqliteCatalogSource implements CatalogLocalSource {
     await _db.delete('streams');
     await _db.delete('aliases');
     await _db.delete('meta');
+    await _db.delete('stream_health');
   }
 
   Future<String?> _value(String key) async {

@@ -82,12 +82,17 @@ class FakeRemote implements CatalogRemoteSource {
   Future<Map<String, String>> fetchAliases(String checksum) async => const {
     'Old.br': 'Globo.br',
   };
+
+  @override
+  Future<Map<String, String>> fetchInvalidStreams() async => const {};
 }
 
 class FakeLocal implements CatalogLocalSource {
   List<CatalogChannel> channels = [];
   List<CatalogStream> streams = [];
   Map<String, String> aliases = {};
+  Map<String, String> streamHealth = {};
+  int healthUpdates = 0;
   String? version;
   DateTime? syncedAt;
 
@@ -100,6 +105,12 @@ class FakeLocal implements CatalogLocalSource {
     this.channels = channels;
     this.streams = streams;
     this.aliases = aliases;
+  }
+
+  @override
+  Future<void> updateStreamHealth(Map<String, String> failures) async {
+    streamHealth = failures;
+    healthUpdates++;
   }
 
   @override

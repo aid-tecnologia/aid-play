@@ -52,9 +52,11 @@ continua gerando o relatório sem alterar chunks; o efeito aparece na próxima
 regeneração do catálogo, e o app já aplica regra equivalente localmente (migração
 v3) aos chunks publicados antes da mudança.
 
-**Atualização 3 (30/11/2026) — lista curada:** URLs confirmadas como mortas
-fora da amostra do monitoramento (ex.: `RedeGlobo.br`/`SporTV2.br`, HTTP 403) vão
-para `catalog/curation/blocked-streams.json`, consumida pelo importador via
-`--blocked-streams`. O mesmo JSON é embarcado no app (`assets/blocked_streams.json`)
-e a migração v4 remove as URLs e desativa os canais no aparelho na primeira
-abertura após a atualização. Os dois arquivos precisam ser mantidos sincronizados.
+**Atualização 3 (30/11/2026) — saúde das fontes no app:** uma auditoria completa
+(16.973 URLs) encontrou 5.751 falhas e substituiu o relatório amostrado. O app
+agora busca `catalog/reports/invalid-streams.json` em cada sync, persiste as
+falhas na tabela `stream_health` (migração v5) e só mantém `active = 1` nos canais
+cujas fontes não têm falha conhecida. URL que volta a funcionar sai do relatório
+e o canal reaparece sem intervenção; canais novos entram com a nova versão do
+manifest. A lista curada `catalog/curation/blocked-streams.json` continua
+sendo usada pelo importador (`--blocked-streams`) e mesclada ao relatório.
