@@ -21,7 +21,7 @@ Data: 29–30/11/2026. Ambiente: Flutter 3.50.1, dispositivo físico M8 4G (Andr
 | 2 | Home: destaques, categorias, países, populares, mais bem avaliados (RPC) | ✅ |
 | 3 | Explorar: busca "Globo" (14 canais), filtros, ordenação | ✅ |
 | 4 | Detalhes do canal: logo, metadados, streams, avaliações, comentários, similares, adicionar à lista | ✅ |
-| 5 | Player: stream HLS real no emulador, erro amigável no M8 4G (limitação de codec), tela cheia e rotação | ✅ |
+| 5 | Player: stream HLS real no emulador e no M8 4G (fallback de decodificador), tela cheia e rotação | ✅ |
 | 6 | Favoritos: adicionar, persistir após reinício, remover | ✅ |
 | 7 | Histórico: registrar, "continuar assistindo", agrupar por data, limpar | ✅ |
 | 8 | Perfil: nome/e-mail do usuário logado, contadores reais, atalhos | ✅ |
@@ -59,13 +59,17 @@ Data: 29–30/11/2026. Ambiente: Flutter 3.50.1, dispositivo físico M8 4G (Andr
 | 9 | **Verificação de e-mail ignorava o OTP e não atualizava a sessão** | `refreshSession()` adicionado à porta e chamado no botão "Verificar" |
 | 10 | **`_syncNow` sem try/catch** e botão sempre ativo | Try/catch, snackbar de falha e estado `_syncing` |
 | 11 | **GRANT SELECT faltando em `playlists`** para listas públicas | Concedido e registrado na migration 0002 |
+| 12 | **Player falhava no M8 4G (API 29)**: `OMX.MTK.VIDEO.DECODER.AVC` dava `start failed` e o ExoPlayer não tentava o codec de software | Fork local mínimo do `video_player_android` com `setEnableDecoderFallback(true)`; validado no aparelho com `+MaisUm.br` |
+| 13 | **ESPN.br falhava com `Source error`**: fontes HLS são HTTP e o Android bloqueia cleartext por padrão | `network_security_config.xml` com `cleartextTrafficPermitted="true"`; validado no aparelho |
+| 14 | **ESPN.br tinha só uma fonte (a fora do ar)**: o catálogo repete `ESPN.br@SD` em duas URLs e o SQLite usava `id` como `PRIMARY KEY`, descartando uma | Chave composta `(channel_id, id, url)` + migração v2 com re-sync; importador desambigua ids repetidos. Aparelho passou a exibir 2 fontes e reproduziu a fonte 1080p |
 
 ## 5. Pendências / lacunas conhecidas (não bloqueiam a publicação)
 
 - **Verificação de e-mail por código**: o app usa link de confirmação do Supabase; as caixas de OTP do protótipo ainda não validam os 6 dígitos. O botão agora atualiza a sessão, o que cobre o fluxo real.
 - **Fidelidade visual**: podem ser refinados hero de categoria, glassmorphism do player, sentiment do modal de avaliação, "Assistidos recentemente" na home e acabamento das telas de autenticação (OAuth e ajuda são decorativos). Ver `docs/product/ui-fidelity.md`.
 - **Mensagens de erro cruas** (`'$error'`) em alguns estados de erro: mapear para `l10n.errorGeneric`.
-- **ADR-005**: terceiro dispositivo/API level e fallback com duas fontes reais pendentes.
+- **ADR-005**: terceiro dispositivo/API level pendente. Fallback real parcial: no ESPN.br as duas fontes apareceram e a troca manual foi validada, mas a Fonte 2 está fora do ar (`SocketTimeoutException`), então falta validar a troca automática entre **duas fontes válidas**. Quando a Fonte 2 falha, o app não volta sozinho para a Fonte 1 (o fallback só avança).
+- **Desempenho no M8 4G (API 29)**: decodificador H.264 de hardware inutilizável; reprodução por software com engasgos (~18 fps no ESPN 1080p, ~13 fps no +MaisUm 720p, contra ~58 fps da UI sem vídeo), sem buffering/underrun — gargalo é CPU, não rede. ESPN.br Fonte 1 tem apenas uma variante (1080p/~3 Mbps). Medidas e opções de mitigação em `docs/product/device-matrix.md` e `docs/product/player-validation.md`.
 - **Dados de teste**: usuários `mailinator.com` e `aidplay_teste2` com `role='admin'` devem ser limpos/revertidos antes da produção.
 - **Migration 0003**: `GRANT SELECT ON playlists` confirmado aplicado; a UNIQUE em `watch_history` foi disponibilizada em `supabase/migrations/0003_history_unique.sql`.
 

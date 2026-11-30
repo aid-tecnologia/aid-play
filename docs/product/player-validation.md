@@ -35,21 +35,39 @@ Relatório de aceite do ADR-005 — atualizado em 29/11/2026.
 
 ### Dispositivo físico M8 4G (Android 10 / API 29, ARM 32-bit)
 
-- O ExoPlayer recebeu o manifest e tentou decodificar H.264 1280×720, mas o codec do aparelho falhou:
+- O ExoPlayer recebeu o manifest, mas o decodificador de hardware falhou:
 
 ```
-MediaCodecVideoRenderer error, index=0, format video/avc 1280x720
-Caused by: java.lang.IllegalArgumentException: start failed
+MediaCodecRenderer: Failed to initialize decoder: OMX.MTK.VIDEO.DECODER.AVC
+java.lang.IllegalArgumentException: start failed
 ```
 
-- O app exibiu corretamente o **estado de erro amigável** com "Tentar novamente" — captura anexada. Trata-se de limitação de hardware deste aparelho, não da lógica do player.
+- O `video_player_android` 2.13.0 não habilita fallback de decodificador, então a falha do hardware encerrava a reprodução com "Não foi possível reproduzir esta transmissão".
+- **Correção (30/11/2026):** fork local mínimo do plugin com `DefaultRenderersFactory(context).setEnableDecoderFallback(true)` nas fábricas de player (ver ADR-005 e `app/plugins/video_player_android/README.patch.md`). O hardware continua preferido; o codec de software (`media.swcodec`) entra como fallback.
+- **Validação no aparelho:** canal `+MaisUm.br` (HLS 720p) reproduziu com sucesso após a correção — primeiro frame, botão de pause e continuidade da transmissão confirmados por captura. O log ainda registra a tentativa falha do decodificador MTK, seguida de `Codec2Client: Available Codec2 services: "software"`; isso é esperado e não gera mais erro na UI.
+- Canais marcados como `[Geo-blocked]` no catálogo (ex.: `101tvCadiz.es`) continuam falhando por **origem** (`Source error`) — comportamento correto de fallback de fontes, sem relação com o codec.
+- `ESPN.br` (30/11/2026): exigiu duas correções além do codec — permitir cleartext HTTP (`network_security_config.xml`) e preservar fontes com `id` repetido no catálogo (chave composta no SQLite + desambiguação no importador). Após as correções, o aparelho exibiu **Fonte 1 e Fonte 2** e reproduziu a transmissão ao vivo (1080p) sem erros de origem.
+
+## Limitações conhecidas de desempenho (M8 4G)
+
+| Item | Situação |
+|---|---|
+| Decodificador de hardware | `OMX.MTK.VIDEO.DECODER.AVC` falha no `start()` em qualquer resolução; o aparelho só reproduz via codec de software |
+| Fluidez | superfície de vídeo ~18 fps no ESPN.br (1080p) e ~13 fps no +MaisUm.br (720p), contra ~58 fps da UI sem vídeo |
+| Causa | decodificação/renderização por software em ARM 32-bit; **sem** eventos de buffering/underrun no log (não é rede) |
+| Variantes do ESPN.br Fonte 1 | uma única (1080p, ~3 Mbps) — não há rendição menor para o track selector |
+| Mitigação testada sem sucesso | `AsynchronousMediaCodecAdapter.Factory` (package-private/API incompatível com Media3 1.9.2); instrumentação removida |
+| Mitigação disponível | preferir fontes de menor resolução quando existirem no catálogo (ex.: ESPN.us 432p, ESPN.nl 360p). Canais com uma única fonte HD não têm solução por configuração |
+| Fontes ESPN.br | Fonte 1 toca; Fonte 2 (`190.83.2.182:8090`) expira em 8 s; troca manual entre fontes funciona, fallback automático "para trás" não |
+
+> O app garante reprodução sem erro de fonte neste aparelho, **não** taxa de quadros estável. Ver também `docs/product/device-matrix.md`.
 
 ## Critérios ADR-005
 
 | Critério | Situação |
 |---|---|
 | Primeiro frame ≤ 5 s em conexão boa | ⚠️ reprodução confirmada no emulador; medição exata do tempo ainda não instrumentada |
-| Reprodução em ≥ 3 dispositivos/API levels | ⚠️ 2 dispositivos validados (API 29 com falha de codec, API 32 com sucesso); falta um terceiro |
+| Reprodução em ≥ 3 dispositivos/API levels | ⚠️ 2 dispositivos validados (API 29 com fallback de software, API 32 com hardware); falta um terceiro |
 | Rotação automática e restauração | ✅ validada no emulador |
 | Fallback em 8 s ou erro de fonte | ✅ validado com porta falsa; stream real com 2 fontes ainda pendente |
 

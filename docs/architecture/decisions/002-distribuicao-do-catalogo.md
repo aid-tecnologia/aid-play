@@ -30,3 +30,16 @@ O IPTV-org contém milhares de canais e streams. Baixar tudo no app é caro em b
 - **JSON único:** simples, mas carrega milhares de registros e não é paginável.
 - **API própria/Spring Boot:** custo e infraestrutura permanentes, contrários ao MVP.
 - **Supabase como catálogo:** mistura catálogo com dados comunitários, contrariando a diretriz de separação.
+
+## Atualização (30/11/2026) — identidade das fontes
+
+O IPTV-org usa o mesmo `id` para fontes diferentes de um canal (ex.:
+`ESPN.br@SD` em duas URLs). Com `id` como `PRIMARY KEY` no SQLite, a segunda
+fonte sobrescrevia a primeira e o player ficava sem alternativa — no ESPN,
+sobrevivia exatamente a URL fora do ar.
+
+Decisão: o importador desambigua ids repetidos com um sufixo curto do hash da
+URL, e o banco do app passa a usar chave composta `(channel_id, id, url)`
+(migração v2, que também invalida `manifest_version` para forçar re-sync e
+recuperar as fontes perdidas). Testes: `test_importer.py` e
+`app/test/features/catalog/catalog_stream_identity_test.dart`.

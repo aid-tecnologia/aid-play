@@ -24,3 +24,30 @@ A reprodução é o coração do produto. O plano citava `video_player / ExoPlay
 
 - **Media3/ExoPlayer direto via plugin:** mais controle, mas mais integração e manutenção no início.
 - **Player webview:** maior risco de compatibilidade e segurança.
+
+## Atualização (30/11/2026) — fallback de decodificador
+
+O `video_player_android` 2.13.0 constrói o ExoPlayer com o `DefaultRenderersFactory`
+padrão, que **não tenta decodificadores alternativos** quando o preferido falha.
+Em chipsets MediaTek (M8 4G, API 29), `OMX.MTK.VIDEO.DECODER.AVC` falha no
+`MediaCodec.start()` e a reprodução termina em erro, embora o serviço de codec de
+software (`media.swcodec`) esteja disponível.
+
+Decisão: manter um fork local mínimo do plugin em
+`app/plugins/video_player_android`, alterando apenas as duas fábricas de player
+para `DefaultRenderersFactory(context).setEnableDecoderFallback(true)`. O
+decodificador de hardware continua preferido; o de software é usado somente como
+fallback. O fork é declarado via `dependency_overrides` no `pubspec.yaml` e
+protegido por teste estático em `app/test/features/player/`. Ao atualizar o
+plugin, o patch deve ser reaplicado (instruções no `README.patch.md` do fork).
+
+**Alternativa descartada:** reescrever o adapter com um plugin Media3 próprio —
+mais controle, porém muito mais código e risco para ganhar o mesmo comportamento.
+
+**Limitação residual:** em aparelhos sem decodificador H.264 de hardware
+funcional, a reprodução por software não mantém taxa de quadros estável
+(~18 fps no ESPN 1080p no M8 4G). Isso não é erro de fonte nem de rede — ver
+medições em `docs/product/device-matrix.md`. O critério de aceite "primeiro
+frame ≤ 5 s" continua válido, mas "reprodução fluída" só é garantida em
+dispositivos com codec de hardware; quando o catálogo oferece renderizações
+menores, elas devem ser preferidas nesses aparelhos.

@@ -33,6 +33,7 @@ Tabelas com RLS habilitada: `profiles`, `favorites`, `ratings`, `comments`, `wat
 - Sem rede, a consulta local continua funcionando (teste automatizado).
 - Erros de reprodução são traduzidos para mensagem amigável; detalhe técnico fica em texto secundário.
 - Nenhuma WebView é usada para reproduzir conteúdo de terceiros.
+- **Cleartext HTTP é permitido** (`network_security_config.xml`) porque ~21% das fontes HLS do IPTV-org usam `http://` (muitas em IP direto). Sem isso o ExoPlayer bloqueia as fontes com `CleartextNotPermittedException` (ex.: ESPN.br). Supabase, catálogo e telemetria continuam exclusivamente em HTTPS.
 
 ## Pendências
 
