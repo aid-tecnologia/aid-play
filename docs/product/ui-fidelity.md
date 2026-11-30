@@ -2,6 +2,8 @@
 
 Todas as telas do AID Play devem ser conferidas contra o protótipo correspondente em `specs/` **antes** de serem consideradas concluídas. Este documento é a fonte de verdade do processo; ele complementa as matrizes de validação do `implementation-plan.md`.
 
+> **Nota (30/11/2026):** os status "✅ fiel" abaixo significam fidelidade **estrutural e funcional**, não paridade visual. A auditoria em `docs/product/pixel-perfect-audit.md` concluiu que **0 de 18 entradas são pixel-perfect** (8 estruturalmente fiéis, 10 parciais).
+
 ## Regras obrigatórias
 
 1. **Tokens, nunca hex isolado:** usar `AppColors`/`AppTheme`; paleta canônica definida em ADR-009.
