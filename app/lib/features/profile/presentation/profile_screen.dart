@@ -1,7 +1,10 @@
 import 'package:aid_play/core/preferences/preferences_providers.dart';
 import 'package:aid_play/features/auth/data/auth_providers.dart';
+import 'package:aid_play/features/comments/data/comment_providers.dart';
+import 'package:aid_play/features/comments/domain/comment.dart';
 import 'package:aid_play/features/favorites/data/favorites_providers.dart';
 import 'package:aid_play/features/history/data/history_providers.dart';
+import 'package:aid_play/features/ratings/data/rating_providers.dart';
 import 'package:aid_play/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -25,6 +28,9 @@ class ProfileScreen extends ConsumerWidget {
     final favoriteCount = favorites.value?.length ?? 0;
     final historyCount = history.value?.length ?? 0;
     final lowLatency = preferences.value?.getBool(_lowLatencyKey) ?? true;
+    final myRatings = ref.watch(myRatingsProvider).value ?? const <Rating>[];
+    final myComments = ref.watch(myCommentsProvider).value ?? const <Comment>[];
+    final ownReview = myComments.firstOrNull;
 
     return Scaffold(
       appBar: AppBar(
@@ -114,9 +120,9 @@ class ProfileScreen extends ConsumerWidget {
               children: [
                 _Stat(label: l10n.favoritesCountLabel, value: '$favoriteCount'),
                 const SizedBox(width: 8),
-                _Stat(label: l10n.rated, value: '0'),
+                _Stat(label: l10n.rated, value: '${myRatings.length}'),
                 const SizedBox(width: 8),
-                _Stat(label: l10n.reviews, value: '0'),
+                _Stat(label: l10n.reviews, value: '${myComments.length}'),
               ],
             ),
           ),
@@ -134,8 +140,12 @@ class ProfileScreen extends ConsumerWidget {
             child: _InfoCard(
               icon: Icons.star_border_rounded,
               title: l10n.rated,
-              subtitle: l10n.ratingSoon,
-              onTap: () => context.go('/settings'),
+              subtitle: ownReview?.content ?? l10n.ratingSoon,
+              onTap: ownReview == null
+                  ? () => context.go('/settings')
+                  : () => context.go(
+                      '/channel/${ownReview.channelId}/reviews',
+                    ),
             ),
           ),
           const SizedBox(height: 24),

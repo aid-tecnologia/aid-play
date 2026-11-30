@@ -21,6 +21,9 @@ abstract interface class AuthRepository {
   /// O e-mail é opcional porque normalmente já existe uma sessão recém-criada.
   Future<void> resendVerification({String? email});
 
+  /// Verifica o código de 6 dígitos enviado por e-mail (OTP de cadastro).
+  Future<void> verifyOtp({required String email, required String code});
+
   bool isEmailVerified();
 
   /// Atualiza a sessão após o usuário confirmar o e-mail no navegador.

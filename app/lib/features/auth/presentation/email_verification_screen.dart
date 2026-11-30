@@ -71,6 +71,16 @@ class _EmailVerificationScreenState
       _error = null;
     });
     try {
+      // O protótipo mostra um OTP de 6 dígitos; quando preenchido, validamos
+      // o código. Com o campo vazio, mantemos o fluxo de link por e-mail.
+      if (_code.length == 6) {
+        final email = widget.email ?? repository.currentUser()?.email;
+        if (email == null || email.isEmpty) {
+          setState(() => _error = l10n.email);
+          return;
+        }
+        await repository.verifyOtp(email: email, code: _code);
+      }
       await repository.refreshSession();
       final verified = repository.isEmailVerified();
       if (!mounted) return;
@@ -79,6 +89,12 @@ class _EmailVerificationScreenState
       } else {
         setState(() => _error = l10n.verificationSent);
       }
+    } on AuthFailure catch (failure) {
+      if (!mounted) return;
+      setState(() => _error = failure.message);
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _error = l10n.authError);
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -268,17 +284,29 @@ class _EmailVerificationScreenState
                 children: [
                   Expanded(
                     child: OutlinedButton.icon(
-                      onPressed: () => context.go('/sign-up'),
+                      onPressed: () => context.go('/settings'),
                       icon: const Icon(Icons.edit_outlined),
-                      label: Text(l10n.email),
+                      label: Text(l10n.changeEmail),
                     ),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
                     child: OutlinedButton.icon(
-                      onPressed: () => context.go('/sign-in'),
+                      onPressed: () => showDialog<void>(
+                        context: context,
+                        builder: (_) => AlertDialog(
+                          title: Text(l10n.support),
+                          content: Text(l10n.comingSoon),
+                          actions: [
+                            IconButton(
+                              icon: const Icon(Icons.close_rounded),
+                              onPressed: () => Navigator.of(context).pop(),
+                            ),
+                          ],
+                        ),
+                      ),
                       icon: const Icon(Icons.support_agent_outlined),
-                      label: Text(l10n.signIn),
+                      label: Text(l10n.support),
                     ),
                   ),
                 ],

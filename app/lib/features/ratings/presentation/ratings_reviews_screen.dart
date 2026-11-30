@@ -1,6 +1,7 @@
 import 'package:aid_play/features/comments/data/comment_providers.dart';
 import 'package:aid_play/features/comments/domain/comment.dart';
 import 'package:aid_play/features/comments/presentation/comments_section.dart';
+import 'package:aid_play/features/catalog/application/catalog_providers.dart';
 import 'package:aid_play/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -57,6 +58,10 @@ class _RatingsReviewsScreenState extends ConsumerState<RatingsReviewsScreen> {
     final ratings = ref.watch(ratingsStreamProvider(widget.channelId));
     final comments = ref.watch(commentsStreamProvider(widget.channelId));
     final currentUserId = ref.watch(currentUserIdProvider);
+    // A rota não repassa nome/logo; resolve pelo catálogo quando ausentes.
+    final catalogChannel = ref.watch(channelDetailsProvider(widget.channelId));
+    final channelName = widget.channelName ?? catalogChannel.value?.name;
+    final channelLogo = widget.channelLogo ?? catalogChannel.value?.logo;
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.viewerRatings), centerTitle: true),
@@ -91,15 +96,49 @@ class _RatingsReviewsScreenState extends ConsumerState<RatingsReviewsScreen> {
                 child: ListView(
                   padding: const EdgeInsets.fromLTRB(16, 16, 16, 112),
                   children: [
-                    if (widget.channelName != null)
+                    if (channelName != null)
                       _ChannelIdentity(
-                        name: widget.channelName!,
-                        logo: widget.channelLogo,
+                        name: channelName,
+                        logo: channelLogo,
                         average: summary.formattedAverage,
                         count: summary.count,
                         l10n: l10n,
                       ),
                     _ScoreBento(summary: summary, l10n: l10n),
+                    if (summary.count > 0)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 12),
+                        child: Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 12,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Theme.of(context)
+                                .colorScheme
+                                .surfaceContainerLow,
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                          child: Row(
+                            children: [
+                              Icon(
+                                Icons.thumb_up_alt_rounded,
+                                size: 18,
+                                color: Theme.of(context).colorScheme.secondary,
+                              ),
+                              const SizedBox(width: 10),
+                              Text(
+                                '${((summary.percentage(4) + summary.percentage(5)) * 100).round()}% ${l10n.recommend}',
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .titleMedium
+                                    ?.copyWith(fontWeight: FontWeight.w600),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
                     const SizedBox(height: 12),
                     SizedBox(
                       height: 52,
@@ -468,8 +507,25 @@ class _RatingCard extends StatelessWidget {
             const SizedBox(height: 10),
             Text(comment!.content, style: textTheme.bodyMedium),
           ],
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              Icon(
+                Icons.thumb_up_off_alt_rounded,
+                size: 15,
+                color: colors.onSurfaceVariant,
+              ),
+              const SizedBox(width: 6),
+              Text(
+                l10n.helpful,
+                style: textTheme.labelSmall?.copyWith(
+                  color: colors.onSurfaceVariant,
+                ),
+              ),
+            ],
+          ),
           if (isMine) ...[
-            const SizedBox(height: 8),
+            const SizedBox(height: 4),
             Align(
               alignment: Alignment.centerRight,
               child: TextButton.icon(

@@ -689,6 +689,15 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get getStarted => 'Começar';
+
+  @override
+  String get recommend => 'recomendam';
+
+  @override
+  String get changeEmail => 'Alterar e-mail';
+
+  @override
+  String get support => 'Suporte';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -1375,4 +1384,13 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get getStarted => 'Começar';
+
+  @override
+  String get recommend => 'recomendam';
+
+  @override
+  String get changeEmail => 'Alterar e-mail';
+
+  @override
+  String get support => 'Suporte';
 }

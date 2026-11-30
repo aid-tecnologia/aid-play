@@ -55,6 +55,28 @@ class SupabaseCommentRepository implements CommentRepository {
   }
 
   @override
+  Future<List<Comment>> listMine(String userId) async {
+    final rows = await client
+        .from('comments')
+        .select(_columns)
+        .eq('user_id', userId)
+        .eq('status', CommentStatus.visible.wireName)
+        .order('created_at', ascending: false);
+    final names = await fetchAuthorNames(
+      client,
+      rows.map((row) => row['user_id'] as String),
+    );
+    return rows
+        .map(
+          (row) => Comment.fromJson(
+            row,
+            authorName: names[row['user_id'] as String] ?? '',
+          ),
+        )
+        .toList();
+  }
+
+  @override
   Future<Comment> create({
     required String channelId,
     required String content,

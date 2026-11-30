@@ -174,4 +174,18 @@ void main() {
 
     expect(find.byKey(const Key('home-screen')), findsOneWidget);
   });
+
+  testWidgets('verificação aceita código OTP de 6 dígitos', (tester) async {
+    await repository.signUp('otp@aidplay.tv', 'Senha123!', 'OTP Viewer');
+    await _pump(tester, repository, '/verify-email');
+
+    await tester.enterText(
+      find.byKey(const Key('verification-code-field')),
+      '123456',
+    );
+    await _submit(tester);
+
+    expect(repository.verifiedCodes, ['otp@aidplay.tv:123456']);
+    expect(find.byKey(const Key('home-screen')), findsOneWidget);
+  });
 }

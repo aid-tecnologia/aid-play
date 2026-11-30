@@ -24,6 +24,7 @@ class FakeAuthRepository implements AuthRepository {
   final List<String> signUpAttempts = <String>[];
   final List<String> resetRequests = <String>[];
   final List<String> resends = <String>[];
+  final List<String> verifiedCodes = <String>[];
 
   @override
   Stream<AuthUser?> authState() async* {
@@ -100,6 +101,18 @@ class FakeAuthRepository implements AuthRepository {
   @override
   Future<void> resendVerification({String? email}) async {
     resends.add(email?.trim() ?? _user?.email ?? '');
+  }
+
+  @override
+  Future<void> verifyOtp({required String email, required String code}) async {
+    verifiedCodes.add('$email:$code');
+    if (code.trim().length != 6) {
+      throw AuthFailure(
+        AuthFailureCode.invalidCredentials,
+        AppLocalizationsPtBr().authError,
+      );
+    }
+    markVerified();
   }
 
   @override

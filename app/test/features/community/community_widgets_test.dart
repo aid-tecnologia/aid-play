@@ -63,9 +63,18 @@ void main() {
 
     expect(find.text('BBC World News'), findsWidgets);
     expect(find.text('Escrever avaliação'), findsWidgets);
-    expect(find.text('Ótimo canal'), findsWidgets);
     expect(find.text('5.0'), findsWidgets);
+    expect(find.textContaining('recomendam'), findsOneWidget);
     expect(find.byType(LinearProgressIndicator), findsNWidgets(5));
+
+    // O comentário ficou abaixo da dobra com o banner de recomendação.
+    await tester.scrollUntilVisible(
+      find.text('Ótimo canal'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('Ótimo canal'), findsWidgets);
+    expect(find.text('Útil'), findsWidgets);
   });
 
   testWidgets('modal salva nota e comentário nos repositórios', (tester) async {

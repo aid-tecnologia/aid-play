@@ -895,5 +895,17 @@
   "getStarted": "Começar",
   "@getStarted": {
     "description": "getStarted"
+  },
+  "recommend": "recomendam",
+  "@recommend": {
+    "description": "recommend"
+  },
+  "changeEmail": "Alterar e-mail",
+  "@changeEmail": {
+    "description": "changeEmail"
+  },
+  "support": "Suporte",
+  "@support": {
+    "description": "support"
   }
 }

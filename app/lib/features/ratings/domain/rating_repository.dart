@@ -8,6 +8,9 @@ abstract interface class RatingRepository {
   /// Uma avaliação por usuário/canal; a média e a contagem vêm de [summary].
   Future<List<Rating>> listByChannel(String channelId);
 
+  /// Avaliações feitas por um usuário, em qualquer canal (para o perfil).
+  Future<List<Rating>> listMine(String userId);
+
   /// Média, contagem e distribuição de 1 a 5 estrelas do canal.
   Future<RatingSummary> summary(String channelId);
 

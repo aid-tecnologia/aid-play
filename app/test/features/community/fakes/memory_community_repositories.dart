@@ -59,6 +59,12 @@ class MemoryRatingRepository with MemorySession implements RatingRepository {
   }
 
   @override
+  Future<List<Rating>> listMine(String userId) async {
+    return _ratings.where((rating) => rating.userId == userId).toList()
+      ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+  }
+
+  @override
   Future<RatingSummary> summary(String channelId) async =>
       RatingSummary.fromRatings(await listByChannel(channelId));
 
@@ -145,6 +151,18 @@ class MemoryCommentRepository with MemorySession implements CommentRepository {
         .where(
           (comment) =>
               comment.channelId == channelId &&
+              comment.status == CommentStatus.visible,
+        )
+        .toList()
+      ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+  }
+
+  @override
+  Future<List<Comment>> listMine(String userId) async {
+    return _comments
+        .where(
+          (comment) =>
+              comment.userId == userId &&
               comment.status == CommentStatus.visible,
         )
         .toList()

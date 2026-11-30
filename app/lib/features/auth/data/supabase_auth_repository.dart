@@ -82,6 +82,19 @@ class SupabaseAuthRepository implements AuthRepository {
   }
 
   @override
+  Future<void> verifyOtp({required String email, required String code}) async {
+    try {
+      await _auth.verifyOTP(
+        type: OtpType.signup,
+        email: email.trim(),
+        token: code.trim(),
+      );
+    } catch (error) {
+      throw _translate(error);
+    }
+  }
+
+  @override
   bool isEmailVerified() => _auth.currentUser?.emailConfirmedAt != null;
 
   @override

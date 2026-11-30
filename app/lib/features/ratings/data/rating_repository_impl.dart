@@ -52,6 +52,27 @@ class SupabaseRatingRepository implements RatingRepository {
   }
 
   @override
+  Future<List<Rating>> listMine(String userId) async {
+    final rows = await client
+        .from('ratings')
+        .select(_columns)
+        .eq('user_id', userId)
+        .order('created_at', ascending: false);
+    final names = await fetchAuthorNames(
+      client,
+      rows.map((row) => row['user_id'] as String),
+    );
+    return rows
+        .map(
+          (row) => Rating.fromJson(
+            row,
+            authorName: names[row['user_id'] as String] ?? '',
+          ),
+        )
+        .toList();
+  }
+
+  @override
   Future<RatingSummary> summary(String channelId) async {
     return RatingSummary.fromRatings(await listByChannel(channelId));
   }

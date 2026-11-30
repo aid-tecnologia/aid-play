@@ -22,6 +22,9 @@ class UnavailableRatingRepository implements RatingRepository {
       const <Rating>[];
 
   @override
+  Future<List<Rating>> listMine(String userId) async => const <Rating>[];
+
+  @override
   Future<RatingSummary> summary(String channelId) async =>
       RatingSummary.fromRatings(const <Rating>[]);
 
@@ -43,6 +46,9 @@ class UnavailableCommentRepository implements CommentRepository {
   @override
   Future<List<Comment>> listByChannel(String channelId) async =>
       const <Comment>[];
+
+  @override
+  Future<List<Comment>> listMine(String userId) async => const <Comment>[];
 
   @override
   Future<Comment> create({

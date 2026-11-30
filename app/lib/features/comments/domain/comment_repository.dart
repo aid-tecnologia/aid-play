@@ -8,6 +8,9 @@ abstract interface class CommentRepository {
   /// Apenas comentários com `status = visible` (RLS pública no Supabase).
   Future<List<Comment>> listByChannel(String channelId);
 
+  /// Comentários visíveis de um usuário, em qualquer canal (para o perfil).
+  Future<List<Comment>> listMine(String userId);
+
   /// Publica um comentário com `status = visible`.
   Future<Comment> create({required String channelId, required String content});
 

@@ -1440,6 +1440,24 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Começar'**
   String get getStarted;
+
+  /// recommend
+  ///
+  /// In pt, this message translates to:
+  /// **'recomendam'**
+  String get recommend;
+
+  /// changeEmail
+  ///
+  /// In pt, this message translates to:
+  /// **'Alterar e-mail'**
+  String get changeEmail;
+
+  /// support
+  ///
+  /// In pt, this message translates to:
+  /// **'Suporte'**
+  String get support;
 }
 
 class _AppLocalizationsDelegate

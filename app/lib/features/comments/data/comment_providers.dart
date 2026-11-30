@@ -26,3 +26,10 @@ final commentsStreamProvider = StreamProvider.family<List<Comment>, String>((
 ) {
   return ref.watch(commentRepositoryProvider).watchByChannel(channelId);
 });
+
+/// Comentários visíveis do usuário autenticado (usado no perfil).
+final myCommentsProvider = FutureProvider<List<Comment>>((ref) async {
+  final userId = ref.watch(currentUserIdProvider);
+  if (userId == null) return const <Comment>[];
+  return ref.watch(commentRepositoryProvider).listMine(userId);
+});
