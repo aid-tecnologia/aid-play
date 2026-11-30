@@ -1,9 +1,11 @@
 import 'package:aid_play/core/preferences/preferences_providers.dart';
 import 'package:aid_play/core/sync/user_sync_service.dart';
+import 'package:aid_play/features/auth/data/auth_providers.dart';
 import 'package:aid_play/features/catalog/application/catalog_providers.dart';
 import 'package:aid_play/l10n/app_localizations.dart';
 import 'package:aid_play/shared/widgets/app_logo.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Configurações locais persistidas com SharedPreferences (spec aid_play_settings).
@@ -21,6 +23,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   static const _wifiOnly = 'settings_wifi_only';
   static const _autoRotate = 'settings_auto_rotate';
   static const _qualityKey = 'settings_quality';
+  static const _bufferKey = 'settings_buffer_size';
+  static const _ambienceKey = 'settings_ambience';
+  static const _epgDensityKey = 'settings_epg_density';
 
   final _toggles = <String, bool>{
     _lowLatency: true,
@@ -30,6 +35,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     _autoRotate: true,
   };
   String _quality = 'auto';
+  String _buffer = 'balanced';
+  String _ambience = 'cinema';
+  String _epgDensity = 'comfortable';
   bool _syncing = false;
 
   @override
@@ -48,6 +56,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     setState(() {
       _toggles.addAll(values);
       _quality = prefs.getString(_qualityKey) ?? _quality;
+      _buffer = prefs.getString(_bufferKey) ?? _buffer;
+      _ambience = prefs.getString(_ambienceKey) ?? _ambience;
+      _epgDensity = prefs.getString(_epgDensityKey) ?? _epgDensity;
     });
   }
 
@@ -57,10 +68,21 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     await prefs.setBool(key, value);
   }
 
-  Future<void> _setQuality(String value) async {
-    setState(() => _quality = value);
+  Future<void> _setString(String key, String value) async {
+    setState(() {
+      switch (key) {
+        case _qualityKey:
+          _quality = value;
+        case _bufferKey:
+          _buffer = value;
+        case _ambienceKey:
+          _ambience = value;
+        case _epgDensityKey:
+          _epgDensity = value;
+      }
+    });
     final prefs = await ref.read(appPreferencesProvider.future);
-    await prefs.setString(_qualityKey, value);
+    await prefs.setString(key, value);
   }
 
   Future<void> _syncNow() async {
@@ -103,6 +125,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).colorScheme;
+    final user = ref.watch(authStateProvider).value;
 
     return Scaffold(
       appBar: AppBar(
@@ -112,6 +135,59 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       body: ListView(
         padding: const EdgeInsets.only(bottom: 32),
         children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+            child: Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: colors.surfaceContainer,
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: Row(
+                children: [
+                  CircleAvatar(
+                    radius: 26,
+                    backgroundColor: colors.surfaceContainerHighest,
+                    child: Icon(
+                      Icons.person_rounded,
+                      color: colors.primary,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(l10n.proMember),
+                            const SizedBox(width: 6),
+                            Icon(
+                              Icons.workspace_premium_rounded,
+                              size: 16,
+                              color: colors.tertiary,
+                            ),
+                          ],
+                        ),
+                        Text(
+                          user?.email ?? l10n.email,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                      ],
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: l10n.manageAccount,
+                    icon: const Icon(Icons.manage_accounts_rounded),
+                    onPressed: () => context.go('/profile'),
+                  ),
+                ],
+              ),
+            ),
+          ),
           _Section(
             title: l10n.playbackStream,
             children: [
@@ -124,7 +200,17 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   (value: '1080p', label: '1080p'),
                   (value: '4k', label: '4K'),
                 ],
-                onChanged: _setQuality,
+                onChanged: (value) => _setString(_qualityKey, value),
+              ),
+              _Segmented<String>(
+                label: l10n.bufferSize,
+                value: _buffer,
+                items: [
+                  (value: 'small', label: '64 MB'),
+                  (value: 'balanced', label: l10n.balanced),
+                  (value: 'large', label: '256 MB'),
+                ],
+                onChanged: (value) => _setString(_bufferKey, value),
               ),
               _Toggle(
                 icon: Icons.hardware_rounded,
@@ -171,6 +257,24 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 title: Text(l10n.appearanceTheme),
                 subtitle: Text(l10n.cinemaDark),
               ),
+              _Segmented<String>(
+                label: l10n.playerAmbience,
+                value: _ambience,
+                items: [
+                  (value: 'cinema', label: l10n.cinemaDark),
+                  (value: 'oled', label: l10n.oledPureBlack),
+                ],
+                onChanged: (value) => _setString(_ambienceKey, value),
+              ),
+              _Segmented<String>(
+                label: l10n.epgDensity,
+                value: _epgDensity,
+                items: [
+                  (value: 'compact', label: l10n.compact),
+                  (value: 'comfortable', label: l10n.comfortable),
+                ],
+                onChanged: (value) => _setString(_epgDensityKey, value),
+              ),
             ],
           ),
           _Section(
@@ -189,6 +293,24 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 trailing: const Icon(Icons.chevron_right_rounded),
                 onTap: _clearCache,
               ),
+            ],
+          ),
+          _Section(
+            title: l10n.aboutLegal,
+            children: [
+              for (final label in [
+                l10n.termsOfUse,
+                l10n.privacyPolicy,
+                l10n.licenses,
+              ])
+                ListTile(
+                  leading: Icon(Icons.gavel_rounded, color: colors.primary),
+                  title: Text(label),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text(l10n.comingSoon)),
+                  ),
+                ),
             ],
           ),
           Padding(

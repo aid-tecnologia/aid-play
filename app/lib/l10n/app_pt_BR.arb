@@ -941,5 +941,21 @@
   "tagFastLoading": "Carregamento rápido",
   "@tagFastLoading": { "description": "tagFastLoading" },
   "tagReliableAudio": "Áudio estável",
-  "@tagReliableAudio": { "description": "tagReliableAudio" }
+  "@tagReliableAudio": { "description": "tagReliableAudio" },
+  "manageAccount": "Gerenciar conta",
+  "@manageAccount": { "description": "manageAccount" },
+  "balanced": "Equilibrado",
+  "@balanced": { "description": "balanced" },
+  "playerAmbience": "Ambiente do player",
+  "@playerAmbience": { "description": "playerAmbience" },
+  "oledPureBlack": "Preto puro OLED",
+  "@oledPureBlack": { "description": "oledPureBlack" },
+  "epgDensity": "Densidade da programação",
+  "@epgDensity": { "description": "epgDensity" },
+  "compact": "Compacta",
+  "@compact": { "description": "compact" },
+  "comfortable": "Confortável",
+  "@comfortable": { "description": "comfortable" },
+  "licenses": "Licenças",
+  "@licenses": { "description": "licenses" }
 }

@@ -1554,6 +1554,54 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Áudio estável'**
   String get tagReliableAudio;
+
+  /// manageAccount
+  ///
+  /// In pt, this message translates to:
+  /// **'Gerenciar conta'**
+  String get manageAccount;
+
+  /// balanced
+  ///
+  /// In pt, this message translates to:
+  /// **'Equilibrado'**
+  String get balanced;
+
+  /// playerAmbience
+  ///
+  /// In pt, this message translates to:
+  /// **'Ambiente do player'**
+  String get playerAmbience;
+
+  /// oledPureBlack
+  ///
+  /// In pt, this message translates to:
+  /// **'Preto puro OLED'**
+  String get oledPureBlack;
+
+  /// epgDensity
+  ///
+  /// In pt, this message translates to:
+  /// **'Densidade da programação'**
+  String get epgDensity;
+
+  /// compact
+  ///
+  /// In pt, this message translates to:
+  /// **'Compacta'**
+  String get compact;
+
+  /// comfortable
+  ///
+  /// In pt, this message translates to:
+  /// **'Confortável'**
+  String get comfortable;
+
+  /// licenses
+  ///
+  /// In pt, this message translates to:
+  /// **'Licenças'**
+  String get licenses;
 }
 
 class _AppLocalizationsDelegate

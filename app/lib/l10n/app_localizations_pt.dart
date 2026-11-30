@@ -747,6 +747,30 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get tagReliableAudio => 'Áudio estável';
+
+  @override
+  String get manageAccount => 'Gerenciar conta';
+
+  @override
+  String get balanced => 'Equilibrado';
+
+  @override
+  String get playerAmbience => 'Ambiente do player';
+
+  @override
+  String get oledPureBlack => 'Preto puro OLED';
+
+  @override
+  String get epgDensity => 'Densidade da programação';
+
+  @override
+  String get compact => 'Compacta';
+
+  @override
+  String get comfortable => 'Confortável';
+
+  @override
+  String get licenses => 'Licenças';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -1491,4 +1515,28 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get tagReliableAudio => 'Áudio estável';
+
+  @override
+  String get manageAccount => 'Gerenciar conta';
+
+  @override
+  String get balanced => 'Equilibrado';
+
+  @override
+  String get playerAmbience => 'Ambiente do player';
+
+  @override
+  String get oledPureBlack => 'Preto puro OLED';
+
+  @override
+  String get epgDensity => 'Densidade da programação';
+
+  @override
+  String get compact => 'Compacta';
+
+  @override
+  String get comfortable => 'Confortável';
+
+  @override
+  String get licenses => 'Licenças';
 }
