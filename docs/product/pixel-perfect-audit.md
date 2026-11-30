@@ -126,6 +126,16 @@ Isso resolve o item "logo ausente" levantado na auditoria, mas **não altera os 
 6. **Adicionar golden tests** para as telas estáveis (splash, onboarding, home, configurações) e um script de diff automatizado spec↔captura.
 7. Só então reclassificar o checklist: "✅ fiel" deve significar paridade visual medida, não presença de widget.
 
+## Progresso do plano
+
+- ✅ **1. Inter + escala tipográfica** — fonte variável embarcada em `app/assets/fonts/`, `textTheme` explícito com os 15 estilos do `DESIGN.md` (commit `8431e68`).
+- ✅ **2. Tokens de superfície** — `surfaceContainer*` fixados com `AppColors` e cobertos por testes de regressão (commit `8431e68`).
+- ⏳ **3. Assets/thumbnails** — depende de definir origem das imagens no catálogo (bloqueio de produto, não de código).
+- ⏳ **4. Componentes base** — AppBar translúcida com blur, chips/pills, radius 12 e nav h-20 ainda pendentes.
+- ⏳ **5–7. Capturas, golden tests e reclassificação** — capturas começaram no dispositivo; falta o conjunto completo das 18 telas.
+
+Validação após os itens 1–2: `flutter analyze` limpo e **94 testes Dart passando**.
+
 ## Limitações desta auditoria
 
 - Não houve execução do app em dispositivo nem captura nova durante esta auditoria; as conclusões vêm de código, specs e medição de tema.
