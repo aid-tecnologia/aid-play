@@ -37,6 +37,7 @@ class _ChannelDetailsScreenState extends ConsumerState<ChannelDetailsScreen> {
     final channel = ref.watch(channelDetailsProvider(widget.channelId));
     final favorites = ref.watch(favoritesStreamProvider);
     final summary = ref.watch(ratingSummaryProvider(widget.channelId));
+    final allSummaries = ref.watch(allRatingSummariesProvider).value;
     final channelData = switch (channel) {
       AsyncData(:final value) => value,
       _ => null,
@@ -329,6 +330,7 @@ class _ChannelDetailsScreenState extends ConsumerState<ChannelDetailsScreen> {
                       separatorBuilder: (_, _) => const SizedBox(width: 12),
                       itemBuilder: (_, index) => ChannelCard(
                         channel: items[index],
+                        rating: allSummaries?[items[index].id]?.formattedAverage,
                         width: 280,
                         onTap: () =>
                             context.push('/channel/${items[index].id}'),

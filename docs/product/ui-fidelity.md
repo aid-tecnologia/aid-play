@@ -14,26 +14,28 @@ Todas as telas do AID Play devem ser conferidas contra o protótipo corresponden
 > Correção aplicada no passe de 29/11/2026: `ColorScheme.fromSeed` estava sem `brightness: Brightness.dark`, deixando `surfaceContainer*` claro e quebrando a fidelidade do dark mode. Há teste de regressão em `app/test/core/theme/app_theme_test.dart`.
 7. **Dependência de fase:** elementos que exigem dados de fases posteriores (avaliações, histórico, favoritos, player) podem ficar como placeholder **explícito**, mas a estrutura visual deve corresponder ao protótipo.
 
+> Passo de fidelidade de 30/11/2026 (commits `f58b6b7` a `4ceb95d`): onboarding com colagem por slide, dots clicáveis e CTA "Começar"; "Assistidos recentemente" na home; hero/filtros/ordenação na lista de canais; notas em `ChannelCard`/`ChannelTile` via `allRatingSummariesProvider` (uma consulta, sem N+1); contadores e comentário próprios no perfil; identidade + "% recomendam" + "Útil" em avaliações; OTP de 6 dígitos e ações secundárias corrigidas; modal com sentimento, tags e diagnósticos; player com glassmorphism, título e cards ricos de "Próximos".
+
 ## Mapa de telas
 
 | Spec | Tela no app | Fase | Situação | Observações |
 |---|---|---|---|---|
 | `aid_play_splash_screen` | `SplashScreen` | 2 | ✅ fiel | Gradiente, logo, selo PRO, chips, progresso, versão |
-| `aid_play_onboarding` | `OnboardingScreen` | 2 | ✅ fiel | 3 páginas, colagem, eyebrow, botão gradiente, link Sign In |
-| `aid_play_home` | `HomeScreen` | 2 | ✅/⚠️ | Passe de fidelidade aplicado: header com logo+avatar, destaques, chips de categoria e país com bandeiras, populares. Faltam notas (F5) e "Continuar assistindo" (F4) |
-| `aid_play_explore` | `ExploreScreen` | 2 | ✅/⚠️ | Passe de fidelidade aplicado: mic, labels, filtros, ordenação "Mais populares"/"A-Z". Cards usam logos (catálogo não tem thumbnails) |
-| `aid_play_category_details` | `ChannelListScreen` | 2 | ⚠️ parcial | Lista filtrada com paginação; sem arte de destaque |
-| `aid_play_channel_details` | `ChannelDetailsScreen` | 2 | ✅/⚠️ | Passe de fidelidade aplicado: hero em gradiente, compartilhar, favorito visual, avaliações em breve, streams. Faltam descrição (inexistente no catálogo), avaliações reais (F5) e similares |
+| `aid_play_onboarding` | `OnboardingScreen` | 2 | ✅ fiel | 3 páginas com colagem própria, dots clicáveis, CTA "Começar", botão gradiente, link Sign In |
+| `aid_play_home` | `HomeScreen` | 2 | ✅ fiel | Header, destaques, chips de categoria/país, populares, top rated, "Assistidos recentemente" (F4) e notas (F5) |
+| `aid_play_explore` | `ExploreScreen` | 2 | ✅ fiel | Mic, labels, filtros, ordenação, notas nos cards. Cards usam logos (catálogo não tem thumbnails) |
+| `aid_play_category_details` | `ChannelListScreen` | 2 | ✅/⚠️ | Hero com gradiente e contagem, chips de país/categoria, ordenação paginada. Falta segmento de qualidade (sem dado no catálogo) |
+| `aid_play_channel_details` | `ChannelDetailsScreen` | 2 | ✅/⚠️ | Hero em gradiente, compartilhar, favorito, avaliações reais, streams e similares com nota. Falta descrição (inexistente no catálogo) |
 | `aid_play_sign_in` | `SignInScreen` | 5 | ✅/⚠️ | Login real validado no aparelho; OAuth Google/Apple permanece placeholder |
 | `aid_play_sign_up_register` | `SignUpScreen` | 5 | ✅ | Cadastro real com perfil criado por trigger |
 | `aid_play_forgot_password` | `ForgotPasswordScreen` | 5 | ✅ | Fluxo de recuperação com Supabase Auth |
-| `aid_play_email_verification` | `EmailVerificationScreen` | 5 | ✅/⚠️ | Reenvio de e-mail; verificação conferida no perfil |
-| `aid_play_live_player` | `PlayerScreen` | 3 | ✅/⚠️ | Overlay de controles, LIVE, fonte/qualidade, fullscreen, fontes, avaliação em breve. Glassmorphism do spec ainda simplificado |
-| `aid_play_rate_review_modal` | `RateReviewModal` | 5 | ✅ | Modal 1–5 estrelas + comentário; escrita real validada no aparelho |
-| `aid_play_ratings_reviews` | `RatingsReviewsScreen` | 5 | ✅ | Média, distribuição e feed com leitura pública de notas |
-| `aid_play_history` | `HistoryScreen` | 4 | ✅/⚠️ | Continuar assistindo, grupos por data, filtros, limpar, card de sincronização. Faltam dados de nuvem (F5) |
-| `aid_play_profile` | `ProfileScreen` | 4/5 | ✅/⚠️ | Avatar, contadores reais, seções e atalhos. Avaliações e conta entram na F5 |
-| `aid_play_settings` | `SettingsScreen` | 4 | ✅/⚠️ | Preferências locais persistentes e reconciliação manual. Conta/assinatura entram na F5 |
+| `aid_play_email_verification` | `EmailVerificationScreen` | 5 | ✅/⚠️ | OTP de 6 dígitos validado, reenvio e ações secundárias corrigidas. OAuth permanece placeholder |
+| `aid_play_live_player` | `PlayerScreen` | 3 | ✅/⚠️ | Glassmorphism nos pills/scrims, título do canal, LIVE, fonte/qualidade, fullscreen e "Próximos" em cards. Falta EPG real |
+| `aid_play_rate_review_modal` | `RateReviewModal` | 5 | ✅ fiel | 1–5 estrelas, sentimento, tags de qualidade, diagnósticos e comentário com escrita real |
+| `aid_play_ratings_reviews` | `RatingsReviewsScreen` | 5 | ✅ fiel | Identidade do canal, média, distribuição, "% recomendam", "Útil" e feed com leitura pública |
+| `aid_play_history` | `HistoryScreen` | 4 | ✅/⚠️ | Continuar assistindo, grupos por data, filtros, limpar, card de sincronização. Faltam sheet de opções e CTA "Explore Live TV" |
+| `aid_play_profile` | `ProfileScreen` | 4/5 | ✅/⚠️ | Avatar, contadores reais de notas/comentários e próprio review. Faltam seções Audio/Legendas, Assinatura e Legal |
+| `aid_play_settings` | `SettingsScreen` | 4 | ⚠️ parcial | Preferências locais persistentes e reconciliação manual; faltam seções do spec (perfil, buffer, User-Agent, áudio/legendas, tema do player, legal) |
 
 ### Spec adicional criada na Fase 6
 
