@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../history/data/history_providers.dart';
+import '../../history/domain/history_entry.dart';
 import '../../../shared/utils/country_flag.dart';
 import '../../../shared/widgets/channel_card.dart';
 import '../../../shared/widgets/section_header.dart';
@@ -10,6 +12,7 @@ import '../../../shared/widgets/state_widgets.dart';
 import '../../catalog/application/catalog_providers.dart';
 import '../../catalog/application/discovery_providers.dart';
 import '../../catalog/domain/catalog_models.dart';
+import '../../ratings/data/rating_providers.dart';
 
 /// Tela inicial com dados reais do catálogo.
 class HomeScreen extends ConsumerWidget {
@@ -26,6 +29,10 @@ class HomeScreen extends ConsumerWidget {
       AsyncData(:final value) => value,
       _ => const <String>[],
     };
+    final recent = (ref.watch(historyStreamProvider).value ?? const <HistoryEntry>[])
+        .take(8)
+        .toList();
+    final summaries = ref.watch(allRatingSummariesProvider);
 
     return Scaffold(
       appBar: AppBar(
@@ -81,6 +88,8 @@ class HomeScreen extends ConsumerWidget {
             );
           }
           final active = result.items.where((item) => item.active).toList();
+          String? ratingFor(String id) =>
+              summaries.value?[id]?.formattedAverage;
           return RefreshIndicator(
             onRefresh: () async => ref.invalidate(catalogManifestProvider),
             child: ListView(
@@ -102,6 +111,7 @@ class HomeScreen extends ConsumerWidget {
                     itemBuilder: (_, index) => ChannelCard(
                       channel: active[index],
                       width: 280,
+                      rating: ratingFor(active[index].id),
                       onTap: () => context.push('/channel/${active[index].id}'),
                     ),
                   ),
@@ -170,6 +180,7 @@ class HomeScreen extends ConsumerWidget {
                     final channel = result.items[index];
                     return ChannelCard(
                       channel: channel,
+                      rating: ratingFor(channel.id),
                       onTap: () => context.push('/channel/${channel.id}'),
                     );
                   },
@@ -201,6 +212,37 @@ class HomeScreen extends ConsumerWidget {
                           _TopRatedCard(channelId: topRated[index]),
                     ),
                   ),
+                const SizedBox(height: 16),
+                SectionHeader(
+                  key: const Key('recently-watched-section'),
+                  title: l10n.recentlyWatched,
+                  actionLabel: l10n.seeAll,
+                  onAction: () => context.go('/history'),
+                ),
+                if (recent.isEmpty)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Text(
+                      l10n.noHistory,
+                      style: Theme.of(context).textTheme.bodyMedium
+                          ?.copyWith(color: colors.onSurfaceVariant),
+                    ),
+                  )
+                else
+                  SizedBox(
+                    height: 92,
+                    child: ListView.separated(
+                      scrollDirection: Axis.horizontal,
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      itemCount: recent.length,
+                      separatorBuilder: (_, _) => const SizedBox(width: 12),
+                      itemBuilder: (_, index) => _RecentCard(
+                        entry: recent[index],
+                        onTap: () =>
+                            context.push('/player/${recent[index].channelId}'),
+                      ),
+                    ),
+                  ),
               ],
             ),
           );
@@ -218,11 +260,16 @@ class _TopRatedCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final channel = ref.watch(channelDetailsProvider(channelId));
+    final rating = ref
+        .watch(allRatingSummariesProvider)
+        .value?[channelId]
+        ?.formattedAverage;
     return switch (channel) {
       AsyncData(:final value) when value != null => SizedBox(
         width: 280,
         child: ChannelCard(
           channel: value,
+          rating: rating,
           width: 280,
           onTap: () => context.push('/channel/$channelId'),
         ),
@@ -232,5 +279,95 @@ class _TopRatedCard extends ConsumerWidget {
         child: Center(child: CircularProgressIndicator()),
       ),
     };
+  }
+}
+
+/// Item compacto do rail "Assistidos recentemente" do protótipo.
+class _RecentCard extends StatelessWidget {
+  const _RecentCard({required this.entry, required this.onTap});
+
+  final HistoryEntry entry;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+    return SizedBox(
+      width: 220,
+      child: Material(
+        color: colors.surfaceContainer,
+        borderRadius: BorderRadius.circular(14),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          key: Key('recent-channel-${entry.channelId}'),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(10),
+            child: Row(
+              children: [
+                Container(
+                  width: 56,
+                  height: 56,
+                  decoration: BoxDecoration(
+                    color: colors.surfaceContainerHighest,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  clipBehavior: Clip.antiAlias,
+                  child: entry.logo.isEmpty
+                      ? Icon(Icons.live_tv_rounded, color: colors.primary)
+                      : Image.network(
+                          entry.logo,
+                          fit: BoxFit.contain,
+                          errorBuilder: (_, _, _) => Icon(
+                            Icons.live_tv_rounded,
+                            color: colors.primary,
+                          ),
+                        ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        entry.name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Row(
+                        children: [
+                          Icon(
+                            Icons.play_circle_outline_rounded,
+                            size: 14,
+                            color: colors.secondary,
+                          ),
+                          const SizedBox(width: 4),
+                          Flexible(
+                            child: Text(
+                              AppLocalizations.of(context)!.continueWatching,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: textTheme.labelSmall?.copyWith(
+                                color: colors.onSurfaceVariant,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }

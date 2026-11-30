@@ -9,6 +9,7 @@ import '../../../shared/widgets/channel_card.dart';
 import '../../../shared/widgets/state_widgets.dart';
 import '../../catalog/application/catalog_providers.dart';
 import '../../catalog/application/discovery_providers.dart';
+import '../../ratings/data/rating_providers.dart';
 
 /// Busca e descoberta com filtros de categoria, país e idioma.
 class ExploreScreen extends ConsumerStatefulWidget {
@@ -47,6 +48,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
     final page = ref.watch(catalogPageProvider(query));
     final popular = ref.watch(popularChannelIdsProvider);
     final topRated = ref.watch(topRatedChannelIdsProvider);
+    final summaries = ref.watch(allRatingSummariesProvider);
     List<String> ranked(String kind) =>
         switch (kind == 'top' ? topRated : popular) {
           AsyncData(:final value) => value,
@@ -206,6 +208,8 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                           final channel = items[index];
                           return ChannelCard(
                             channel: channel,
+                            rating: summaries.value?[channel.id]
+                                ?.formattedAverage,
                             onTap: () => context.push('/channel/${channel.id}'),
                           );
                         }, childCount: result.items.length),

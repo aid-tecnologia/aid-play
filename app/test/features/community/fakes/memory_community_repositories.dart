@@ -69,6 +69,18 @@ class MemoryRatingRepository with MemorySession implements RatingRepository {
       RatingSummary.fromRatings(await listByChannel(channelId));
 
   @override
+  Future<Map<String, RatingSummary>> allSummaries() async {
+    final grouped = <String, List<Rating>>{};
+    for (final rating in _ratings) {
+      grouped.putIfAbsent(rating.channelId, () => <Rating>[]).add(rating);
+    }
+    return {
+      for (final entry in grouped.entries)
+        entry.key: RatingSummary.fromRatings(entry.value),
+    };
+  }
+
+  @override
   Future<Rating> upsert({required String channelId, required int score}) async {
     if (score < 1 || score > 5) {
       throw ArgumentError.value(score, 'score', 'nota fora do intervalo');

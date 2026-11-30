@@ -78,6 +78,33 @@ class SupabaseRatingRepository implements RatingRepository {
   }
 
   @override
+  Future<Map<String, RatingSummary>> allSummaries() async {
+    final rows = await client
+        .from('ratings')
+        .select('channel_id,score')
+        .order('created_at', ascending: false);
+    final grouped = <String, List<Rating>>{};
+    for (final row in rows) {
+      final channelId = row['channel_id'] as String;
+      final score = row['score'] as int;
+      grouped.putIfAbsent(channelId, () => <Rating>[]).add(
+        Rating(
+          id: '',
+          userId: '',
+          channelId: channelId,
+          score: score,
+          createdAt: DateTime.utc(1970),
+          updatedAt: DateTime.utc(1970),
+        ),
+      );
+    }
+    return {
+      for (final entry in grouped.entries)
+        entry.key: RatingSummary.fromRatings(entry.value),
+    };
+  }
+
+  @override
   Future<Rating> upsert({required String channelId, required int score}) async {
     if (score < 1 || score > 5) {
       throw ArgumentError.value(

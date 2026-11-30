@@ -110,6 +110,26 @@ void main() {
     expect(find.text('Detalhes do canal'), findsOneWidget);
   });
 
+  testWidgets('home mostra assistidos recentemente', (tester) async {
+    await pumpApp(
+      tester,
+      history: [
+        HistoryEntry(
+          channelId: 'globo',
+          name: 'Globo',
+          logo: '',
+          watchedAt: DateTime.utc(2026, 11, 30, 12),
+        ),
+      ],
+    );
+    await settle(tester);
+    await tester.drag(find.byType(ListView).first, const Offset(0, -1200));
+    await settle(tester);
+
+    expect(find.byKey(const Key('recently-watched-section')), findsOneWidget);
+    expect(find.text('Globo'), findsWidgets);
+  });
+
   testWidgets('explore filtra resultados pela busca', (tester) async {
     await pumpApp(tester, location: '/explore');
     await settle(tester);

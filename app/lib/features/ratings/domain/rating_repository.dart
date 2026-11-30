@@ -14,6 +14,9 @@ abstract interface class RatingRepository {
   /// Média, contagem e distribuição de 1 a 5 estrelas do canal.
   Future<RatingSummary> summary(String channelId);
 
+  /// Resumos de todos os canais em uma única consulta (evita N+1 nas listas).
+  Future<Map<String, RatingSummary>> allSummaries();
+
   /// Cria ou atualiza a avaliação do usuário autenticado no canal.
   ///
   /// Lança [ArgumentError] fora do intervalo 1..5 e [CommunityAuthException]

@@ -8,11 +8,20 @@ import 'live_badge.dart';
 ///
 /// Capa 16:9 com scrims, badge LIVE sobreposto, nome e categoria.
 class ChannelCard extends StatelessWidget {
-  const ChannelCard({super.key, required this.channel, this.onTap, this.width});
+  const ChannelCard({
+    super.key,
+    required this.channel,
+    this.onTap,
+    this.width,
+    this.rating,
+  });
 
   final CatalogChannel channel;
   final VoidCallback? onTap;
   final double? width;
+
+  /// Média formatada (ex.: `4.8`); omitida quando o canal não tem notas.
+  final String? rating;
 
   @override
   Widget build(BuildContext context) {
@@ -90,14 +99,35 @@ class ChannelCard extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 2),
-                    Text(
-                      '${countryFlag(channel.country)} $category',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: textTheme.bodySmall?.copyWith(
-                        fontWeight: FontWeight.w500,
-                        color: colors.onSurfaceVariant,
-                      ),
+                    Row(
+                      children: [
+                        Flexible(
+                          child: Text(
+                            '${countryFlag(channel.country)} $category',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: textTheme.bodySmall?.copyWith(
+                              fontWeight: FontWeight.w500,
+                              color: colors.onSurfaceVariant,
+                            ),
+                          ),
+                        ),
+                        if (rating != null) ...[
+                          const SizedBox(width: 6),
+                          Icon(
+                            Icons.star_rounded,
+                            size: 14,
+                            color: colors.tertiary,
+                          ),
+                          Text(
+                            rating!,
+                            style: textTheme.bodySmall?.copyWith(
+                              fontWeight: FontWeight.w700,
+                              color: colors.tertiary,
+                            ),
+                          ),
+                        ],
+                      ],
                     ),
                   ],
                 ),

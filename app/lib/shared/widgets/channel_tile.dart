@@ -14,12 +14,14 @@ class ChannelTile extends StatelessWidget {
     this.onTap,
     this.showLive = true,
     this.trailing,
+    this.rating,
   });
 
   final CatalogChannel channel;
   final VoidCallback? onTap;
   final bool showLive;
   final Widget? trailing;
+  final String? rating;
 
   @override
   Widget build(BuildContext context) {
@@ -30,6 +32,7 @@ class ChannelTile extends StatelessWidget {
     final subtitle = [
       '${countryFlag(channel.country)} ${channel.country.toUpperCase()}',
       ...channel.languages,
+      if (rating != null) '★ $rating',
     ].join(' · ');
 
     return SafeArea(

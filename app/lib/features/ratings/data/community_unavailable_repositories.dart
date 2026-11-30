@@ -29,6 +29,10 @@ class UnavailableRatingRepository implements RatingRepository {
       RatingSummary.fromRatings(const <Rating>[]);
 
   @override
+  Future<Map<String, RatingSummary>> allSummaries() async =>
+      const <String, RatingSummary>{};
+
+  @override
   Future<Rating> upsert({required String channelId, required int score}) =>
       throw const CommunityAuthException();
 

@@ -54,6 +54,12 @@ final ratingSummaryProvider = Provider.family<RatingSummary, String>((
   return RatingSummary.fromRatings(ratings);
 });
 
+/// Resumos de todos os canais em uma única consulta (usado nos cards).
+final allRatingSummariesProvider =
+    FutureProvider<Map<String, RatingSummary>>((ref) async {
+  return ref.watch(ratingRepositoryProvider).allSummaries();
+});
+
 /// Avaliações do usuário autenticado em qualquer canal (usado no perfil).
 final myRatingsProvider = FutureProvider<List<Rating>>((ref) async {
   final userId = ref.watch(currentUserIdProvider);
