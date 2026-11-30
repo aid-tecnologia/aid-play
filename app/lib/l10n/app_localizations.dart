@@ -1602,6 +1602,96 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Licenças'**
   String get licenses;
+
+  /// customUserAgent
+  ///
+  /// In pt, this message translates to:
+  /// **'User-Agent personalizado'**
+  String get customUserAgent;
+
+  /// save
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar'**
+  String get save;
+
+  /// audioSubtitles
+  ///
+  /// In pt, this message translates to:
+  /// **'Áudio e legendas'**
+  String get audioSubtitles;
+
+  /// subtitleSize
+  ///
+  /// In pt, this message translates to:
+  /// **'Tamanho da legenda'**
+  String get subtitleSize;
+
+  /// subtitleFont
+  ///
+  /// In pt, this message translates to:
+  /// **'Fonte da legenda'**
+  String get subtitleFont;
+
+  /// subtitleScrim
+  ///
+  /// In pt, this message translates to:
+  /// **'Fundo da legenda'**
+  String get subtitleScrim;
+
+  /// small
+  ///
+  /// In pt, this message translates to:
+  /// **'Pequeno'**
+  String get small;
+
+  /// medium
+  ///
+  /// In pt, this message translates to:
+  /// **'Médio'**
+  String get medium;
+
+  /// large
+  ///
+  /// In pt, this message translates to:
+  /// **'Grande'**
+  String get large;
+
+  /// addToFavorites
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicionar aos favoritos'**
+  String get addToFavorites;
+
+  /// viewEpgGuide
+  ///
+  /// In pt, this message translates to:
+  /// **'Ver programação do canal'**
+  String get viewEpgGuide;
+
+  /// removeFromHistory
+  ///
+  /// In pt, this message translates to:
+  /// **'Remover do histórico'**
+  String get removeFromHistory;
+
+  /// subtle
+  ///
+  /// In pt, this message translates to:
+  /// **'Suave'**
+  String get subtle;
+
+  /// strong
+  ///
+  /// In pt, this message translates to:
+  /// **'Forte'**
+  String get strong;
+
+  /// exploreLiveTv
+  ///
+  /// In pt, this message translates to:
+  /// **'Explorar TV ao vivo'**
+  String get exploreLiveTv;
 }
 
 class _AppLocalizationsDelegate

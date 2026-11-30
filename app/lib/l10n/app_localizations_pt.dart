@@ -771,6 +771,51 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get licenses => 'Licenças';
+
+  @override
+  String get customUserAgent => 'User-Agent personalizado';
+
+  @override
+  String get save => 'Salvar';
+
+  @override
+  String get audioSubtitles => 'Áudio e legendas';
+
+  @override
+  String get subtitleSize => 'Tamanho da legenda';
+
+  @override
+  String get subtitleFont => 'Fonte da legenda';
+
+  @override
+  String get subtitleScrim => 'Fundo da legenda';
+
+  @override
+  String get small => 'Pequeno';
+
+  @override
+  String get medium => 'Médio';
+
+  @override
+  String get large => 'Grande';
+
+  @override
+  String get addToFavorites => 'Adicionar aos favoritos';
+
+  @override
+  String get viewEpgGuide => 'Ver programação do canal';
+
+  @override
+  String get removeFromHistory => 'Remover do histórico';
+
+  @override
+  String get subtle => 'Suave';
+
+  @override
+  String get strong => 'Forte';
+
+  @override
+  String get exploreLiveTv => 'Explorar TV ao vivo';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -1539,4 +1584,49 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get licenses => 'Licenças';
+
+  @override
+  String get customUserAgent => 'User-Agent personalizado';
+
+  @override
+  String get save => 'Salvar';
+
+  @override
+  String get audioSubtitles => 'Áudio e legendas';
+
+  @override
+  String get subtitleSize => 'Tamanho da legenda';
+
+  @override
+  String get subtitleFont => 'Fonte da legenda';
+
+  @override
+  String get subtitleScrim => 'Fundo da legenda';
+
+  @override
+  String get small => 'Pequeno';
+
+  @override
+  String get medium => 'Médio';
+
+  @override
+  String get large => 'Grande';
+
+  @override
+  String get addToFavorites => 'Adicionar aos favoritos';
+
+  @override
+  String get viewEpgGuide => 'Ver programação do canal';
+
+  @override
+  String get removeFromHistory => 'Remover do histórico';
+
+  @override
+  String get subtle => 'Suave';
+
+  @override
+  String get strong => 'Forte';
+
+  @override
+  String get exploreLiveTv => 'Explorar TV ao vivo';
 }

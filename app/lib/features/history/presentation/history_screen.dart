@@ -5,6 +5,8 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../shared/widgets/state_widgets.dart';
+import '../../favorites/data/favorites_providers.dart';
+import '../../favorites/domain/favorite_channel.dart';
 import '../data/history_providers.dart';
 import '../domain/history_entry.dart';
 
@@ -25,6 +27,61 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
     if (minutes < 60) return l10n.minutesAgo(minutes);
     if (minutes < 1440) return l10n.hoursAgo(minutes ~/ 60);
     return l10n.earlier;
+  }
+
+  Future<void> _showEntryOptions(HistoryEntry entry) async {
+    final l10n = AppLocalizations.of(context)!;
+    final choice = await showModalBottomSheet<String>(
+      context: context,
+      showDragHandle: true,
+      builder: (_) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.favorite_border_rounded),
+              title: Text(l10n.addToFavorites),
+              onTap: () => Navigator.of(context).pop('favorite'),
+            ),
+            ListTile(
+              leading: const Icon(Icons.calendar_month_outlined),
+              title: Text(l10n.viewEpgGuide),
+              onTap: () => Navigator.of(context).pop('epg'),
+            ),
+            ListTile(
+              leading: const Icon(Icons.delete_outline_rounded),
+              title: Text(l10n.removeFromHistory),
+              onTap: () => Navigator.of(context).pop('remove'),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (choice == null || !mounted) return;
+    switch (choice) {
+      case 'favorite':
+        final repository = await ref.read(favoriteRepositoryProvider.future);
+        await repository.add(
+          FavoriteChannel(
+            id: entry.channelId,
+            name: entry.name,
+            logo: entry.logo,
+            createdAt: DateTime.now().toUtc(),
+          ),
+        );
+        if (mounted) {
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text(l10n.favoriteAdded)));
+        }
+      case 'epg':
+        context.push('/channel/${entry.channelId}');
+      case 'remove':
+        final repository = await ref.read(historyRepositoryProvider.future);
+        final all = await repository.all();
+        await repository.replaceAll(
+          all.where((item) => item.id != entry.id).toList(),
+        );
+    }
   }
 
   Future<void> _clear() async {
@@ -166,6 +223,8 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                     title: l10n.noHistory,
                     message: l10n.emptyMessage,
                     icon: Icons.history_toggle_off_rounded,
+                    onAction: () => context.go('/explore'),
+                    actionLabel: l10n.exploreLiveTv,
                   ),
                 )
               else
@@ -247,9 +306,18 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
             subtitle: Text(
               '${l10n.watchedLabel} ${_relativeTime(entry.watchedAt, l10n)}',
             ),
-            trailing: IconButton.filled(
-              icon: const Icon(Icons.play_arrow_rounded),
-              onPressed: () => context.push('/player/${entry.channelId}'),
+            trailing: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                IconButton.filled(
+                  icon: const Icon(Icons.play_arrow_rounded),
+                  onPressed: () => context.push('/player/${entry.channelId}'),
+                ),
+                IconButton(
+                  icon: const Icon(Icons.more_vert_rounded),
+                  onPressed: () => _showEntryOptions(entry),
+                ),
+              ],
             ),
             onTap: () => context.push('/channel/${entry.channelId}'),
           ),

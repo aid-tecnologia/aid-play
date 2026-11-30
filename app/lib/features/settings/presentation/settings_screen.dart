@@ -26,6 +26,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   static const _bufferKey = 'settings_buffer_size';
   static const _ambienceKey = 'settings_ambience';
   static const _epgDensityKey = 'settings_epg_density';
+  static const _userAgentKey = 'settings_user_agent';
+  static const _subtitleSizeKey = 'settings_subtitle_size';
+  static const _subtitleFontKey = 'settings_subtitle_font';
+  static const _subtitleScrimKey = 'settings_subtitle_scrim';
 
   final _toggles = <String, bool>{
     _lowLatency: true,
@@ -38,12 +42,22 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   String _buffer = 'balanced';
   String _ambience = 'cinema';
   String _epgDensity = 'comfortable';
+  String _subtitleSize = 'medium';
+  String _subtitleFont = 'sans';
+  String _subtitleScrim = 'soft';
+  final _userAgentController = TextEditingController();
   bool _syncing = false;
 
   @override
   void initState() {
     super.initState();
     _load();
+  }
+
+  @override
+  void dispose() {
+    _userAgentController.dispose();
+    super.dispose();
   }
 
   Future<void> _load() async {
@@ -59,6 +73,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       _buffer = prefs.getString(_bufferKey) ?? _buffer;
       _ambience = prefs.getString(_ambienceKey) ?? _ambience;
       _epgDensity = prefs.getString(_epgDensityKey) ?? _epgDensity;
+      _userAgentController.text = prefs.getString(_userAgentKey) ?? '';
+      _subtitleSize = prefs.getString(_subtitleSizeKey) ?? _subtitleSize;
+      _subtitleFont = prefs.getString(_subtitleFontKey) ?? _subtitleFont;
+      _subtitleScrim = prefs.getString(_subtitleScrimKey) ?? _subtitleScrim;
     });
   }
 
@@ -79,10 +97,21 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           _ambience = value;
         case _epgDensityKey:
           _epgDensity = value;
+        case _subtitleSizeKey:
+          _subtitleSize = value;
+        case _subtitleFontKey:
+          _subtitleFont = value;
+        case _subtitleScrimKey:
+          _subtitleScrim = value;
       }
     });
     final prefs = await ref.read(appPreferencesProvider.future);
     await prefs.setString(key, value);
+  }
+
+  Future<void> _saveUserAgent() async {
+    final prefs = await ref.read(appPreferencesProvider.future);
+    await prefs.setString(_userAgentKey, _userAgentController.text.trim());
   }
 
   Future<void> _syncNow() async {
@@ -241,6 +270,41 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 value: _toggles[_wifiOnly] ?? false,
                 onChanged: (value) => _setBool(_wifiOnly, value),
               ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.customUserAgent,
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    const SizedBox(height: 8),
+                    TextField(
+                      controller: _userAgentController,
+                      maxLines: 2,
+                      decoration: InputDecoration(
+                        hintText: 'AID Play / Android',
+                        filled: true,
+                        fillColor: colors.surfaceContainerHigh,
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: BorderSide.none,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: FilledButton.icon(
+                        onPressed: _saveUserAgent,
+                        icon: const Icon(Icons.save_outlined, size: 18),
+                        label: Text(l10n.save),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ],
           ),
           _Section(
@@ -274,6 +338,56 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   (value: 'comfortable', label: l10n.comfortable),
                 ],
                 onChanged: (value) => _setString(_epgDensityKey, value),
+              ),
+            ],
+          ),
+          _Section(
+            title: l10n.audioSubtitles,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+                child: Container(
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: colors.surfaceContainerHigh,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Text(
+                    'GOAAAL!',
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                      color: colors.onSurface,
+                      backgroundColor: colors.surface.withValues(alpha: 0.6),
+                    ),
+                  ),
+                ),
+              ),
+              _Segmented<String>(
+                label: l10n.subtitleSize,
+                value: _subtitleSize,
+                items: [
+                  (value: 'small', label: l10n.small),
+                  (value: 'medium', label: l10n.medium),
+                  (value: 'large', label: l10n.large),
+                ],
+                onChanged: (value) => _setString(_subtitleSizeKey, value),
+              ),
+              _Segmented<String>(
+                label: l10n.subtitleFont,
+                value: _subtitleFont,
+                items: [
+                  (value: 'sans', label: 'Inter'),
+                  (value: 'serif', label: 'Serif'),
+                ],
+                onChanged: (value) => _setString(_subtitleFontKey, value),
+              ),
+              _Segmented<String>(
+                label: l10n.subtitleScrim,
+                value: _subtitleScrim,
+                items: [
+                  (value: 'soft', label: l10n.subtle),
+                  (value: 'strong', label: l10n.strong),
+                ],
+                onChanged: (value) => _setString(_subtitleScrimKey, value),
               ),
             ],
           ),
