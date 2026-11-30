@@ -28,20 +28,30 @@ class VideoPlayerAdapter implements VideoPlayerPort {
   @override
   Future<void> prepare(String url) async {
     _emit(const PlayerState(PlaybackStatus.loading));
-    await _controller?.dispose();
-    _controller = (factory ?? VideoPlayerController.networkUrl)(Uri.parse(url));
-    _controller!.addListener(_onControllerChanged);
+    final previous = _controller;
+    previous?.removeListener(_onControllerChanged);
+    final controller =
+        (factory ?? VideoPlayerController.networkUrl)(Uri.parse(url));
+    _controller = controller;
+    controller.addListener(_onControllerChanged);
     try {
-      await _controller!.initialize();
+      await controller.initialize();
       _emit(
         PlayerState(
-          _controller!.value.isPlaying
+          controller.value.isPlaying
               ? PlaybackStatus.ready
               : PlaybackStatus.paused,
         ),
       );
     } catch (error) {
       _emit(PlayerState(PlaybackStatus.error, '$error'));
+    }
+    if (previous != null && !identical(previous, controller)) {
+      // O VideoPlayer widget ainda pode referenciar o controller antigo neste
+      // frame; descartá-lo antes da reconstrução gera "No active player with ID".
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!_state.isClosed) unawaited(previous.dispose());
+      });
     }
   }
 

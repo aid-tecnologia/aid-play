@@ -48,6 +48,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
   PlayerState _playerState = const PlayerState(PlaybackStatus.initial);
   bool _isFullscreen = false;
   bool _historyRecorded = false;
+  final _failedSources = <int>{};
 
   static const _fallbackTimeout = Duration(seconds: 8);
   static const _controlsTimeout = Duration(seconds: 4);
@@ -106,14 +107,23 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
   }
 
   void _useNextSource() {
-    if (!mounted || _sourceIndex + 1 >= _streams.length) return;
-    unawaited(
-      AppTelemetry.logEvent('source_fallback', {
-        'channel_id': widget.channelId,
-        'from_source': _sourceIndex,
-      }),
-    );
-    unawaited(_prepare(_sourceIndex + 1));
+    if (!mounted || _streams.isEmpty) return;
+    _failedSources.add(_sourceIndex);
+    // Tenta todas as fontes do canal, including as que estão antes da atual.
+    // Quando todas falharam, mantém a mensagem de erro em vez de girar em loop.
+    for (var offset = 1; offset < _streams.length; offset++) {
+      final next = (_sourceIndex + offset) % _streams.length;
+      if (_failedSources.contains(next)) continue;
+      unawaited(
+        AppTelemetry.logEvent('source_fallback', {
+          'channel_id': widget.channelId,
+          'from_source': _sourceIndex,
+          'to_source': next,
+        }),
+      );
+      unawaited(_prepare(next));
+      return;
+    }
   }
 
   Future<void> _prepare(int index) async {
@@ -655,7 +665,10 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
                   '${l10n.source} ${index + 1} • ${_streams[index].format.toUpperCase()}',
                 ),
                 selected: selected,
-                onSelected: (_) => unawaited(_prepare(index)),
+                onSelected: (_) {
+                  _failedSources.clear();
+                  unawaited(_prepare(index));
+                },
               );
             }),
           ),

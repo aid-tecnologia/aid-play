@@ -5,9 +5,14 @@ import 'package:material_ui/material_ui.dart';
 
 /// Porta falsa para widget tests — sem plugin de vídeo nem rede.
 class FakeVideoPlayerPort implements VideoPlayerPort {
-  FakeVideoPlayerPort({this.failFirstSource = false, this.failAll = false});
+  FakeVideoPlayerPort({
+    this.failFirstSource = false,
+    this.failSecondSource = false,
+    this.failAll = false,
+  });
 
   final bool failFirstSource;
+  final bool failSecondSource;
   final bool failAll;
   final _state = StreamController<PlayerState>.broadcast();
 
@@ -27,7 +32,10 @@ class FakeVideoPlayerPort implements VideoPlayerPort {
   Future<void> prepare(String url) async {
     preparedUrls.add(url);
     _state.add(const PlayerState(PlaybackStatus.loading));
-    final shouldFail = failAll || (failFirstSource && preparedUrls.length == 1);
+    final shouldFail =
+        failAll ||
+        (failFirstSource && preparedUrls.length == 1) ||
+        (failSecondSource && preparedUrls.length == 2);
     if (shouldFail) {
       _state.add(const PlayerState(PlaybackStatus.error, 'Fonte indisponível'));
     } else {

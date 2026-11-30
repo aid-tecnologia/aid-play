@@ -268,6 +268,31 @@ void main() {
     expect(find.textContaining('Fonte 2'), findsWidgets);
   });
 
+  testWidgets('player volta para fonte anterior quando a última falha', (
+    tester,
+  ) async {
+    final port = FakeVideoPlayerPort(failSecondSource: true);
+    await pumpApp(
+      tester,
+      location: '/player/Globo.br',
+      overrides: [
+        videoPlayerPortProvider('Globo.br').overrideWith((ref) => port),
+      ],
+    );
+    await settle(tester);
+    final primeira = port.preparedUrls.first;
+
+    await tester.ensureVisible(find.textContaining('Fonte 2').first);
+    await tester.pump();
+    await tester.tap(find.textContaining('Fonte 2').first);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 700));
+    await settle(tester);
+
+    expect(port.preparedUrls.length, greaterThanOrEqualTo(3));
+    expect(port.preparedUrls.last, primeira);
+  });
+
   testWidgets('favoritos lista e remove itens locais', (tester) async {
     await pumpApp(
       tester,

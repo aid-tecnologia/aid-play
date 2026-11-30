@@ -51,3 +51,14 @@ medições em `docs/product/device-matrix.md`. O critério de aceite "primeiro
 frame ≤ 5 s" continua válido, mas "reprodução fluída" só é garantida em
 dispositivos com codec de hardware; quando o catálogo oferece renderizações
 menores, elas devem ser preferidas nesses aparelhos.
+
+**Atualização 2 (30/11/2026) — fallback completo e troca de controller:**
+
+- O fallback passa a tentar **todas** as fontes do canal, voltando ao início da
+  lista quando a última falha (`_failedSources` evita loops). Antes, selecionar
+  manualmente uma fonte morta deixava o usuário preso no estado de erro.
+- O adapter `video_player` passou a descartar o controller anterior **após o
+  frame** da reconstrução do `VideoPlayer`; descartá-lo durante `prepare()`
+  causava `Bad state: No active player with ID ...` na troca rápida de fontes.
+- Validado no Moto Z3 Play: ao escolher a Fonte 2 do ESPN (fora do ar), o app
+  volta automaticamente para a Fonte 1 e retoma a reprodução.

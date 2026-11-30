@@ -63,6 +63,8 @@ Data: 29–30/11/2026. Ambiente: Flutter 3.50.1, dispositivo físico M8 4G (Andr
 | 13 | **ESPN.br falhava com `Source error`**: fontes HLS são HTTP e o Android bloqueia cleartext por padrão | `network_security_config.xml` com `cleartextTrafficPermitted="true"`; validado no aparelho |
 | 14 | **ESPN.br tinha só uma fonte (a fora do ar)**: o catálogo repete `ESPN.br@SD` em duas URLs e o SQLite usava `id` como `PRIMARY KEY`, descartando uma | Chave composta `(channel_id, id, url)` + migração v2 com re-sync; importador desambigua ids repetidos. Aparelho passou a exibir 2 fontes e reproduziu a fonte 1080p |
 | 15 | **Canais listados como "AO VIVO" sem fonte reproduzível**: 418 canais ativos no catálogo tinham apenas fontes `[Geo-blocked]` | Importador rejeita `geo-block`/`geoblock`; migração v3 desativa no app canais sem fonte válida e listagens filtram `active = 1`. Validado no Moto Z3: zero ativos sem fonte; `AMC.us`/`CartoonNetwork.us` fora da lista, `ESPN.br` mantido |
+| 16 | **Relatório de saúde nunca era usado**: 234 streams inválidos detectados (39 com falha permanente) continuavam publicados | Importador consome `invalid-streams.json` e descarta `http_error`/`invalid_playlist`; timeouts e erros de rede permanecem. Próxima regeneração do catálogo aplica o filtro |
+| 17 | **Fonte morta prendia o usuário no erro** e a troca rápida gerava `Bad state: No active player with ID` | Fallback percorre todas as fontes (com volta ao início) e o adapter descarta o controller antigo após o frame. Validado no Moto Z3: Fonte 2 do ESPN falha e o app retoma sozinho na Fonte 1 |
 
 ## 5. Pendências / lacunas conhecidas (não bloqueiam a publicação)
 
