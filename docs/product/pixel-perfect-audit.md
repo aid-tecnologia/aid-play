@@ -130,8 +130,8 @@ Isso resolve o item "logo ausente" levantado na auditoria, mas **não altera os 
 
 - ✅ **1. Inter + escala tipográfica** — fonte variável embarcada em `app/assets/fonts/`, `textTheme` explícito com os 15 estilos do `DESIGN.md` (commit `8431e68`).
 - ✅ **2. Tokens de superfície** — `surfaceContainer*` fixados com `AppColors` e cobertos por testes de regressão (commit `8431e68`).
-- ⏳ **3. Assets/thumbnails** — depende de definir origem das imagens no catálogo (bloqueio de produto, não de código).
-- ⏳ **4. Componentes base** — AppBar translúcida com blur, chips/pills e nav h-20 ainda pendentes. Já feitos: radius 12 nos cards (`5f02087`), splash com auras/estados progressivos/loader determinístico (`5f02087`) e slides 2–3 do onboarding alinhados às specs (`64d50f5`).
+- ✅ **3. Assets/thumbnails — decisão: manter como está.** O catálogo expõe apenas `logo` (`catalog_models.dart:32`, `parse.py:180`) e `ChannelCard` usa esse logo sobre fundo escuro. Não haverá campo `thumbnail` nem URLs das specs; a diferença em relação às fotos dos protótipos passa a ser **limitação Aceita**, não pendência.
+- ⏳ **4. Componentes base** — AppBar translúcida com blur e chips/pills ainda pendentes. Já feitos: radius 12 nos cards (`5f02087`), splash com auras/estados progressivos/loader determinístico (`5f02087`), slides 2–3 do onboarding alinhados às specs (`64d50f5`) e nav inferior translúcida com blur (`main_shell.dart`).
 - ⏳ **5–7. Capturas, golden tests e reclassificação** — capturas começaram no dispositivo; falta o conjunto completo das 18 telas.
 
 Validação após os itens 1–2: `flutter analyze` limpo e **94 testes Dart passando**.
