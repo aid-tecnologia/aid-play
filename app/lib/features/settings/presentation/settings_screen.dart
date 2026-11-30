@@ -2,6 +2,7 @@ import 'package:aid_play/core/preferences/preferences_providers.dart';
 import 'package:aid_play/core/sync/user_sync_service.dart';
 import 'package:aid_play/features/catalog/application/catalog_providers.dart';
 import 'package:aid_play/l10n/app_localizations.dart';
+import 'package:aid_play/shared/widgets/app_logo.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -104,7 +105,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final colors = Theme.of(context).colorScheme;
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.settings)),
+      appBar: AppBar(
+        leading: const AppBarLogo(),
+        title: Text(l10n.settings),
+      ),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 32),
         children: [

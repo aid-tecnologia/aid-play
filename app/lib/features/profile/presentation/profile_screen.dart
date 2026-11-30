@@ -6,6 +6,7 @@ import 'package:aid_play/features/favorites/data/favorites_providers.dart';
 import 'package:aid_play/features/history/data/history_providers.dart';
 import 'package:aid_play/features/ratings/data/rating_providers.dart';
 import 'package:aid_play/l10n/app_localizations.dart';
+import 'package:aid_play/shared/widgets/app_logo.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -34,6 +35,7 @@ class ProfileScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
+        leading: const AppBarLogo(),
         title: Text(l10n.profile),
         actions: [
           IconButton(

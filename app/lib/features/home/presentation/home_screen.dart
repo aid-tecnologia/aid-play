@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../history/data/history_providers.dart';
 import '../../history/domain/history_entry.dart';
 import '../../../shared/utils/country_flag.dart';
+import '../../../shared/widgets/app_logo.dart';
 import '../../../shared/widgets/channel_card.dart';
 import '../../../shared/widgets/section_header.dart';
 import '../../../shared/widgets/state_widgets.dart';
@@ -40,16 +41,9 @@ class HomeScreen extends ConsumerWidget {
         leadingWidth: 52,
         leading: Padding(
           padding: const EdgeInsets.only(left: 12),
-          child: Container(
-            decoration: BoxDecoration(
-              color: colors.surfaceContainerHigh,
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Icon(
-              Icons.play_arrow_rounded,
-              color: colors.primary,
-              size: 22,
-            ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(8),
+            child: const AppLogo(size: 40),
           ),
         ),
         title: Text(l10n.home),

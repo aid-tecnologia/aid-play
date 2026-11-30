@@ -1,4 +1,5 @@
 import 'package:aid_play/l10n/app_localizations.dart';
+import 'package:aid_play/shared/widgets/app_logo.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -51,7 +52,10 @@ class _ChannelListScreenState extends ConsumerState<ChannelListScreen> {
         widget.category ?? widget.country?.toUpperCase() ?? l10n.liveChannels;
 
     return Scaffold(
-      appBar: AppBar(title: Text(title)),
+      appBar: AppBar(
+        leading: const AppBarLogo(),
+        title: Text(title),
+      ),
       body: page.when(
         loading: () => const LoadingState(),
         error: (error, _) => ErrorState(

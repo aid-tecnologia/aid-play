@@ -9,6 +9,8 @@ import 'dart:async';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../shared/widgets/app_logo.dart';
+
 import 'auth_widgets.dart';
 
 /// Tela de entrada fiel ao protótipo `aid_play_sign_in` (rota `/sign-in`).
@@ -96,18 +98,9 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
         ),
         title: Row(
           children: [
-            Container(
-              width: 30,
-              height: 30,
-              decoration: BoxDecoration(
-                color: colors.surfaceContainerHigh,
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Icon(
-                Icons.smart_display_rounded,
-                size: 18,
-                color: colors.primary,
-              ),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: const AppLogo(size: 30),
             ),
             const SizedBox(width: 8),
             Expanded(

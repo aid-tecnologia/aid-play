@@ -3,6 +3,7 @@ import 'package:aid_play/features/comments/domain/comment.dart';
 import 'package:aid_play/features/comments/presentation/comments_section.dart';
 import 'package:aid_play/features/catalog/application/catalog_providers.dart';
 import 'package:aid_play/l10n/app_localizations.dart';
+import 'package:aid_play/shared/widgets/app_logo.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -64,7 +65,11 @@ class _RatingsReviewsScreenState extends ConsumerState<RatingsReviewsScreen> {
     final channelLogo = widget.channelLogo ?? catalogChannel.value?.logo;
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.viewerRatings), centerTitle: true),
+      appBar: AppBar(
+        leading: const AppBarLogo(),
+        title: Text(l10n.viewerRatings),
+        centerTitle: true,
+      ),
       body: ratings.when(
         loading: () => const LoadingState(),
         error: (error, _) => ErrorState(

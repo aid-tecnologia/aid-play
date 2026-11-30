@@ -98,6 +98,12 @@ Legenda: **P** = parcial (seções/elementos faltando) · **E** = estruturalment
 
 **Contagem final (18 entradas):** **0 pixel-perfect · 8 estruturalmente fiéis · 10 parciais.**
 
+## Atualização de 30/11/2026 — logo do projeto
+
+O usuário forneceu `specs/logo.jpeg` (1024×1024, marca "aid" em quatro quadrantes). O asset foi copiado para `app/assets/images/logo.jpeg`, registrado em `app/pubspec.yaml` e exposto por `AppLogo`/`AppBarLogo` (`app/lib/shared/widgets/app_logo.dart`, com fallback para ícone caso o asset falte). A marca substituiu ícones genéricos em 13 telas: splash, home, Sign In, Sign Up, Forgot Password, Explore, Categoria, Detalhes do canal, Player, Histórico, Perfil, Configurações e Avaliações.
+
+Isso resolve o item "logo ausente" levantado na auditoria, mas **não altera os vereditos**: o arquivo é JPEG com fundo escuro (sem canal alfa), enquanto as specs usam logo SVG/PNG sobre fundo transparente; além disso, permanecem os bloqueadores de tipografia, superfícies e thumbnails.
+
 ## O que está de fato validado
 
 - Paleta primária canônica e `Brightness.dark` com teste de regressão (`app/test/core/theme/app_theme_test.dart`).

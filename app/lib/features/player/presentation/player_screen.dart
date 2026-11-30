@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:ui' as ui;
 
 import 'package:aid_play/l10n/app_localizations.dart';
+import 'package:aid_play/shared/widgets/app_logo.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -200,6 +201,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
 
     return Scaffold(
       appBar: AppBar(
+        leading: const AppBarLogo(),
         title: Text(l10n.livePlayer),
         actions: [
           CircleAvatar(

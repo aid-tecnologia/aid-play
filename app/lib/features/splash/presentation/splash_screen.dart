@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/storage/storage_providers.dart';
+import '../../../shared/widgets/app_logo.dart';
 
 /// Splash fiel ao protótipo `aid_play_splash_screen`.
 class SplashScreen extends ConsumerStatefulWidget {
@@ -66,10 +67,9 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                         ),
                       ],
                     ),
-                    child: Icon(
-                      Icons.play_arrow_rounded,
-                      size: 58,
-                      color: colors.primary,
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(26),
+                      child: const AppLogo(size: 108, fit: BoxFit.cover),
                     ),
                   ),
                   Positioned(
