@@ -75,6 +75,23 @@ class ParseTests(unittest.TestCase):
         self.assertEqual(report.streams_valid, 1)
         self.assertEqual(report.streams_rejected, 3)
 
+    def test_streams_geo_blocked_sao_rejeitados(self) -> None:
+        # ADR-008: fonte com geobloqueio nunca deve virar "AO VIVO" no app.
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            (directory / "br.m3u").write_text(
+                "#EXTM3U\n"
+                '#EXTINF:-1 tvg-id="Globo.br@SD",Globo SD [Geo-blocked]\n'
+                "https://example.invalid/geo.m3u8\n"
+                '#EXTINF:-1 tvg-id="Globo.br@HD",Globo HD\n'
+                "https://example.invalid/hd.m3u8\n",
+                encoding="utf-8",
+            )
+            report = Report()
+            streams = parse_streams(directory, report, {"Globo.br"})
+            self.assertEqual([item["name"] for item in streams], ["Globo HD"])
+            self.assertEqual(report.reasons["geo_blocked"], 1)
+
     def test_resolucao_de_alias_com_ciclo(self) -> None:
         # Ciclos não têm canônico: o importador preserva o ID original para não corromper referências.
         aliases = {"A.tv": "B.tv", "B.tv": "A.tv"}

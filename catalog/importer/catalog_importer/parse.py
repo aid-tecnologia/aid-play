@@ -245,6 +245,12 @@ def parse_streams(m3u_dir: Path, report: Report, valid_ids: set[str]) -> list[di
                 report.streams_rejected += 1
                 report.reject("unknown_channel")
                 continue
+            # ADR-008: não publicar fontes com geobloqueio conhecido — elas
+            # aparecem como "AO VIVO" no app, mas nunca reproduzem.
+            if "geo-block" in stream["name"].lower() or "geoblock" in stream["name"].lower():
+                report.streams_rejected += 1
+                report.reject("geo_blocked")
+                continue
             key = (stream["channelId"], stream["url"])
             if key in seen:
                 report.streams_rejected += 1

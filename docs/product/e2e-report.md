@@ -62,6 +62,7 @@ Data: 29–30/11/2026. Ambiente: Flutter 3.50.1, dispositivo físico M8 4G (Andr
 | 12 | **Player falhava no M8 4G (API 29)**: `OMX.MTK.VIDEO.DECODER.AVC` dava `start failed` e o ExoPlayer não tentava o codec de software | Fork local mínimo do `video_player_android` com `setEnableDecoderFallback(true)`; validado no aparelho com `+MaisUm.br` |
 | 13 | **ESPN.br falhava com `Source error`**: fontes HLS são HTTP e o Android bloqueia cleartext por padrão | `network_security_config.xml` com `cleartextTrafficPermitted="true"`; validado no aparelho |
 | 14 | **ESPN.br tinha só uma fonte (a fora do ar)**: o catálogo repete `ESPN.br@SD` em duas URLs e o SQLite usava `id` como `PRIMARY KEY`, descartando uma | Chave composta `(channel_id, id, url)` + migração v2 com re-sync; importador desambigua ids repetidos. Aparelho passou a exibir 2 fontes e reproduziu a fonte 1080p |
+| 15 | **Canais listados como "AO VIVO" sem fonte reproduzível**: 418 canais ativos no catálogo tinham apenas fontes `[Geo-blocked]` | Importador rejeita `geo-block`/`geoblock`; migração v3 desativa no app canais sem fonte válida e listagens filtram `active = 1`. Validado no Moto Z3: zero ativos sem fonte; `AMC.us`/`CartoonNetwork.us` fora da lista, `ESPN.br` mantido |
 
 ## 5. Pendências / lacunas conhecidas (não bloqueiam a publicação)
 

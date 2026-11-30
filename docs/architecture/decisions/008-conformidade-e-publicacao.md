@@ -25,3 +25,21 @@ O AID Play agrega streams de terceiros obtidos do IPTV-org. O aplicativo não ho
 
 - **Publicar sem curadoria:** risco de remoção da loja e danos à marca.
 - **Hospedar os streams:** custo proibitivo e risco legal muito maior.
+
+## Atualização (30/11/2026) — geobloqueio efetivo
+
+A regra "não incluir geobloqueio conhecido" estava apenas documentada: o
+importador publicava as fontes `[Geo-blocked]` do IPTV-org e o app as exibia
+como "AO VIVO", embora nunca reproduzissem. No catálogo publicado havia 418
+canais ativos cujas únicas fontes eram geo-bloqueadas.
+
+Decisão: aplicar a regra em duas camadas:
+1. `parse_streams` rejeita fontes com `geo-block`/`geoblock` no nome e contabiliza
+   o motivo no relatório (`geo_blocked`), para gerações futuras do catálogo.
+2. O SQLite do app (migração v3) desativa canais sem fonte reproduzível e a
+   consulta de listagens filtra `active = 1`. Isso corrige imediatamente o
+   catálogo já publicado, sem precisar regenerar todos os chunks.
+
+Validação no Moto Z3 Play: `user_version 3`, 3.164 canais ativos (antes 9.577),
+zero ativos sem fonte e zero ativos somente com geo-block; `AMC.us` e
+`CartoonNetwork.us` saíram das listagens, `ESPN.br` permaneceu.

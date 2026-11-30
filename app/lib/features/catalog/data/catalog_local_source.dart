@@ -41,11 +41,19 @@ class SqliteCatalogSource implements CatalogLocalSource {
 
   final Database _db;
 
+  static const _deactivateWithoutPlayableStreams = '''
+    UPDATE channels SET active = 0 WHERE id NOT IN (
+      SELECT DISTINCT channel_id FROM streams
+      WHERE lower(name) NOT LIKE '%geo-block%'
+        AND lower(name) NOT LIKE '%geoblock%'
+    )
+  ''';
+
   static Future<SqliteCatalogSource> create() async {
     final directory = await getApplicationDocumentsDirectory();
     final db = await openDatabase(
       p.join(directory.path, 'aid_play_catalog.db'),
-      version: 2,
+      version: 3,
       onCreate: (database, _) async {
         await _createSchema(database);
       },
@@ -79,6 +87,11 @@ class SqliteCatalogSource implements CatalogLocalSource {
           await database.execute(
             "DELETE FROM meta WHERE key = 'manifest_version'",
           );
+        }
+        if (oldVersion < 3) {
+          // Canais cujas únicas fontes têm geobloqueio apareciam como
+          // "AO VIVO" mas nunca reproduziam (ADR-008).
+          await database.execute(_deactivateWithoutPlayableStreams);
         }
       },
     );
@@ -161,6 +174,7 @@ class SqliteCatalogSource implements CatalogLocalSource {
         'format': stream.format,
       }, conflictAlgorithm: ConflictAlgorithm.replace);
     }
+    batch.execute(_deactivateWithoutPlayableStreams);
     for (final entry in aliases.entries) {
       batch.insert('aliases', {
         'old_id': entry.key,
@@ -172,7 +186,7 @@ class SqliteCatalogSource implements CatalogLocalSource {
 
   @override
   Future<CatalogPage> query(CatalogQuery query) async {
-    final buffer = StringBuffer();
+    final buffer = StringBuffer('active = 1 AND ');
     final arguments = <Object>[];
 
     final country = query.country;
@@ -224,6 +238,7 @@ class SqliteCatalogSource implements CatalogLocalSource {
     final rows = await _db.query(
       'channels',
       columns: ['country', 'languages', 'categories'],
+      where: 'active = 1',
     );
     final countries = <String, int>{};
     final languages = <String, int>{};

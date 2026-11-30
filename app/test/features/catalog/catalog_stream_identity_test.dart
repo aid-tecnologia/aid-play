@@ -13,6 +13,15 @@ void main() {
     expect(source, contains("DELETE FROM meta WHERE key = 'manifest_version'"));
   });
 
+  test('canais sem fonte reproduzível são desativados e saem das listagens', () {
+    final source = File(
+      'lib/features/catalog/data/catalog_local_source.dart',
+    ).readAsStringSync();
+    expect(source, contains("lower(name) NOT LIKE '%geo-block%'"));
+    expect(source, contains("lower(name) NOT LIKE '%geoblock%'"));
+    expect(source, contains("StringBuffer('active = 1 AND ')"));
+  });
+
   test('Android permite cleartext para as fontes HTTP do catálogo', () {
     final manifest = File('android/app/src/main/AndroidManifest.xml')
         .readAsStringSync();
