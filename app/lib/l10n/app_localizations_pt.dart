@@ -865,6 +865,39 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get close => 'Fechar';
+
+  @override
+  String get streamingNodeReady => 'Nó de streaming pronto';
+
+  @override
+  String get aidCloudSync => 'AID Cloud Sync';
+
+  @override
+  String get cloudSyncReadyBody =>
+      'Backup instantâneo pronto para mais de 12 feeds ao vivo de esportes e cinema';
+
+  @override
+  String get signInToAidPlay => 'Entrar no AID Play';
+
+  @override
+  String get orContinueWith => 'Ou continue com';
+
+  @override
+  String get rememberDevice => 'Lembrar dispositivo';
+
+  @override
+  String get tvCode => 'Código da TV';
+
+  @override
+  String get browseAsGuest => 'Navegar como convidado';
+
+  @override
+  String get guestAccessBody =>
+      'Acesso instantâneo aos canais de transmissão não criptografados';
+
+  @override
+  String get protectedBy =>
+      'Protegido pelo Protocolo de Segurança e Privacidade da AID Tecnologia';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -1727,4 +1760,37 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get close => 'Fechar';
+
+  @override
+  String get streamingNodeReady => 'Nó de streaming pronto';
+
+  @override
+  String get aidCloudSync => 'AID Cloud Sync';
+
+  @override
+  String get cloudSyncReadyBody =>
+      'Backup instantâneo pronto para mais de 12 feeds ao vivo de esportes e cinema';
+
+  @override
+  String get signInToAidPlay => 'Entrar no AID Play';
+
+  @override
+  String get orContinueWith => 'Ou continue com';
+
+  @override
+  String get rememberDevice => 'Lembrar dispositivo';
+
+  @override
+  String get tvCode => 'Código da TV';
+
+  @override
+  String get browseAsGuest => 'Navegar como convidado';
+
+  @override
+  String get guestAccessBody =>
+      'Acesso instantâneo aos canais de transmissão não criptografados';
+
+  @override
+  String get protectedBy =>
+      'Protegido pelo Protocolo de Segurança e Privacidade da AID Tecnologia';
 }

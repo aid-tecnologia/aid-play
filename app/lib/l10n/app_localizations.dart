@@ -1782,6 +1782,66 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Fechar'**
   String get close;
+
+  /// streamingNodeReady
+  ///
+  /// In pt, this message translates to:
+  /// **'Nó de streaming pronto'**
+  String get streamingNodeReady;
+
+  /// aidCloudSync
+  ///
+  /// In pt, this message translates to:
+  /// **'AID Cloud Sync'**
+  String get aidCloudSync;
+
+  /// cloudSyncReadyBody
+  ///
+  /// In pt, this message translates to:
+  /// **'Backup instantâneo pronto para mais de 12 feeds ao vivo de esportes e cinema'**
+  String get cloudSyncReadyBody;
+
+  /// signInToAidPlay
+  ///
+  /// In pt, this message translates to:
+  /// **'Entrar no AID Play'**
+  String get signInToAidPlay;
+
+  /// orContinueWith
+  ///
+  /// In pt, this message translates to:
+  /// **'Ou continue com'**
+  String get orContinueWith;
+
+  /// rememberDevice
+  ///
+  /// In pt, this message translates to:
+  /// **'Lembrar dispositivo'**
+  String get rememberDevice;
+
+  /// tvCode
+  ///
+  /// In pt, this message translates to:
+  /// **'Código da TV'**
+  String get tvCode;
+
+  /// browseAsGuest
+  ///
+  /// In pt, this message translates to:
+  /// **'Navegar como convidado'**
+  String get browseAsGuest;
+
+  /// guestAccessBody
+  ///
+  /// In pt, this message translates to:
+  /// **'Acesso instantâneo aos canais de transmissão não criptografados'**
+  String get guestAccessBody;
+
+  /// protectedBy
+  ///
+  /// In pt, this message translates to:
+  /// **'Protegido pelo Protocolo de Segurança e Privacidade da AID Tecnologia'**
+  String get protectedBy;
 }
 
 class _AppLocalizationsDelegate

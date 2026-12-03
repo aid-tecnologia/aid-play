@@ -136,7 +136,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                       ),
                       const SizedBox(width: 8),
                       Text(
-                        l10n.online.toUpperCase(),
+                        l10n.streamingNodeReady.toUpperCase(),
                         style: textTheme.labelMedium?.copyWith(
                           color: colors.secondary,
                           letterSpacing: 1,
@@ -170,8 +170,8 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
               const SizedBox(height: 20),
               AuthStatusCard(
                 icon: Icons.cloud_sync_rounded,
-                title: l10n.accountSync,
-                body: l10n.cloudSyncBody,
+                title: l10n.aidCloudSync,
+                body: l10n.cloudSyncReadyBody,
               ),
               const SizedBox(height: 24),
               TextField(
@@ -219,7 +219,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                         ),
                         Flexible(
                           child: Text(
-                            l10n.syncedLocally,
+                            l10n.rememberDevice,
                             style: textTheme.bodySmall?.copyWith(
                               color: colors.onSurfaceVariant,
                             ),
@@ -239,13 +239,13 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                 const SizedBox(height: 12),
               ],
               AuthPrimaryButton(
-                label: l10n.signIn,
+                label: l10n.signInToAidPlay,
                 loading: _loading,
                 onPressed: _submit,
                 icon: Icons.login_rounded,
               ),
               const SizedBox(height: 24),
-              AuthDivider(label: l10n.enterDetails),
+              AuthDivider(label: l10n.orContinueWith),
               const SizedBox(height: 12),
               Row(
                 children: [
@@ -264,18 +264,47 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                   ),
                 ],
               ),
-              const SizedBox(height: 20),
-              AuthStatusCard(
-                icon: Icons.live_tv_rounded,
-                title: l10n.appName,
-                body: l10n.explore,
+              const SizedBox(height: 16),
+              OutlinedButton.icon(
+                onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(l10n.comingSoon)),
+                ),
+                icon: const Icon(Icons.qr_code_scanner_rounded),
+                label: Text(l10n.tvCode),
               ),
-              const SizedBox(height: 8),
-              Align(
-                alignment: Alignment.centerRight,
-                child: TextButton(
-                  onPressed: () => context.go('/'),
-                  child: Text(l10n.explore),
+              const SizedBox(height: 12),
+              Container(
+                padding: const EdgeInsets.fromLTRB(14, 10, 6, 10),
+                decoration: BoxDecoration(
+                  color: colors.surfaceContainerLow,
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: Row(
+                  children: [
+                    Icon(Icons.live_tv_rounded, color: colors.secondary),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            l10n.browseAsGuest,
+                            style: textTheme.titleSmall,
+                          ),
+                          Text(
+                            l10n.guestAccessBody,
+                            style: textTheme.bodySmall?.copyWith(
+                              color: colors.onSurfaceVariant,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: () => context.go('/'),
+                      child: Text(l10n.explore),
+                    ),
+                  ],
                 ),
               ),
               const SizedBox(height: 12),
@@ -294,15 +323,18 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Icon(
-                    Icons.verified_user_outlined,
-                    size: 14,
+                    Icons.lock_person_rounded,
+                    size: 16,
                     color: colors.secondary,
                   ),
                   const SizedBox(width: 6),
-                  Text(
-                    l10n.verified,
-                    style: textTheme.labelSmall?.copyWith(
-                      color: colors.onSurfaceVariant,
+                  Flexible(
+                    child: Text(
+                      l10n.protectedBy,
+                      textAlign: TextAlign.center,
+                      style: textTheme.labelSmall?.copyWith(
+                        color: colors.onSurfaceVariant,
+                      ),
                     ),
                   ),
                 ],
