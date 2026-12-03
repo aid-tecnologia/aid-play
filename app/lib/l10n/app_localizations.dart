@@ -1974,6 +1974,12 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Falar com o suporte AID'**
   String get contactSupport;
+
+  /// resendIn
+  ///
+  /// In pt, this message translates to:
+  /// **'Reenviar em {seconds}s'**
+  String resendIn(int seconds);
 }
 
 class _AppLocalizationsDelegate

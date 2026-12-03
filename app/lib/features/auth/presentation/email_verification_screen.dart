@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:aid_play/features/auth/data/auth_providers.dart';
 import 'package:aid_play/features/auth/domain/auth_failure.dart';
 import 'package:aid_play/l10n/app_localizations.dart';
@@ -27,12 +29,28 @@ class _EmailVerificationScreenState
   bool _loading = false;
   String? _error;
   String? _info;
+  int _cooldown = 0;
+  Timer? _cooldownTimer;
 
   @override
   void dispose() {
+    _cooldownTimer?.cancel();
     _codeController.dispose();
     _codeFocus.dispose();
     super.dispose();
+  }
+
+  void _startCooldown() {
+    _cooldownTimer?.cancel();
+    setState(() => _cooldown = 30);
+    _cooldownTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (!mounted) {
+        timer.cancel();
+        return;
+      }
+      setState(() => _cooldown--);
+      if (_cooldown <= 0) timer.cancel();
+    });
   }
 
   Future<void> _resend() async {
@@ -52,6 +70,7 @@ class _EmailVerificationScreenState
           );
       if (!mounted) return;
       setState(() => _info = l10n.verificationSent);
+      _startCooldown();
     } on AuthFailure catch (failure) {
       if (!mounted) return;
       setState(() => _error = failure.message);
@@ -257,8 +276,12 @@ class _EmailVerificationScreenState
                 children: [
                   Text(l10n.resendCode, style: textTheme.bodyMedium),
                   TextButton(
-                    onPressed: _loading ? null : _resend,
-                    child: Text(l10n.resendCode),
+                    onPressed: _loading || _cooldown > 0 ? null : _resend,
+                    child: Text(
+                      _cooldown > 0
+                          ? l10n.resendIn(_cooldown)
+                          : l10n.resendCode,
+                    ),
                   ),
                 ],
               ),

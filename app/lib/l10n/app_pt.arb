@@ -1084,5 +1084,10 @@
   "needHelp": "Ainda com problemas?",
   "@needHelp": { "description": "needHelp" },
   "contactSupport": "Falar com o suporte AID",
-  "@contactSupport": { "description": "contactSupport" }
+  "@contactSupport": { "description": "contactSupport" },
+  "resendIn": "Reenviar em {seconds}s",
+  "@resendIn": {
+    "description": "resendIn",
+    "placeholders": { "seconds": { "type": "int" } }
+  }
 }

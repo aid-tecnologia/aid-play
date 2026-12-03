@@ -968,6 +968,11 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get contactSupport => 'Falar com o suporte AID';
+
+  @override
+  String resendIn(int seconds) {
+    return 'Reenviar em ${seconds}s';
+  }
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -1933,4 +1938,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get contactSupport => 'Falar com o suporte AID';
+
+  @override
+  String resendIn(int seconds) {
+    return 'Reenviar em ${seconds}s';
+  }
 }
