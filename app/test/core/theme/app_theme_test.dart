@@ -30,6 +30,15 @@ void main() {
     expect(scheme.surfaceContainerHighest, AppColors.surfaceHighest);
   });
 
+  test('chips usam pills do protótipo', () {
+    final chip = AppTheme.dark.chipTheme;
+
+    expect(chip.backgroundColor, AppColors.surfaceHigh);
+    expect(chip.selectedColor, AppColors.primaryContainer);
+    expect(chip.showCheckmark, isFalse);
+    expect(chip.shape, isA<StadiumBorder>());
+  });
+
   test('tipografia segue a escala do DESIGN.md', () {
     final text = AppTheme.dark.textTheme;
 

@@ -99,6 +99,23 @@ class AppTheme {
         backgroundColor: AppColors.surface,
         indicatorColor: AppColors.primaryContainer,
       ),
+      // Pills do protótipo: formato estádio, sem check e com fundo violeta
+      // quando selecionados.
+      chipTheme: ChipThemeData(
+        backgroundColor: AppColors.surfaceHigh,
+        selectedColor: AppColors.primaryContainer,
+        disabledColor: AppColors.surfaceLow,
+        labelStyle: textTheme.labelLarge?.copyWith(
+          color: AppColors.onSurface,
+        ),
+        secondaryLabelStyle: textTheme.labelLarge?.copyWith(
+          color: AppColors.onPrimaryContainer,
+        ),
+        side: const BorderSide(color: AppColors.outlineVariant),
+        shape: const StadiumBorder(),
+        showCheckmark: false,
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      ),
     );
   }
 }
