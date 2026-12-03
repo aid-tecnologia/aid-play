@@ -79,7 +79,7 @@ class _RatingsReviewsScreenState extends ConsumerState<RatingsReviewsScreen> {
       body: ratings.when(
         loading: () => const LoadingState(),
         error: (error, _) => ErrorState(
-          message: '$error',
+          message: l10n.errorGeneric,
           onRetry: () =>
               ref.invalidate(ratingsStreamProvider(widget.channelId)),
         ),

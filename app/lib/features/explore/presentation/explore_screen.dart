@@ -89,7 +89,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
             child: page.when(
               loading: () => const LoadingState(),
               error: (error, _) => ErrorState(
-                message: '$error',
+                message: l10n.errorGeneric,
                 onRetry: () => ref.invalidate(catalogManifestProvider),
               ),
               data: (result) => CustomScrollView(

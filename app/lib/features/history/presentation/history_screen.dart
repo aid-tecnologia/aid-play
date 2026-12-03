@@ -138,7 +138,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
       ),
       body: history.when(
         loading: () => const LoadingState(),
-        error: (error, _) => ErrorState(message: '$error'),
+        error: (error, _) => ErrorState(message: l10n.errorGeneric),
         data: (items) {
           final filtered = _filter == 0 ? items : _filterItems(items, _filter);
           return ListView(

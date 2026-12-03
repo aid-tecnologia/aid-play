@@ -83,7 +83,7 @@ Legenda: **P** = parcial (seções/elementos faltando) · **E** = estruturalment
 | 4 | `aid_play_explore` | `ExploreScreen` | E | Grid, busca, sort e empty state funcionais; cards usam logo e não há pills HD/4K |
 | 5 | `aid_play_category_details` | `ChannelListScreen` | **P** | Grade de 2 colunas com capas implementada (`25b0710`); faltam imagem/descrição no hero, segmento 4K/HD, audiência, coração e card de jogos |
 | 6 | `aid_play_channel_details` | `ChannelDetailsScreen` | **P** | Hero centralizado com share flutuante, logo 96 transbordante, favorito ao lado de Watch Live, composer inline com estrelas e similares w-40 (03/12); sem foto/`verified`/descrição (sem dado no catálogo) |
-| 7 | `aid_play_live_player` | `PlayerScreen` | E | Estrutura/overlays preservados; sem poster/rounded, ponto pulsante, ícone HD, estrelas inline e programa/EPG; blur σ8 vs 12; thumbs → logos |
+| 7 | `aid_play_live_player` | `PlayerScreen` | E | Vídeo arredondado com margens, ponto pulsante, ícone HD, estrelas inline e blur σ12 (03/12); sem programa/EPG e thumbs → logos (sem dado no catálogo) |
 | 8 | `aid_play_rate_review_modal` | `RateReviewModal` | E | Scrim borrado, meta line derivada do catálogo, footer de diretrizes, glow no submit/estrelas e pílula de arraste (03/12); sem `verified`/FHD e texto pré-preenchido (sem dado/demo no protótipo) |
 | 9 | `aid_play_sign_in` | `SignInScreen` | E | TV Code, cloud sync, convidado e nó de streaming adicionados (`3a1e9aa`); faltam pills/estado "Connected" e SVGs Google/Apple |
 | 10 | `aid_play_sign_up_register` | `SignUpScreen` | E | Chip 1080p, checklist de senha, alertas, links legais e badge de criptografia adicionados (`2758736`); campo Public ID segue sem backend |

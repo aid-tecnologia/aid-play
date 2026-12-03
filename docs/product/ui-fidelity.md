@@ -32,7 +32,7 @@ Todas as telas do AID Play devem ser conferidas contra o protótipo corresponden
 | `aid_play_sign_up_register` | `SignUpScreen` | 5 | ✅ | Cadastro real com perfil criado por trigger, checklist de senha, alertas e links legais |
 | `aid_play_forgot_password` | `ForgotPasswordScreen` | 5 | ✅ | Fluxo de recuperação com Supabase Auth, formas alternativas e suporte |
 | `aid_play_email_verification` | `EmailVerificationScreen` | 5 | ✅/⚠️ | OTP de 6 dígitos validado, reenvio com contador e ações secundárias corrigidas. OAuth permanece placeholder |
-| `aid_play_live_player` | `PlayerScreen` | 3 | ✅/⚠️ | Glassmorphism nos pills/scrims, título do canal, LIVE, fonte/qualidade, fullscreen e "Próximos" em cards. Falta EPG real |
+| `aid_play_live_player` | `PlayerScreen` | 3 | ✅/⚠️ | Card de vídeo arredondado, LIVE com ponto pulsante, ícone HD, estrelas inline, glassmorphism σ12 nos pills/scrims, título, fullscreen e "Próximos" em cards. Falta EPG real |
 | `aid_play_rate_review_modal` | `RateReviewModal` | 5 | ✅ fiel | 1–5 estrelas com glow, sentimento, tags de qualidade, diagnósticos, meta do canal, footer de diretrizes e scrim borrado |
 | `aid_play_ratings_reviews` | `RatingsReviewsScreen` | 5 | ✅ fiel | Identidade do canal, média, distribuição, "% recomendam", pills de aspectos, "Útil", sort (incluindo menor nota) e feed com leitura pública |
 | `aid_play_history` | `HistoryScreen` | 4 | ✅/⚠️ | Continuar assistindo, grupos por data, filtros, limpar, sheet de opções (favorito/EPG/remover) e CTA "Explore Live TV" |

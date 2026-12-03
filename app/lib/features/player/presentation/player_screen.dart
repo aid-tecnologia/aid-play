@@ -12,6 +12,7 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 import '../../../core/telemetry/app_telemetry.dart';
 import '../../../shared/utils/country_flag.dart';
 import '../../../shared/widgets/live_badge.dart';
+import '../../../shared/widgets/pulsing_dot.dart';
 import '../../../shared/widgets/state_widgets.dart';
 import '../../catalog/application/catalog_providers.dart';
 import '../../catalog/domain/catalog_models.dart';
@@ -21,6 +22,7 @@ import '../../history/data/history_providers.dart';
 import '../../history/domain/history_entry.dart';
 import '../../ratings/data/rating_providers.dart';
 import '../../ratings/presentation/rate_review_modal.dart';
+import '../../ratings/presentation/star_row.dart';
 import '../application/player_providers.dart';
 import '../domain/video_player_port.dart';
 
@@ -295,9 +297,8 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
                                 : Image.network(
                                     item.logo,
                                     fit: BoxFit.contain,
-                                    errorBuilder: (_, _, _) => const Icon(
-                                      Icons.live_tv_rounded,
-                                    ),
+                                    errorBuilder: (_, _, _) =>
+                                        const Icon(Icons.live_tv_rounded),
                                   ),
                           ),
                           title: Row(
@@ -320,7 +321,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
                     .toList(),
               ),
               loading: () => const LoadingState(),
-              error: (error, _) => ErrorState(message: '$error'),
+              error: (error, _) => ErrorState(message: l10n.errorGeneric),
             ),
           ],
         ),
@@ -329,153 +330,188 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
   }
 
   Widget _buildVideo(AppLocalizations l10n, String title) {
-    return AspectRatio(
-      aspectRatio: 16 / 9,
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          const ColoredBox(color: Colors.black),
-          Positioned.fill(child: _port.buildView()),
-          Positioned.fill(
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: _showControls,
-            ),
-          ),
-          // Scrim de legibilidade dos controles sobre o vídeo.
-          Positioned.fill(
-            child: IgnorePointer(
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [
-                      Colors.black54,
-                      Colors.transparent,
-                      Colors.transparent,
-                      Colors.black54,
+    // Card de vídeo arredondado com margens, como no protótipo
+    // (`aspect-video rounded-xl` dentro de `px-margin`). O fullscreen
+    // permanece full-bleed.
+    final colors = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(12),
+        child: AspectRatio(
+          aspectRatio: 16 / 9,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              const ColoredBox(color: Colors.black),
+              Positioned.fill(child: _port.buildView()),
+              Positioned.fill(
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: _showControls,
+                ),
+              ),
+              // Scrim de legibilidade dos controles sobre o vídeo.
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          Colors.black54,
+                          Colors.transparent,
+                          Colors.transparent,
+                          Colors.black54,
+                        ],
+                        stops: const [0, 0.25, 0.65, 1],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              if (_playerState.status == PlaybackStatus.error)
+                _VideoError(
+                  message: l10n.playbackError,
+                  detail: _playerState.message,
+                  onRetry: () => unawaited(_prepare(_sourceIndex)),
+                  label: l10n.retrySource,
+                )
+              else if (_playerState.status == PlaybackStatus.loading ||
+                  _playerState.status == PlaybackStatus.buffering)
+                Center(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const CircularProgressIndicator(),
+                      const SizedBox(height: 12),
+                      Text(
+                        l10n.buffering,
+                        style: const TextStyle(color: Colors.white),
+                      ),
                     ],
-                    stops: const [0, 0.25, 0.65, 1],
                   ),
-                ),
-              ),
-            ),
-          ),
-          if (_playerState.status == PlaybackStatus.error)
-            _VideoError(
-              message: l10n.playbackError,
-              detail: _playerState.message,
-              onRetry: () => unawaited(_prepare(_sourceIndex)),
-              label: l10n.retrySource,
-            )
-          else if (_playerState.status == PlaybackStatus.loading ||
-              _playerState.status == PlaybackStatus.buffering)
-            Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const CircularProgressIndicator(),
-                  const SizedBox(height: 12),
-                  Text(
-                    l10n.buffering,
-                    style: const TextStyle(color: Colors.white),
-                  ),
-                ],
-              ),
-            )
-          else if (_controlsVisible)
-            Center(
-              child: IconButton(
-                iconSize: 42,
-                color: Colors.white,
-                icon: Icon(
-                  _port.isPlaying
-                      ? Icons.pause_rounded
-                      : Icons.play_arrow_rounded,
-                  shadows: _iconShadow,
-                ),
-                onPressed: _togglePlay,
-              ),
-            ),
-          if (_controlsVisible)
-            Positioned(
-              top: 12,
-              left: 12,
-              child: _GlassPill(
-                color: Colors.redAccent.withValues(alpha: 0.85),
-                child: Text(
-                  l10n.liveNow,
-                  style: const TextStyle(
+                )
+              else if (_controlsVisible)
+                Center(
+                  child: IconButton(
+                    iconSize: 42,
                     color: Colors.white,
-                    fontSize: 11,
-                    fontWeight: FontWeight.w700,
+                    icon: Icon(
+                      _port.isPlaying
+                          ? Icons.pause_rounded
+                          : Icons.play_arrow_rounded,
+                      shadows: _iconShadow,
+                    ),
+                    onPressed: _togglePlay,
                   ),
                 ),
-              ),
-            ),
-          if (_controlsVisible)
-            Positioned(
-              top: 12,
-              right: 12,
-              child: _GlassPill(
-                child: Text(
-                  'HD 1080p • ${l10n.source} ${_sourceIndex + 1}',
-                  style: const TextStyle(color: Colors.white, fontSize: 11),
-                ),
-              ),
-            ),
-          if (_controlsVisible && title.isNotEmpty)
-            Positioned(
-              bottom: 12,
-              left: 12,
-              right: 64,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    l10n.onAirNow.toUpperCase(),
-                    style: const TextStyle(
-                      color: Colors.white70,
-                      fontSize: 10,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 1,
+              if (_controlsVisible)
+                Positioned(
+                  top: 12,
+                  left: 12,
+                  child: _GlassPill(
+                    // Spec: bg-error/90 com ponto pulsante on-error.
+                    color: colors.error.withValues(alpha: 0.90),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        PulsingDot(size: 6, color: colors.onError),
+                        const SizedBox(width: 6),
+                        Text(
+                          l10n.liveNow.toUpperCase(),
+                          style: TextStyle(
+                            color: colors.onError,
+                            fontSize: 11,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 1,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                  const SizedBox(height: 2),
-                  Text(
-                    title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 15,
-                      fontWeight: FontWeight.w700,
+                ),
+              if (_controlsVisible)
+                Positioned(
+                  top: 12,
+                  right: 12,
+                  child: _GlassPill(
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.hd_rounded,
+                          size: 15,
+                          color: colors.secondary,
+                        ),
+                        const SizedBox(width: 6),
+                        Text(
+                          'HD 1080p • ${l10n.source} ${_sourceIndex + 1}',
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 11,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                ],
-              ),
-            ),
-          if (_controlsVisible)
-            Positioned(
-              bottom: 12,
-              right: 12,
-              child: IconButton(
-                tooltip: _isFullscreen ? l10n.exitFullscreen : l10n.fullscreen,
-                color: Colors.white,
-                icon: Icon(
-                  _isFullscreen
-                      ? Icons.fullscreen_exit_rounded
-                      : Icons.fullscreen_rounded,
-                  shadows: _iconShadow,
                 ),
-                onPressed: () => unawaited(
-                  _isFullscreen ? _exitFullscreen() : _enterFullscreen(),
+              if (_controlsVisible && title.isNotEmpty)
+                Positioned(
+                  bottom: 12,
+                  left: 12,
+                  right: 64,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        l10n.onAirNow.toUpperCase(),
+                        style: const TextStyle(
+                          color: Colors.white70,
+                          fontSize: 10,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 1,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ),
-        ],
+              if (_controlsVisible)
+                Positioned(
+                  bottom: 12,
+                  right: 12,
+                  child: IconButton(
+                    tooltip: _isFullscreen
+                        ? l10n.exitFullscreen
+                        : l10n.fullscreen,
+                    color: Colors.white,
+                    icon: Icon(
+                      _isFullscreen
+                          ? Icons.fullscreen_exit_rounded
+                          : Icons.fullscreen_rounded,
+                      shadows: _iconShadow,
+                    ),
+                    onPressed: () => unawaited(
+                      _isFullscreen ? _exitFullscreen() : _enterFullscreen(),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -622,7 +658,8 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
                       ],
                     ),
                   ),
-                  const Icon(Icons.chevron_right_rounded),
+                  // Estrelas inline do protótipo (média do canal).
+                  StarRow(score: ratingSummary.average.round(), size: 16),
                 ],
               ),
             ),
@@ -799,13 +836,16 @@ class _GlassPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     return ClipRRect(
       borderRadius: BorderRadius.circular(9999),
       child: BackdropFilter(
-        filter: ui.ImageFilter.blur(sigmaX: 8, sigmaY: 8),
+        // Spec: backdrop-blur-md (σ12); σ8 foi o valor inicial.
+        filter: ui.ImageFilter.blur(sigmaX: 12, sigmaY: 12),
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-          color: color ?? Colors.black45,
+          // Spec: bg-surface-container-high/85 nas pílulas de vídeo.
+          color: color ?? colors.surfaceContainerHigh.withValues(alpha: 0.85),
           child: child,
         ),
       ),

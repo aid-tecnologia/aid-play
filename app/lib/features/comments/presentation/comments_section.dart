@@ -336,7 +336,7 @@ class _CommentsSectionState extends ConsumerState<CommentsSection> {
           loading: () =>
               const Padding(padding: EdgeInsets.all(24), child: LoadingState()),
           error: (error, _) => ErrorState(
-            message: '$error',
+            message: l10n.errorGeneric,
             onRetry: () =>
                 ref.invalidate(commentsStreamProvider(widget.channelId)),
           ),

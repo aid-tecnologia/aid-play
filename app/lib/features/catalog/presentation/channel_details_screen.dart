@@ -257,7 +257,7 @@ class _ChannelDetailsScreenState extends ConsumerState<ChannelDetailsScreen> {
       body: channel.when(
         loading: () => const LoadingState(),
         error: (error, _) => ErrorState(
-          message: '$error',
+          message: l10n.errorGeneric,
           onRetry: () =>
               ref.invalidate(channelDetailsProvider(widget.channelId)),
         ),
@@ -437,7 +437,7 @@ class _ChannelDetailsScreenState extends ConsumerState<ChannelDetailsScreen> {
                   padding: EdgeInsets.all(24),
                   child: LoadingState(),
                 ),
-                error: (error, _) => ErrorState(message: '$error'),
+                error: (error, _) => ErrorState(message: l10n.errorGeneric),
                 data: (items) {
                   if (items.isEmpty) {
                     return EmptyState(

@@ -19,7 +19,7 @@ class FavoritesScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(l10n.favorites)),
       body: favorites.when(
         loading: () => const LoadingState(),
-        error: (error, _) => ErrorState(message: '$error'),
+        error: (error, _) => ErrorState(message: l10n.errorGeneric),
         data: (items) {
           if (items.isEmpty) {
             return EmptyState(
