@@ -1848,6 +1848,12 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'de 5.0'**
   String get outOfFive;
+
+  /// lowestRating
+  ///
+  /// In pt, this message translates to:
+  /// **'Menor nota'**
+  String get lowestRating;
 }
 
 class _AppLocalizationsDelegate

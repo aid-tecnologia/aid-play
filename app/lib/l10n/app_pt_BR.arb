@@ -1042,5 +1042,7 @@
   "protectedBy": "Protegido pelo Protocolo de Segurança e Privacidade da AID Tecnologia",
   "@protectedBy": { "description": "protectedBy" },
   "outOfFive": "de 5.0",
-  "@outOfFive": { "description": "outOfFive" }
+  "@outOfFive": { "description": "outOfFive" },
+  "lowestRating": "Menor nota",
+  "@lowestRating": { "description": "lowestRating" }
 }

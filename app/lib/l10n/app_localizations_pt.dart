@@ -901,6 +901,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get outOfFive => 'de 5.0';
+
+  @override
+  String get lowestRating => 'Menor nota';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -1799,4 +1802,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get outOfFive => 'de 5.0';
+
+  @override
+  String get lowestRating => 'Menor nota';
 }

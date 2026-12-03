@@ -32,7 +32,7 @@ class RatingsReviewsScreen extends ConsumerStatefulWidget {
       _RatingsReviewsScreenState();
 }
 
-enum _RatingSort { all, highest, recent }
+enum _RatingSort { all, highest, lowest, recent }
 
 class _RatingsReviewsScreenState extends ConsumerState<RatingsReviewsScreen> {
   _RatingSort _sort = _RatingSort.all;
@@ -83,6 +83,7 @@ class _RatingsReviewsScreenState extends ConsumerState<RatingsReviewsScreen> {
             ..sort(
               (a, b) => switch (_sort) {
                 _RatingSort.highest => b.score.compareTo(a.score),
+                _RatingSort.lowest => a.score.compareTo(b.score),
                 _ => b.createdAt.compareTo(a.createdAt),
               },
             );
@@ -170,6 +171,12 @@ class _RatingsReviewsScreenState extends ConsumerState<RatingsReviewsScreen> {
                             selected: _sort == _RatingSort.highest,
                             onSelected: () =>
                                 setState(() => _sort = _RatingSort.highest),
+                          ),
+                          _SortChip(
+                            label: l10n.lowestRating,
+                            selected: _sort == _RatingSort.lowest,
+                            onSelected: () =>
+                                setState(() => _sort = _RatingSort.lowest),
                           ),
                           _SortChip(
                             label: l10n.mostRecent,
