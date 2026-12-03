@@ -602,6 +602,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
                   channelId: widget.channelId,
                   channelName: channel?.name,
                   channelLogo: channel?.logo,
+                  channelMeta: channel?.metaLine,
                 ),
               ),
               child: Row(

@@ -2,6 +2,7 @@ import 'package:aid_play/features/comments/data/comment_providers.dart';
 import 'package:aid_play/features/comments/domain/comment.dart';
 import 'package:aid_play/features/comments/presentation/comments_section.dart';
 import 'package:aid_play/features/catalog/application/catalog_providers.dart';
+import 'package:aid_play/features/catalog/domain/catalog_models.dart';
 import 'package:aid_play/l10n/app_localizations.dart';
 import 'package:aid_play/shared/widgets/app_logo.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -46,6 +47,11 @@ class _RatingsReviewsScreenState extends ConsumerState<RatingsReviewsScreen> {
       initialScore: initialScore,
       channelName: widget.channelName,
       channelLogo: widget.channelLogo,
+      channelMeta:
+          ref
+              .read(channelDetailsProvider(widget.channelId))
+              .value
+              ?.metaLine,
       onSaved: () {
         ref.invalidate(ratingsStreamProvider(widget.channelId));
         ref.invalidate(commentsStreamProvider(widget.channelId));
@@ -156,6 +162,34 @@ class _RatingsReviewsScreenState extends ConsumerState<RatingsReviewsScreen> {
                       ),
                     ),
                     const SizedBox(height: 16),
+                    // Pills de aspectos do stream (spec "Stream Aspect
+                    // Quick Badges"). Informativas — o catálogo não expõe
+                    // resolução, então não filtram.
+                    SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Row(
+                        children: [
+                          _AspectPill(
+                            icon: Icons.hd_outlined,
+                            iconColor: Theme.of(
+                              context,
+                            ).colorScheme.secondary,
+                            label: l10n.aspectStreamQuality,
+                          ),
+                          _AspectPill(
+                            icon: Icons.sync_rounded,
+                            iconColor: Theme.of(context).colorScheme.primary,
+                            label: l10n.aspectAudioSync,
+                          ),
+                          _AspectPill(
+                            icon: Icons.newspaper_rounded,
+                            iconColor: Theme.of(context).colorScheme.tertiary,
+                            label: l10n.aspectContentNews,
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 8),
                     SingleChildScrollView(
                       scrollDirection: Axis.horizontal,
                       child: Row(
@@ -397,6 +431,45 @@ class _ScoreBento extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Pill informativa de aspecto do stream (spec "Stream Aspect Quick
+/// Badges"): ícone colorido + rótulo, sobre surface-container-high.
+class _AspectPill extends StatelessWidget {
+  const _AspectPill({
+    required this.icon,
+    required this.iconColor,
+    required this.label,
+  });
+
+  final IconData icon;
+  final Color iconColor;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+
+    return Padding(
+      padding: const EdgeInsets.only(right: 8),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        decoration: BoxDecoration(
+          color: colors.surfaceContainerHigh,
+          borderRadius: BorderRadius.circular(999),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 16, color: iconColor),
+            const SizedBox(width: 6),
+            Text(label, style: textTheme.bodySmall),
+          ],
+        ),
       ),
     );
   }

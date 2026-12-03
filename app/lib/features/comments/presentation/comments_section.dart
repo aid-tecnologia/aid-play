@@ -1,6 +1,7 @@
 import 'package:aid_play/features/ratings/data/rating_providers.dart';
 import 'package:aid_play/features/ratings/presentation/community_time.dart';
 import 'package:aid_play/features/ratings/presentation/community_ui_helpers.dart';
+import 'package:aid_play/features/ratings/presentation/star_row.dart';
 import 'package:aid_play/features/reports/domain/report.dart';
 import 'package:aid_play/features/reports/presentation/report_dialog.dart';
 import 'package:aid_play/features/moderation/data/moderation_repository.dart';
@@ -25,6 +26,50 @@ class CommentsSection extends ConsumerStatefulWidget {
 class _CommentsSectionState extends ConsumerState<CommentsSection> {
   final TextEditingController _controller = TextEditingController();
   bool _sending = false;
+  bool _composerOpen = false;
+  int _composerScore = 0;
+
+  /// Composer inline do protótipo `aid_play_channel_details`: estrelas +
+  /// comentário, publicado de uma vez (nota e comentário são registros
+  /// separados, como no `RateReviewModal`).
+  Future<void> _postReview() async {
+    final l10n = AppLocalizations.of(context)!;
+    final text = _controller.text.trim();
+    if (_composerScore < 1 && text.isEmpty) return;
+    if (!ensureCommunityLogin(context, ref, l10n)) return;
+
+    setState(() => _sending = true);
+    try {
+      if (_composerScore >= 1) {
+        await ref
+            .read(ratingRepositoryProvider)
+            .upsert(channelId: widget.channelId, score: _composerScore);
+        ref.invalidate(ratingsStreamProvider(widget.channelId));
+      }
+      if (text.isNotEmpty) {
+        await ref
+            .read(commentRepositoryProvider)
+            .create(channelId: widget.channelId, content: text);
+        ref.invalidate(commentsStreamProvider(widget.channelId));
+      }
+      if (mounted) {
+        ScaffoldMessenger.maybeOf(context)
+            ?.showSnackBar(SnackBar(content: Text(l10n.commentPosted)));
+        setState(() {
+          _composerOpen = false;
+          _composerScore = 0;
+          _controller.clear();
+        });
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.maybeOf(context)
+            ?.showSnackBar(SnackBar(content: Text(l10n.errorGeneric)));
+      }
+    } finally {
+      if (mounted) setState(() => _sending = false);
+    }
+  }
 
   @override
   void dispose() {
@@ -156,10 +201,106 @@ class _CommentsSectionState extends ConsumerState<CommentsSection> {
                 ),
               ),
             ),
-            Icon(Icons.forum_outlined, size: 20, color: colors.outline),
+            // Pill "Write a Review" do protótipo: abre o composer inline.
+            Material(
+              color: colors.surfaceContainerHigh,
+              borderRadius: BorderRadius.circular(999),
+              clipBehavior: Clip.antiAlias,
+              child: InkWell(
+                onTap: () => setState(() => _composerOpen = !_composerOpen),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 6,
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.edit_outlined,
+                        size: 16,
+                        color: colors.primary,
+                      ),
+                      const SizedBox(width: 6),
+                      Text(
+                        l10n.writeReview,
+                        style: textTheme.bodySmall?.copyWith(
+                          color: colors.primary,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
           ],
         ),
         const SizedBox(height: 12),
+        if (_composerOpen) ...[
+          Container(
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: colors.surfaceContainer,
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(l10n.yourRating, style: textTheme.titleSmall),
+                    StarRow(
+                      score: _composerScore,
+                      size: 22,
+                      spacing: 2,
+                      onChanged: _sending
+                          ? null
+                          : (value) =>
+                                setState(() => _composerScore = value),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                TextField(
+                  controller: _controller,
+                  enabled: !_sending,
+                  maxLines: 2,
+                  maxLength: 500,
+                  decoration: InputDecoration(
+                    hintText: l10n.commentHint,
+                    filled: true,
+                    fillColor: colors.surfaceContainerLow,
+                    counterText: '',
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide.none,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    TextButton(
+                      onPressed: _sending
+                          ? null
+                          : () => setState(() => _composerOpen = false),
+                      child: Text(l10n.clear),
+                    ),
+                    const SizedBox(width: 8),
+                    FilledButton(
+                      onPressed: _sending ? null : _postReview,
+                      child: Text(l10n.postReview),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+        ],
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
           decoration: BoxDecoration(

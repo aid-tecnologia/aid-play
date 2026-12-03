@@ -1,4 +1,5 @@
 import 'package:aid_play/l10n/app_localizations.dart';
+import 'package:aid_play/shared/widgets/blurred_sheet.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -8,6 +9,9 @@ import 'playlist_ui_helpers.dart';
 
 /// Bottom sheet "Criar lista" do protótipo `aid_play_create_list`:
 /// nome + segmentado Privada/Pública + botão de criação.
+///
+/// Abre sobre scrim escurecido e borrado, como no protótipo
+/// (`surface-container-lowest/70 backdrop-blur-md`).
 class CreateListSheet extends ConsumerStatefulWidget {
   const CreateListSheet({super.key, this.onCreated});
 
@@ -19,12 +23,8 @@ class CreateListSheet extends ConsumerStatefulWidget {
     BuildContext context, {
     ValueChanged<Playlist>? onCreated,
   }) {
-    return showModalBottomSheet<T>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      showDragHandle: true,
-      backgroundColor: Colors.transparent,
+    return showBlurredBottomSheet<T>(
+      context,
       builder: (_) => CreateListSheet(onCreated: onCreated),
     );
   }
@@ -103,6 +103,18 @@ class _CreateListSheetState extends ConsumerState<CreateListSheet> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                // Pílula de arraste do protótipo (w-12 h-1.5 outline-variant/60).
+                Center(
+                  child: Container(
+                    width: 48,
+                    height: 6,
+                    margin: const EdgeInsets.only(bottom: 10),
+                    decoration: BoxDecoration(
+                      color: colors.outlineVariant.withValues(alpha: 0.6),
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                  ),
+                ),
                 Row(
                   children: [
                     Icon(Icons.playlist_add_rounded, color: colors.primary),

@@ -82,9 +82,9 @@ Legenda: **P** = parcial (seções/elementos faltando) · **E** = estruturalment
 | 3 | `aid_play_home` | `HomeScreen` | E | Assistidos recentemente agora com capa, LIVE e nota (`adc0587`); cards usam logo em vez de thumbnail e não há pills HD/4K (sem dado no catálogo) |
 | 4 | `aid_play_explore` | `ExploreScreen` | E | Grid, busca, sort e empty state funcionais; cards usam logo e não há pills HD/4K |
 | 5 | `aid_play_category_details` | `ChannelListScreen` | **P** | Grade de 2 colunas com capas implementada (`25b0710`); faltam imagem/descrição no hero, segmento 4K/HD, audiência, coração e card de jogos |
-| 6 | `aid_play_channel_details` | `ChannelDetailsScreen` | **P** | Histograma 5★ adicionado (`5086555`); hero sem foto/`verified`/descrição, composer inline ausente e similares mais largos |
+| 6 | `aid_play_channel_details` | `ChannelDetailsScreen` | **P** | Hero centralizado com share flutuante, logo 96 transbordante, favorito ao lado de Watch Live, composer inline com estrelas e similares w-40 (03/12); sem foto/`verified`/descrição (sem dado no catálogo) |
 | 7 | `aid_play_live_player` | `PlayerScreen` | E | Estrutura/overlays preservados; sem poster/rounded, ponto pulsante, ícone HD, estrelas inline e programa/EPG; blur σ8 vs 12; thumbs → logos |
-| 8 | `aid_play_rate_review_modal` | `RateReviewModal` | E | Blocos preservados; faltam backdrop blur, `verified`/FHD, texto e contador pré-preenchidos, checks iniciais nas tags, footer e glow; título traduzido |
+| 8 | `aid_play_rate_review_modal` | `RateReviewModal` | E | Scrim borrado, meta line derivada do catálogo, footer de diretrizes, glow no submit/estrelas e pílula de arraste (03/12); sem `verified`/FHD e texto pré-preenchido (sem dado/demo no protótipo) |
 | 9 | `aid_play_sign_in` | `SignInScreen` | E | TV Code, cloud sync, convidado e nó de streaming adicionados (`3a1e9aa`); faltam pills/estado "Connected" e SVGs Google/Apple |
 | 10 | `aid_play_sign_up_register` | `SignUpScreen` | E | Chip 1080p, checklist de senha, alertas, links legais e badge de criptografia adicionados (`2758736`); campo Public ID segue sem backend |
 | 11 | `aid_play_forgot_password` | `ForgotPasswordScreen` | E | Formas alternativas (magic link/SMS/Android TV), dica de spam e suporte adicionados (`887d60e`) |
@@ -92,8 +92,8 @@ Legenda: **P** = parcial (seções/elementos faltando) · **E** = estruturalment
 | 13 | `aid_play_history` | `HistoryScreen` | ✅/⚠️ | Sheet de opções (favorito/EPG/remover) e CTA "Explore Live TV" adicionados (`d4f9fdd`); cards seguem com logo em vez de thumbnail (decisão aceita) |
 | 14 | `aid_play_profile` | `ProfileScreen` | E | Verificado, foto, share, "Sync Active" e seções de áudio/assinatura/notificações/legal adicionados (`c5025da`); card de review segue simplificado |
 | 15 | `aid_play_settings` | `SettingsScreen` | ✅/⚠️ | Todas as seções do spec presentes (`bdbfd27`, `d4f9fdd`): perfil/VIP, buffer, User-Agent, áudio/legendas, ambiente do player, densidade EPG e legal. Diferenças residem em dimensões/widgets M3 |
-| 16 | `aid_play_ratings_reviews` | `RatingsReviewsScreen` | E | Sort por menor nota adicionado (`f253166`); faltam pills de qualidade, "Most Helpful" real e "Verified Viewer"/"24 Helpful" |
-| 17 | `aid_play_create_list` | `CreateListSheet` | E | Sheet completo e funcional; dimensões, blur do scrim e widgets M3 diferentes |
+| 16 | `aid_play_ratings_reviews` | `RatingsReviewsScreen` | E | Pills de aspectos (qualidade/áudio/conteúdo) adicionadas (03/12); "Most Helpful", "Verified Viewer" e contagem de "Útil" seguem sem dado no backend |
+| 17 | `aid_play_create_list` | `CreateListSheet` | E | Scrim borrado (σ12 + lowest/70) implementado via rota própria com pílula de arraste do spec (03/12); dimensões e widgets M3 diferentes |
 | 18 | `specs/aid_play/DESIGN.md` | sistema visual | **P** | Inter, escala tipográfica, superfícies e chips pill implementados; faltam glassmorphism, mini-player e grid responsivo generalizado |
 
 **Contagem final (18 entradas):** **0 pixel-perfect · 13 estruturalmente fiéis · 3 parciais · 2 fiéis com ressalvas.**
@@ -108,6 +108,17 @@ O usuário forneceu `specs/logo.jpeg` (1024×1024, marca "aid" em quatro quadran
 A marca substituiu ícones genéricos em 13 telas: splash, home, Sign In, Sign Up, Forgot Password, Explore, Categoria, Detalhes do canal, Player, Histórico, Perfil, Configurações e Avaliações.
 
 Isso resolve o item "logo ausente" levantado na auditoria, mas **não altera os vereditos**: o app usa PNG (o Flutter não renderiza SVG nativamente) e permanecem os bloqueadores de tipografia, superfícies e thumbnails.
+
+## Atualização de 03/12/2026 — divergências restantes de fidelidade
+
+Rodada de fechamento das divergências apontadas na última revisão visual (análise limpa, 95 testes passando):
+
+- **`aid_play_rate_review_modal`** — banner do canal com linha secundária derivada do catálogo (`extension CatalogChannelMeta`, ex.: "UK • general"); footer "Diretrizes da Comunidade" com shield; glow roxo no botão de envio e nas estrelas selecionadas (`StarRow.glow`); pílula de arraste do spec; abertura sobre scrim escurecido e borrado.
+- **`aid_play_channel_details`** — hero reestruturado: banner 208 com gradiente, share flutuante (`ios_share`), logo 96×96 transbordando o banner, identidade centralizada e favorito (48×48) ao lado de Watch Live; composer inline com estrelas na seção de comentários (pill "Escrever avaliação" + nota + comentário publicados juntos); rail de similares com a largura do spec (w-40).
+- **`aid_play_ratings_reviews`** — pills de aspectos do stream (Qualidade de transmissão / Sincronização de áudio / Conteúdo e notícias), informativas.
+- **`aid_play_create_list`** — scrim `surface-container-lowest/70 + backdrop-blur-md` via `showBlurredBottomSheet` (rota própria com fade + slide; `showModalBottomSheet` não permite personalizar o scrim). Em API 28 o `BackdropFilter` já borrava a tela inteira na nav (`9b3a50a`); aqui o efeito fica confinado à rota do sheet.
+
+Continuam sem dado no catálogo/backend (limitação aceita): foto do hero, `verified` de canal, FHD/1080p real, descrição, "Most Helpful", "Verified Viewer" e contagem de "Útil".
 
 ## Atualização de 02/12/2026 — seções e componentes
 

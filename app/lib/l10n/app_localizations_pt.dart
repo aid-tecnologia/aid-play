@@ -707,6 +707,25 @@ class AppLocalizationsPt extends AppLocalizations {
   String get streamHighlights => 'Destaques da transmissão';
 
   @override
+  String get reviewPublicNotice =>
+      'Sua avaliação será publicada publicamente seguindo as';
+
+  @override
+  String get communityGuidelines => 'Diretrizes da Comunidade';
+
+  @override
+  String get postReview => 'Publicar avaliação';
+
+  @override
+  String get aspectStreamQuality => 'Qualidade de transmissão';
+
+  @override
+  String get aspectAudioSync => 'Sincronização de áudio';
+
+  @override
+  String get aspectContentNews => 'Conteúdo e notícias';
+
+  @override
   String get tapToTag => 'Toque para marcar';
 
   @override
@@ -1675,6 +1694,25 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get streamHighlights => 'Destaques da transmissão';
+
+  @override
+  String get reviewPublicNotice =>
+      'Sua avaliação será publicada publicamente seguindo as';
+
+  @override
+  String get communityGuidelines => 'Diretrizes da Comunidade';
+
+  @override
+  String get postReview => 'Publicar avaliação';
+
+  @override
+  String get aspectStreamQuality => 'Qualidade de transmissão';
+
+  @override
+  String get aspectAudioSync => 'Sincronização de áudio';
+
+  @override
+  String get aspectContentNews => 'Conteúdo e notícias';
 
   @override
   String get tapToTag => 'Toque para marcar';

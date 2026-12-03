@@ -33,11 +33,206 @@ class ChannelDetailsScreen extends ConsumerStatefulWidget {
 }
 
 class _ChannelDetailsScreenState extends ConsumerState<ChannelDetailsScreen> {
+  Future<void> _toggleFavorite(CatalogChannel data) async {
+    final l10n = AppLocalizations.of(context)!;
+    final repository = await ref.read(favoriteRepositoryProvider.future);
+    final isFavorite =
+        ref.read(favoritesStreamProvider).value?.any(
+          (item) => item.id == data.id,
+        ) ??
+        false;
+    if (isFavorite) {
+      await repository.remove(data.id);
+    } else {
+      await repository.add(
+        FavoriteChannel(
+          id: data.id,
+          name: data.name,
+          logo: data.logo,
+          createdAt: DateTime.now().toUtc(),
+        ),
+      );
+    }
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(isFavorite ? l10n.favoriteRemoved : l10n.favoriteAdded),
+        ),
+      );
+    }
+  }
+
+  /// Hero do protótipo: banner com gradiente (a foto do spec segue como
+  /// limitação — o catálogo não tem imagens), badge LIVE/indisponível, share
+  /// flutuante e identidade centralizada com o logo transbordando o banner.
+  Widget _buildHero(BuildContext context, CatalogChannel data) {
+    final l10n = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+    final isFavorite =
+        ref.watch(favoritesStreamProvider).value?.any(
+          (item) => item.id == data.id,
+        ) ??
+        false;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Container(
+              height: 208,
+              width: double.infinity,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    colors.primaryContainer.withValues(alpha: 0.32),
+                    colors.surfaceContainer,
+                  ],
+                ),
+              ),
+            ),
+            Positioned(
+              top: 12,
+              left: 12,
+              child: data.active
+                  ? const LiveBadge()
+                  : const UnavailableBadge(),
+            ),
+            Positioned(
+              top: 12,
+              right: 12,
+              child: _HeroFloatingButton(
+                tooltip: l10n.shareHint,
+                icon: Icons.ios_share_rounded,
+                background: colors.surface.withValues(alpha: 0.80),
+                iconColor: colors.onSurface,
+                onTap: () => SharePlus.instance.share(
+                  ShareParams(text: '${l10n.appName}: ${data.name}'),
+                ),
+              ),
+            ),
+            // Logo 96×96 do spec, metade sobre o banner (`-mt-12`).
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: -48,
+              child: Center(
+                child: Container(
+                  width: 96,
+                  height: 96,
+                  padding: const EdgeInsets.all(6),
+                  decoration: BoxDecoration(
+                    color: colors.surfaceContainerHigh,
+                    borderRadius: BorderRadius.circular(12),
+                    boxShadow: [
+                      BoxShadow(
+                        color: colors.shadow.withValues(alpha: 0.25),
+                        blurRadius: 12,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
+                  ),
+                  child: data.logo.isEmpty
+                      ? Icon(Icons.live_tv_rounded, color: colors.primary)
+                      : ClipRRect(
+                          borderRadius: BorderRadius.circular(8),
+                          child: Image.network(
+                            data.logo,
+                            fit: BoxFit.contain,
+                            errorBuilder: (_, _, _) => Icon(
+                              Icons.live_tv_rounded,
+                              color: colors.primary,
+                            ),
+                          ),
+                        ),
+                ),
+              ),
+            ),
+          ],
+        ),
+        // Compensa o logo transbordante + respiro do spec (mb-space-sm).
+        const SizedBox(height: 48 + 16),
+        Text(
+          data.name,
+          textAlign: TextAlign.center,
+          style: textTheme.headlineLarge,
+        ),
+        const SizedBox(height: 12),
+        Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            Chip(
+              label: Text(
+                '${countryFlag(data.country)} ${data.country.toUpperCase()}',
+              ),
+            ),
+            ...data.languages.map((item) => Chip(label: Text(item))),
+            ...data.categories.map(
+              (item) => ActionChip(
+                label: Text(item),
+                onPressed: () => context.go('/category/$item'),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 24),
+        Row(
+          children: [
+            Expanded(
+              child: SizedBox(
+                height: 52,
+                child: FilledButton.icon(
+                  onPressed: data.active
+                      ? () => context.push('/player/${data.id}')
+                      : null,
+                  icon: Icon(
+                    data.active
+                        ? Icons.play_arrow_rounded
+                        : Icons.wifi_off_rounded,
+                  ),
+                  label: Text(
+                    data.active ? l10n.watchLive : l10n.brokenStream,
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(width: 12),
+            _HeroFloatingButton(
+              tooltip: l10n.favoriteHint,
+              icon: isFavorite
+                  ? Icons.favorite_rounded
+                  : Icons.favorite_border_rounded,
+              iconColor: isFavorite ? colors.primary : colors.onSurface,
+              background: colors.surfaceContainerHigh,
+              size: 48,
+              borderRadius: 12,
+              onTap: () => _toggleFavorite(data),
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        SizedBox(
+          height: 48,
+          child: OutlinedButton.icon(
+            onPressed: () => AddToListSheet.show(context, channelId: data.id),
+            icon: const Icon(Icons.playlist_add_rounded),
+            label: Text(l10n.addToList),
+          ),
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final channel = ref.watch(channelDetailsProvider(widget.channelId));
-    final favorites = ref.watch(favoritesStreamProvider);
     final summary = ref.watch(ratingSummaryProvider(widget.channelId));
     final allSummaries = ref.watch(allRatingSummariesProvider).value;
     final channelData = switch (channel) {
@@ -58,63 +253,6 @@ class _ChannelDetailsScreenState extends ConsumerState<ChannelDetailsScreen> {
       appBar: AppBar(
         leading: const AppBarLogo(),
         title: Text(l10n.channelDetails),
-        actions: [
-          IconButton(
-            tooltip: l10n.shareHint,
-            icon: const Icon(Icons.share_outlined),
-            onPressed: () => SharePlus.instance.share(
-              ShareParams(text: '${l10n.appName}: ${l10n.channelDetails}'),
-            ),
-          ),
-          IconButton(
-            tooltip: l10n.favoriteHint,
-            icon: Icon(
-              favorites.value?.any((item) => item.id == widget.channelId) ??
-                      false
-                  ? Icons.favorite_rounded
-                  : Icons.favorite_border_rounded,
-            ),
-            color:
-                favorites.value?.any((item) => item.id == widget.channelId) ??
-                    false
-                ? colors.primary
-                : null,
-            onPressed: () async {
-              final repository = await ref.read(
-                favoriteRepositoryProvider.future,
-              );
-              final channelData = switch (channel) {
-                AsyncData(:final value) => value,
-                _ => null,
-              };
-              if (channelData == null) return;
-              final isFavorite =
-                  favorites.value?.any((item) => item.id == channelData.id) ??
-                  false;
-              if (isFavorite) {
-                await repository.remove(channelData.id);
-              } else {
-                await repository.add(
-                  FavoriteChannel(
-                    id: channelData.id,
-                    name: channelData.name,
-                    logo: channelData.logo,
-                    createdAt: DateTime.now().toUtc(),
-                  ),
-                );
-              }
-              if (context.mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(
-                      isFavorite ? l10n.favoriteRemoved : l10n.favoriteAdded,
-                    ),
-                  ),
-                );
-              }
-            },
-          ),
-        ],
       ),
       body: channel.when(
         loading: () => const LoadingState(),
@@ -134,106 +272,13 @@ class _ChannelDetailsScreenState extends ConsumerState<ChannelDetailsScreen> {
           return ListView(
             padding: const EdgeInsets.only(bottom: 32),
             children: [
-              Stack(
-                alignment: Alignment.center,
-                children: [
-                  Container(
-                    height: 240,
-                    width: double.infinity,
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [
-                          colors.primaryContainer.withValues(alpha: 0.32),
-                          colors.surfaceContainerHigh,
-                        ],
-                      ),
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.all(32),
-                    child: data.logo.isEmpty
-                        ? Icon(
-                            Icons.live_tv_rounded,
-                            size: 72,
-                            color: colors.primary,
-                          )
-                        : Image.network(
-                            data.logo,
-                            fit: BoxFit.contain,
-                            errorBuilder: (_, _, _) => Icon(
-                              Icons.live_tv_rounded,
-                              size: 72,
-                              color: colors.primary,
-                            ),
-                          ),
-                  ),
-                  Positioned(
-                    top: 12,
-                    left: 12,
-                    child: data.active
-                        ? const LiveBadge()
-                        : const UnavailableBadge(),
-                  ),
-                ],
-              ),
+              _buildHero(context, data),
               Padding(
                 padding: const EdgeInsets.all(20),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text(
-                      data.name,
-                      style: Theme.of(context).textTheme.headlineLarge,
-                    ),
-                    const SizedBox(height: 12),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: [
-                        Chip(
-                          label: Text(
-                            '${countryFlag(data.country)} ${data.country.toUpperCase()}',
-                          ),
-                        ),
-                        ...data.languages.map(
-                          (item) => Chip(label: Text(item)),
-                        ),
-                        ...data.categories.map(
-                          (item) => ActionChip(
-                            label: Text(item),
-                            onPressed: () => context.go('/category/$item'),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 24),
-                    SizedBox(
-                      height: 52,
-                      child: FilledButton.icon(
-                        onPressed: data.active
-                            ? () => context.push('/player/${data.id}')
-                            : null,
-                        icon: Icon(
-                          data.active
-                              ? Icons.play_arrow_rounded
-                              : Icons.wifi_off_rounded,
-                        ),
-                        label: Text(
-                          data.active ? l10n.watchLive : l10n.brokenStream,
-                        ),
-                      ),
-                    ),
                     const SizedBox(height: 8),
-                    SizedBox(
-                      height: 48,
-                      child: OutlinedButton.icon(
-                        onPressed: () =>
-                            AddToListSheet.show(context, channelId: data.id),
-                        icon: const Icon(Icons.playlist_add_rounded),
-                        label: Text(l10n.addToList),
-                      ),
-                    ),
-                    const SizedBox(height: 24),
                     InkWell(
                       onTap: () => showModalBottomSheet<void>(
                         context: context,
@@ -242,6 +287,7 @@ class _ChannelDetailsScreenState extends ConsumerState<ChannelDetailsScreen> {
                           channelId: data.id,
                           channelName: data.name,
                           channelLogo: data.logo,
+                          channelMeta: data.metaLine,
                         ),
                       ),
                       borderRadius: BorderRadius.circular(16),
@@ -426,7 +472,7 @@ class _ChannelDetailsScreenState extends ConsumerState<ChannelDetailsScreen> {
                       .toList();
                   if (items.isEmpty) return const SizedBox.shrink();
                   return SizedBox(
-                    height: 240,
+                    height: 200,
                     child: ListView.separated(
                       scrollDirection: Axis.horizontal,
                       padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -435,7 +481,8 @@ class _ChannelDetailsScreenState extends ConsumerState<ChannelDetailsScreen> {
                       itemBuilder: (_, index) => ChannelCard(
                         channel: items[index],
                         rating: allSummaries?[items[index].id]?.formattedAverage,
-                        width: 280,
+                        // Spec: cartões w-40 (160px) no rail horizontal.
+                        width: 160,
                         onTap: () =>
                             context.push('/channel/${items[index].id}'),
                       ),
@@ -448,6 +495,47 @@ class _ChannelDetailsScreenState extends ConsumerState<ChannelDetailsScreen> {
             ],
           );
         },
+      ),
+    );
+  }
+}
+
+/// Botão flutuante do hero: share circular (spec) e favorito quadrado.
+class _HeroFloatingButton extends StatelessWidget {
+  const _HeroFloatingButton({
+    required this.tooltip,
+    required this.icon,
+    required this.background,
+    required this.iconColor,
+    required this.onTap,
+    this.size = 40,
+    this.borderRadius = 20,
+  });
+
+  final String tooltip;
+  final IconData icon;
+  final Color background;
+  final Color iconColor;
+  final VoidCallback onTap;
+  final double size;
+  final double borderRadius;
+
+  @override
+  Widget build(BuildContext context) {
+    return Tooltip(
+      message: tooltip,
+      child: Material(
+        color: background,
+        borderRadius: BorderRadius.circular(borderRadius),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: SizedBox(
+            width: size,
+            height: size,
+            child: Icon(icon, size: 20, color: iconColor),
+          ),
+        ),
       ),
     );
   }

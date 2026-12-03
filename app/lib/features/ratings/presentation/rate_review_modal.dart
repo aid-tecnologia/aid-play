@@ -1,5 +1,6 @@
 import 'package:aid_play/features/comments/data/comment_providers.dart';
 import 'package:aid_play/l10n/app_localizations.dart';
+import 'package:aid_play/shared/widgets/blurred_sheet.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -14,6 +15,7 @@ import 'star_row.dart';
 ///
 /// A avaliação e o comentário são registros separados; enviar os dois mantém
 /// `Rating` imutável e permite editar/excluir o comentário depois.
+/// Abre sobre o fundo escurecido e borrado do protótipo.
 class RateReviewModal extends ConsumerStatefulWidget {
   const RateReviewModal({
     super.key,
@@ -22,6 +24,7 @@ class RateReviewModal extends ConsumerStatefulWidget {
     this.initialScore = 0,
     this.channelName,
     this.channelLogo,
+    this.channelMeta,
     this.onSaved,
   });
 
@@ -30,6 +33,9 @@ class RateReviewModal extends ConsumerStatefulWidget {
   final int initialScore;
   final String? channelName;
   final String? channelLogo;
+
+  /// Linha secundária do banner do canal (ex.: "UK • general").
+  final String? channelMeta;
   final VoidCallback? onSaved;
 
   /// Atalho para abrir o modal como bottom sheet.
@@ -40,20 +46,18 @@ class RateReviewModal extends ConsumerStatefulWidget {
     int initialScore = 0,
     String? channelName,
     String? channelLogo,
+    String? channelMeta,
     VoidCallback? onSaved,
   }) {
-    return showModalBottomSheet<T>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      showDragHandle: true,
-      backgroundColor: Colors.transparent,
+    return showBlurredBottomSheet<T>(
+      context,
       builder: (_) => RateReviewModal(
         channelId: channelId,
         rating: rating,
         initialScore: initialScore,
         channelName: channelName,
         channelLogo: channelLogo,
+        channelMeta: channelMeta,
         onSaved: onSaved,
       ),
     );
@@ -170,6 +174,18 @@ class _RateReviewModalState extends ConsumerState<RateReviewModal> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                // Pílula de arraste do protótipo (w-12 h-1.5 outline-variant/60).
+                Center(
+                  child: Container(
+                    width: 48,
+                    height: 6,
+                    margin: const EdgeInsets.only(bottom: 10),
+                    decoration: BoxDecoration(
+                      color: colors.outlineVariant.withValues(alpha: 0.6),
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                  ),
+                ),
                 Row(
                   children: [
                     Icon(Icons.star_rate_rounded, color: colors.primary),
@@ -223,11 +239,25 @@ class _RateReviewModalState extends ConsumerState<RateReviewModal> {
                         ),
                         const SizedBox(width: 12),
                         Expanded(
-                          child: Text(
-                            widget.channelName!,
-                            style: textTheme.titleMedium,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                widget.channelName!,
+                                style: textTheme.titleMedium,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              if ((widget.channelMeta ?? '').isNotEmpty)
+                                Text(
+                                  widget.channelMeta!,
+                                  style: textTheme.bodySmall?.copyWith(
+                                    color: colors.onSurfaceVariant,
+                                  ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                            ],
                           ),
                         ),
                       ],
@@ -253,6 +283,7 @@ class _RateReviewModalState extends ConsumerState<RateReviewModal> {
                         score: _score,
                         size: 36,
                         spacing: 8,
+                        glow: true,
                         onChanged: _saving
                             ? null
                             : (value) => setState(() => _score = value),
@@ -392,18 +423,65 @@ class _RateReviewModalState extends ConsumerState<RateReviewModal> {
                     const SizedBox(width: 12),
                     Expanded(
                       flex: 2,
-                      child: FilledButton.icon(
-                        onPressed: _saving ? null : _submit,
-                        icon: _saving
-                            ? const SizedBox(
-                                width: 18,
-                                height: 18,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                ),
-                              )
-                            : const Icon(Icons.send_rounded),
-                        label: Text(l10n.submit),
+                      // Glow roxo do protótipo: shadow-[0_4px_20px_...0.35].
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(16),
+                          boxShadow: [
+                            BoxShadow(
+                              color: colors.primaryContainer.withValues(
+                                alpha: 0.35,
+                              ),
+                              blurRadius: 20,
+                              offset: const Offset(0, 4),
+                            ),
+                          ],
+                        ),
+                        child: FilledButton.icon(
+                          onPressed: _saving ? null : _submit,
+                          icon: _saving
+                              ? const SizedBox(
+                                  width: 18,
+                                  height: 18,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                  ),
+                                )
+                              : const Icon(Icons.send_rounded),
+                          label: Text(l10n.submit),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                // Footer de diretrizes do protótipo (shield + link).
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(Icons.shield_outlined, size: 14, color: colors.outline),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text.rich(
+                        TextSpan(
+                          text: l10n.reviewPublicNotice,
+                          children: [
+                            const TextSpan(text: ' '),
+                            TextSpan(
+                              text: l10n.communityGuidelines,
+                              style: TextStyle(
+                                color: colors.onSurfaceVariant,
+                                fontWeight: FontWeight.w500,
+                                decoration: TextDecoration.underline,
+                              ),
+                            ),
+                            const TextSpan(text: '.'),
+                          ],
+                        ),
+                        textAlign: TextAlign.center,
+                        style: textTheme.labelSmall?.copyWith(
+                          color: colors.outline,
+                        ),
                       ),
                     ),
                   ],

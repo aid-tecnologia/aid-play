@@ -65,6 +65,16 @@ class CatalogChannel {
   };
 }
 
+/// Linha secundária derivada dos dados do catálogo (ex.: `UK • general`),
+/// usada em banners de canal — modal de avaliação e player.
+extension CatalogChannelMeta on CatalogChannel {
+  String get metaLine {
+    final country = this.country.toUpperCase();
+    if (categories.isEmpty) return country;
+    return '$country • ${categories.first}';
+  }
+}
+
 class CatalogStream {
   const CatalogStream({
     required this.id,

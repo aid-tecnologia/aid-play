@@ -1471,6 +1471,42 @@ abstract class AppLocalizations {
   /// **'Destaques da transmissão'**
   String get streamHighlights;
 
+  /// reviewPublicNotice
+  ///
+  /// In pt, this message translates to:
+  /// **'Sua avaliação será publicada publicamente seguindo as'**
+  String get reviewPublicNotice;
+
+  /// communityGuidelines
+  ///
+  /// In pt, this message translates to:
+  /// **'Diretrizes da Comunidade'**
+  String get communityGuidelines;
+
+  /// postReview
+  ///
+  /// In pt, this message translates to:
+  /// **'Publicar avaliação'**
+  String get postReview;
+
+  /// aspectStreamQuality
+  ///
+  /// In pt, this message translates to:
+  /// **'Qualidade de transmissão'**
+  String get aspectStreamQuality;
+
+  /// aspectAudioSync
+  ///
+  /// In pt, this message translates to:
+  /// **'Sincronização de áudio'**
+  String get aspectAudioSync;
+
+  /// aspectContentNews
+  ///
+  /// In pt, this message translates to:
+  /// **'Conteúdo e notícias'**
+  String get aspectContentNews;
+
   /// tapToTag
   ///
   /// In pt, this message translates to:
