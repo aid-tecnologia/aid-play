@@ -41,7 +41,7 @@ class ProfileScreen extends ConsumerWidget {
         actions: [
           IconButton(
             icon: const Icon(Icons.search_rounded),
-            onPressed: () => context.go('/explore'),
+            onPressed: () => context.push('/explore'),
           ),
           const SizedBox(width: 8),
         ],
@@ -185,7 +185,7 @@ class ProfileScreen extends ConsumerWidget {
                     children: [
                       Expanded(
                         child: OutlinedButton.icon(
-                          onPressed: () => context.go('/settings'),
+                          onPressed: () => context.push('/settings'),
                           icon: const Icon(Icons.edit_rounded, size: 18),
                           label: Text(l10n.editProfile),
                         ),
@@ -235,8 +235,9 @@ class ProfileScreen extends ConsumerWidget {
               title: l10n.rated,
               subtitle: ownReview?.content ?? l10n.ratingSoon,
               onTap: ownReview == null
-                  ? () => context.go('/settings')
-                  : () => context.go('/channel/${ownReview.channelId}/reviews'),
+                  ? () => context.push('/settings')
+                  : () =>
+                        context.push('/channel/${ownReview.channelId}/reviews'),
             ),
           ),
           const SizedBox(height: 24),
@@ -254,7 +255,7 @@ class ProfileScreen extends ConsumerWidget {
               icon: Icons.hd_rounded,
               title: l10n.defaultQuality,
               subtitle: l10n.qualityAuto,
-              onTap: () => context.go('/settings'),
+              onTap: () => context.push('/settings'),
             ),
           ),
           const SizedBox(height: 8),
@@ -278,7 +279,7 @@ class ProfileScreen extends ConsumerWidget {
               icon: Icons.subtitles_outlined,
               title: l10n.audioSubtitles,
               subtitle: l10n.audioSubtitlesSubtitle,
-              onTap: () => context.go('/settings'),
+              onTap: () => context.push('/settings'),
             ),
           ),
           const SizedBox(height: 24),
@@ -296,7 +297,7 @@ class ProfileScreen extends ConsumerWidget {
               icon: Icons.cloud_sync_rounded,
               title: l10n.cloudSync,
               subtitle: l10n.syncActive,
-              onTap: () => context.go('/settings'),
+              onTap: () => context.push('/settings'),
             ),
           ),
           const SizedBox(height: 8),
@@ -306,7 +307,7 @@ class ProfileScreen extends ConsumerWidget {
               icon: Icons.workspace_premium_outlined,
               title: l10n.manageSubscription,
               subtitle: l10n.proPlanAnnualActive,
-              onTap: () => context.go('/settings'),
+              onTap: () => context.push('/settings'),
             ),
           ),
           const SizedBox(height: 24),
@@ -324,7 +325,7 @@ class ProfileScreen extends ConsumerWidget {
               icon: Icons.list_alt_rounded,
               title: l10n.myLists,
               subtitle: l10n.createList,
-              onTap: () => context.go('/lists'),
+              onTap: () => context.push('/lists'),
             ),
           ),
           const SizedBox(height: 24),
@@ -342,7 +343,7 @@ class ProfileScreen extends ConsumerWidget {
               icon: Icons.notifications_none_rounded,
               title: l10n.notificationPreferences,
               subtitle: l10n.notificationPreferencesSubtitle,
-              onTap: () => context.go('/settings'),
+              onTap: () => context.push('/settings'),
             ),
           ),
           const SizedBox(height: 8),
@@ -352,7 +353,7 @@ class ProfileScreen extends ConsumerWidget {
               icon: Icons.settings_outlined,
               title: l10n.settings,
               subtitle: l10n.appearanceTheme,
-              onTap: () => context.go('/settings'),
+              onTap: () => context.push('/settings'),
             ),
           ),
           const SizedBox(height: 8),
@@ -362,7 +363,7 @@ class ProfileScreen extends ConsumerWidget {
               icon: Icons.info_outline_rounded,
               title: l10n.aboutLegal,
               subtitle: l10n.aboutSubtitle,
-              onTap: () => context.go('/settings'),
+              onTap: () => context.push('/settings'),
             ),
           ),
           const SizedBox(height: 24),

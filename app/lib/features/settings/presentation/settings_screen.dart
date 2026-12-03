@@ -205,7 +205,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   IconButton(
                     tooltip: l10n.manageAccount,
                     icon: const Icon(Icons.manage_accounts_rounded),
-                    onPressed: () => context.go('/profile'),
+                    onPressed: () => context.push('/profile'),
                   ),
                 ],
               ),

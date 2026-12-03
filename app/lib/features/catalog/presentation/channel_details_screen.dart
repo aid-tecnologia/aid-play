@@ -176,7 +176,7 @@ class _ChannelDetailsScreenState extends ConsumerState<ChannelDetailsScreen> {
             ...data.categories.map(
               (item) => ActionChip(
                 label: Text(item),
-                onPressed: () => context.go('/category/$item'),
+                onPressed: () => context.push('/category/$item'),
               ),
             ),
           ],

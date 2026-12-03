@@ -215,7 +215,7 @@ class _ChannelListScreenState extends ConsumerState<ChannelListScreen> {
                                     label: Text(category),
                                     selected: widget.category == category,
                                     onSelected: (_) =>
-                                        context.go('/category/$category'),
+                                        context.push('/category/$category'),
                                   ),
                                 ),
                               ),
@@ -234,7 +234,7 @@ class _ChannelListScreenState extends ConsumerState<ChannelListScreen> {
                                     ),
                                     selected: widget.country == country,
                                     onSelected: (_) =>
-                                        context.go('/country/$country'),
+                                        context.push('/country/$country'),
                                   ),
                                 ),
                               ),

@@ -125,7 +125,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
         actions: [
           IconButton(
             icon: const Icon(Icons.search_rounded),
-            onPressed: () => context.go('/explore'),
+            onPressed: () => context.push('/explore'),
           ),
           const Padding(
             padding: EdgeInsets.only(right: 16),
@@ -223,7 +223,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                     title: l10n.noHistory,
                     message: l10n.emptyMessage,
                     icon: Icons.history_toggle_off_rounded,
-                    onAction: () => context.go('/explore'),
+                    onAction: () => context.push('/explore'),
                     actionLabel: l10n.exploreLiveTv,
                   ),
                 )

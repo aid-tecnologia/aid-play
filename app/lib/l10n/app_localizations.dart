@@ -1507,6 +1507,30 @@ abstract class AppLocalizations {
   /// **'Conteúdo e notícias'**
   String get aspectContentNews;
 
+  /// cancel
+  ///
+  /// In pt, this message translates to:
+  /// **'Cancelar'**
+  String get cancel;
+
+  /// exitAppTitle
+  ///
+  /// In pt, this message translates to:
+  /// **'Sair do app?'**
+  String get exitAppTitle;
+
+  /// exitAppMessage
+  ///
+  /// In pt, this message translates to:
+  /// **'Você realmente deseja fechar o AID Play?'**
+  String get exitAppMessage;
+
+  /// exitAppConfirm
+  ///
+  /// In pt, this message translates to:
+  /// **'Sair'**
+  String get exitAppConfirm;
+
   /// tapToTag
   ///
   /// In pt, this message translates to:

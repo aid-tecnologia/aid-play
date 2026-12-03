@@ -26,7 +26,7 @@ class FavoritesScreen extends ConsumerWidget {
               title: l10n.noFavorites,
               message: l10n.emptyMessage,
               icon: Icons.favorite_border_rounded,
-              onAction: () => context.go('/explore'),
+              onAction: () => context.push('/explore'),
               actionLabel: l10n.explore,
             );
           }

@@ -53,7 +53,7 @@ class HomeScreen extends ConsumerWidget {
           IconButton(
             tooltip: l10n.explore,
             icon: const Icon(Icons.search_rounded),
-            onPressed: () => context.go('/explore'),
+            onPressed: () => context.push('/explore'),
           ),
           Padding(
             padding: const EdgeInsets.only(right: 16),
@@ -95,7 +95,7 @@ class HomeScreen extends ConsumerWidget {
                 SectionHeader(
                   title: l10n.featuredLive,
                   actionLabel: l10n.onAirNow,
-                  onAction: () => context.go('/explore'),
+                  onAction: () => context.push('/explore'),
                 ),
                 SizedBox(
                   height: 240,
@@ -128,7 +128,7 @@ class HomeScreen extends ConsumerWidget {
                                 child: ActionChip(
                                   label: Text(category),
                                   onPressed: () =>
-                                      context.go('/category/$category'),
+                                      context.push('/category/$category'),
                                 ),
                               ),
                             )
@@ -155,7 +155,7 @@ class HomeScreen extends ConsumerWidget {
                                     '${countryFlag(country)} ${country.toUpperCase()}',
                                   ),
                                   onPressed: () =>
-                                      context.go('/country/$country'),
+                                      context.push('/country/$country'),
                                 ),
                               ),
                             )
@@ -170,7 +170,7 @@ class HomeScreen extends ConsumerWidget {
                 SectionHeader(
                   title: l10n.popularChannels,
                   actionLabel: l10n.seeAll,
-                  onAction: () => context.go('/explore'),
+                  onAction: () => context.push('/explore'),
                 ),
                 GridView.builder(
                   shrinkWrap: true,
@@ -196,7 +196,7 @@ class HomeScreen extends ConsumerWidget {
                 SectionHeader(
                   title: l10n.topRatedChannels,
                   actionLabel: l10n.seeAll,
-                  onAction: () => context.go('/explore'),
+                  onAction: () => context.push('/explore'),
                 ),
                 if (topRated.isEmpty)
                   Padding(
@@ -224,7 +224,7 @@ class HomeScreen extends ConsumerWidget {
                   key: const Key('recently-watched-section'),
                   title: l10n.recentlyWatched,
                   actionLabel: l10n.seeAll,
-                  onAction: () => context.go('/history'),
+                  onAction: () => context.push('/history'),
                 ),
                 if (recent.isEmpty)
                   Padding(

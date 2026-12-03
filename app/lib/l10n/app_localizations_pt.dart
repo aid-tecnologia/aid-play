@@ -726,6 +726,18 @@ class AppLocalizationsPt extends AppLocalizations {
   String get aspectContentNews => 'Conteúdo e notícias';
 
   @override
+  String get cancel => 'Cancelar';
+
+  @override
+  String get exitAppTitle => 'Sair do app?';
+
+  @override
+  String get exitAppMessage => 'Você realmente deseja fechar o AID Play?';
+
+  @override
+  String get exitAppConfirm => 'Sair';
+
+  @override
   String get tapToTag => 'Toque para marcar';
 
   @override
@@ -1713,6 +1725,18 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get aspectContentNews => 'Conteúdo e notícias';
+
+  @override
+  String get cancel => 'Cancelar';
+
+  @override
+  String get exitAppTitle => 'Sair do app?';
+
+  @override
+  String get exitAppMessage => 'Você realmente deseja fechar o AID Play?';
+
+  @override
+  String get exitAppConfirm => 'Sair';
 
   @override
   String get tapToTag => 'Toque para marcar';
