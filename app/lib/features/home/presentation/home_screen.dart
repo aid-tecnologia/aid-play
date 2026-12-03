@@ -8,6 +8,7 @@ import '../../history/domain/history_entry.dart';
 import '../../../shared/utils/country_flag.dart';
 import '../../../shared/widgets/app_logo.dart';
 import '../../../shared/widgets/channel_card.dart';
+import '../../../shared/widgets/live_badge.dart';
 import '../../../shared/widgets/section_header.dart';
 import '../../../shared/widgets/state_widgets.dart';
 import '../../catalog/application/catalog_providers.dart';
@@ -224,7 +225,7 @@ class HomeScreen extends ConsumerWidget {
                   )
                 else
                   SizedBox(
-                    height: 92,
+                    height: 178,
                     child: ListView.separated(
                       scrollDirection: Axis.horizontal,
                       padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -276,89 +277,115 @@ class _TopRatedCard extends ConsumerWidget {
   }
 }
 
-/// Item compacto do rail "Assistidos recentemente" do protótipo.
-class _RecentCard extends StatelessWidget {
+/// Item do rail "Assistidos recentemente" no formato do protótipo:
+/// capa 16:9 com badge LIVE, nome e categoria/nota.
+class _RecentCard extends ConsumerWidget {
   const _RecentCard({required this.entry, required this.onTap});
 
   final HistoryEntry entry;
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final channel = ref.watch(channelDetailsProvider(entry.channelId)).value;
+    final rating = ref
+        .watch(allRatingSummariesProvider)
+        .value?[entry.channelId]
+        ?.formattedAverage;
+    final category = (channel?.categories.isNotEmpty ?? false)
+        ? channel!.categories.first
+        : l10n.continueWatching;
+
     return SizedBox(
-      width: 220,
+      width: 176,
       child: Material(
         color: colors.surfaceContainer,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(12),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           key: Key('recent-channel-${entry.channelId}'),
           onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.all(10),
-            child: Row(
-              children: [
-                Container(
-                  width: 56,
-                  height: 56,
-                  decoration: BoxDecoration(
-                    color: colors.surfaceContainerHighest,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  clipBehavior: Clip.antiAlias,
-                  child: entry.logo.isEmpty
-                      ? Icon(Icons.live_tv_rounded, color: colors.primary)
-                      : Image.network(
-                          entry.logo,
-                          fit: BoxFit.contain,
-                          errorBuilder: (_, _, _) => Icon(
-                            Icons.live_tv_rounded,
-                            color: colors.primary,
-                          ),
-                        ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        entry.name,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Row(
-                        children: [
-                          Icon(
-                            Icons.play_circle_outline_rounded,
-                            size: 14,
-                            color: colors.secondary,
-                          ),
-                          const SizedBox(width: 4),
-                          Flexible(
-                            child: Text(
-                              AppLocalizations.of(context)!.continueWatching,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: textTheme.labelSmall?.copyWith(
-                                color: colors.onSurfaceVariant,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Stack(
+                children: [
+                  AspectRatio(
+                    aspectRatio: 16 / 9,
+                    child: ColoredBox(
+                      color: colors.surfaceContainerHigh,
+                      child: Padding(
+                        padding: const EdgeInsets.all(20),
+                        child: entry.logo.isEmpty
+                            ? Icon(
+                                Icons.live_tv_rounded,
+                                color: colors.primary,
+                              )
+                            : Image.network(
+                                entry.logo,
+                                fit: BoxFit.contain,
+                                errorBuilder: (_, _, _) => Icon(
+                                  Icons.live_tv_rounded,
+                                  color: colors.primary,
+                                ),
                               ),
+                      ),
+                    ),
+                  ),
+                  const Positioned(top: 8, left: 8, child: LiveBadge()),
+                ],
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      entry.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            category,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: textTheme.labelSmall?.copyWith(
+                              color: colors.onSurfaceVariant,
+                            ),
+                          ),
+                        ),
+                        if (rating != null) ...[
+                          Icon(
+                            Icons.star_rounded,
+                            size: 13,
+                            color: colors.tertiary,
+                          ),
+                          const SizedBox(width: 2),
+                          Text(
+                            rating,
+                            style: textTheme.labelSmall?.copyWith(
+                              color: colors.tertiary,
+                              fontWeight: FontWeight.w700,
                             ),
                           ),
                         ],
-                      ),
-                    ],
-                  ),
+                      ],
+                    ),
+                  ],
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),
