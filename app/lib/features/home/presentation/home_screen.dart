@@ -113,45 +113,56 @@ class HomeScreen extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(height: 16),
+                // Duas linhas roláveis, como no protótipo (#category-pills
+                // e #country-pills com overflow-x-auto).
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: Wrap(
-                    spacing: 8,
-                    children: facets.when(
-                      data: (data) => data.categories.keys
-                          .take(6)
-                          .map(
-                            (category) => ActionChip(
-                              label: Text(category),
-                              onPressed: () =>
-                                  context.go('/category/$category'),
-                            ),
-                          )
-                          .toList(),
-                      loading: () => const <Widget>[],
-                      error: (_, _) => const <Widget>[],
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      children: facets.when(
+                        data: (data) => data.categories.keys
+                            .map(
+                              (category) => Padding(
+                                padding: const EdgeInsets.only(right: 8),
+                                child: ActionChip(
+                                  label: Text(category),
+                                  onPressed: () =>
+                                      context.go('/category/$category'),
+                                ),
+                              ),
+                            )
+                            .toList(),
+                        loading: () => const <Widget>[],
+                        error: (_, _) => const <Widget>[],
+                      ),
                     ),
                   ),
                 ),
                 const SizedBox(height: 8),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: Wrap(
-                    spacing: 8,
-                    children: facets.when(
-                      data: (data) => data.countries.keys
-                          .take(6)
-                          .map(
-                            (country) => ActionChip(
-                              label: Text(
-                                '${countryFlag(country)} ${country.toUpperCase()}',
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      children: facets.when(
+                        data: (data) => data.countries.keys
+                            .map(
+                              (country) => Padding(
+                                padding: const EdgeInsets.only(right: 8),
+                                child: ActionChip(
+                                  label: Text(
+                                    '${countryFlag(country)} ${country.toUpperCase()}',
+                                  ),
+                                  onPressed: () =>
+                                      context.go('/country/$country'),
+                                ),
                               ),
-                              onPressed: () => context.go('/country/$country'),
-                            ),
-                          )
-                          .toList(),
-                      loading: () => const <Widget>[],
-                      error: (_, _) => const <Widget>[],
+                            )
+                            .toList(),
+                        loading: () => const <Widget>[],
+                        error: (_, _) => const <Widget>[],
+                      ),
                     ),
                   ),
                 ),
