@@ -1044,5 +1044,21 @@
   "outOfFive": "de 5.0",
   "@outOfFive": { "description": "outOfFive" },
   "lowestRating": "Menor nota",
-  "@lowestRating": { "description": "lowestRating" }
+  "@lowestRating": { "description": "lowestRating" },
+  "syncActive": "Sincronização ativa",
+  "@syncActive": { "description": "syncActive" },
+  "manageSubscription": "Gerenciar assinatura",
+  "@manageSubscription": { "description": "manageSubscription" },
+  "proPlanAnnualActive": "Plano Pro AID (anual) • Ativo",
+  "@proPlanAnnualActive": { "description": "proPlanAnnualActive" },
+  "notificationPreferences": "Preferências de notificação",
+  "@notificationPreferences": { "description": "notificationPreferences" },
+  "notificationPreferencesSubtitle": "Inícios de jogos e notícias urgentes",
+  "@notificationPreferencesSubtitle": { "description": "notificationPreferencesSubtitle" },
+  "aboutSubtitle": "v2.4.0 (Build 412) • AID Tecnologia",
+  "@aboutSubtitle": { "description": "aboutSubtitle" },
+  "shareProfile": "Compartilhar perfil",
+  "@shareProfile": { "description": "shareProfile" },
+  "audioSubtitlesSubtitle": "Português (BR) • Legendas ativadas",
+  "@audioSubtitlesSubtitle": { "description": "audioSubtitlesSubtitle" }
 }

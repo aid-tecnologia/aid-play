@@ -1854,6 +1854,54 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Menor nota'**
   String get lowestRating;
+
+  /// syncActive
+  ///
+  /// In pt, this message translates to:
+  /// **'Sincronização ativa'**
+  String get syncActive;
+
+  /// manageSubscription
+  ///
+  /// In pt, this message translates to:
+  /// **'Gerenciar assinatura'**
+  String get manageSubscription;
+
+  /// proPlanAnnualActive
+  ///
+  /// In pt, this message translates to:
+  /// **'Plano Pro AID (anual) • Ativo'**
+  String get proPlanAnnualActive;
+
+  /// notificationPreferences
+  ///
+  /// In pt, this message translates to:
+  /// **'Preferências de notificação'**
+  String get notificationPreferences;
+
+  /// notificationPreferencesSubtitle
+  ///
+  /// In pt, this message translates to:
+  /// **'Inícios de jogos e notícias urgentes'**
+  String get notificationPreferencesSubtitle;
+
+  /// aboutSubtitle
+  ///
+  /// In pt, this message translates to:
+  /// **'v2.4.0 (Build 412) • AID Tecnologia'**
+  String get aboutSubtitle;
+
+  /// shareProfile
+  ///
+  /// In pt, this message translates to:
+  /// **'Compartilhar perfil'**
+  String get shareProfile;
+
+  /// audioSubtitlesSubtitle
+  ///
+  /// In pt, this message translates to:
+  /// **'Português (BR) • Legendas ativadas'**
+  String get audioSubtitlesSubtitle;
 }
 
 class _AppLocalizationsDelegate

@@ -904,6 +904,31 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get lowestRating => 'Menor nota';
+
+  @override
+  String get syncActive => 'Sincronização ativa';
+
+  @override
+  String get manageSubscription => 'Gerenciar assinatura';
+
+  @override
+  String get proPlanAnnualActive => 'Plano Pro AID (anual) • Ativo';
+
+  @override
+  String get notificationPreferences => 'Preferências de notificação';
+
+  @override
+  String get notificationPreferencesSubtitle =>
+      'Inícios de jogos e notícias urgentes';
+
+  @override
+  String get aboutSubtitle => 'v2.4.0 (Build 412) • AID Tecnologia';
+
+  @override
+  String get shareProfile => 'Compartilhar perfil';
+
+  @override
+  String get audioSubtitlesSubtitle => 'Português (BR) • Legendas ativadas';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -1805,4 +1830,29 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get lowestRating => 'Menor nota';
+
+  @override
+  String get syncActive => 'Sincronização ativa';
+
+  @override
+  String get manageSubscription => 'Gerenciar assinatura';
+
+  @override
+  String get proPlanAnnualActive => 'Plano Pro AID (anual) • Ativo';
+
+  @override
+  String get notificationPreferences => 'Preferências de notificação';
+
+  @override
+  String get notificationPreferencesSubtitle =>
+      'Inícios de jogos e notícias urgentes';
+
+  @override
+  String get aboutSubtitle => 'v2.4.0 (Build 412) • AID Tecnologia';
+
+  @override
+  String get shareProfile => 'Compartilhar perfil';
+
+  @override
+  String get audioSubtitlesSubtitle => 'Português (BR) • Legendas ativadas';
 }

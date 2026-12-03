@@ -10,6 +10,7 @@ import 'package:aid_play/shared/widgets/app_logo.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:share_plus/share_plus.dart';
 
 /// Perfil local (Fase 4) — conta e comunidade entram na Fase 5.
 class ProfileScreen extends ConsumerWidget {
@@ -60,12 +61,104 @@ class ProfileScreen extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const CircleAvatar(
-                        radius: 36,
-                        child: Icon(Icons.person_rounded, size: 40),
+                      Stack(
+                        clipBehavior: Clip.none,
+                        children: [
+                          const CircleAvatar(
+                            radius: 36,
+                            child: Icon(Icons.person_rounded, size: 40),
+                          ),
+                          Positioned(
+                            right: -2,
+                            bottom: -2,
+                            child: CircleAvatar(
+                              radius: 13,
+                              backgroundColor: Theme.of(
+                                context,
+                              ).colorScheme.primaryContainer,
+                              child: Icon(
+                                Icons.photo_camera_rounded,
+                                size: 14,
+                                color: Theme.of(
+                                  context,
+                                ).colorScheme.onPrimaryContainer,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
-                      const Spacer(),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Flexible(
+                                  child: Text(
+                                    user?.displayName ?? 'AID Viewer',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: Theme.of(
+                                      context,
+                                    ).textTheme.headlineSmall,
+                                  ),
+                                ),
+                                if (user?.emailVerified ?? false) ...[
+                                  const SizedBox(width: 6),
+                                  Icon(
+                                    Icons.verified_rounded,
+                                    size: 18,
+                                    color: Theme.of(
+                                      context,
+                                    ).colorScheme.secondary,
+                                  ),
+                                ],
+                              ],
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              user?.email ?? l10n.syncedLocally,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: Theme.of(context).textTheme.bodySmall
+                                  ?.copyWith(
+                                    color: Theme.of(
+                                      context,
+                                    ).colorScheme.onSurfaceVariant,
+                                  ),
+                            ),
+                            const SizedBox(height: 4),
+                            Row(
+                              children: [
+                                Container(
+                                  width: 7,
+                                  height: 7,
+                                  decoration: BoxDecoration(
+                                    color: Theme.of(
+                                      context,
+                                    ).colorScheme.secondary,
+                                    shape: BoxShape.circle,
+                                  ),
+                                ),
+                                const SizedBox(width: 6),
+                                Text(
+                                  l10n.syncActive,
+                                  style: Theme.of(context).textTheme.labelSmall
+                                      ?.copyWith(
+                                        color: Theme.of(
+                                          context,
+                                        ).colorScheme.secondary,
+                                      ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 8),
                       Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 10,
@@ -88,29 +181,27 @@ class ProfileScreen extends ConsumerWidget {
                     ],
                   ),
                   const SizedBox(height: 16),
-                  Text(
-                    user?.displayName ?? 'AID Viewer',
-                    style: Theme.of(context).textTheme.headlineMedium,
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    user?.email ?? l10n.syncedLocally,
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: Theme.of(context).colorScheme.secondary,
-                    ),
-                  ),
-                  if (user != null)
-                    Text(
-                      user.emailVerified ? l10n.verified : l10n.verifyEmail,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  Row(
+                    children: [
+                      Expanded(
+                        child: OutlinedButton.icon(
+                          onPressed: () => context.go('/settings'),
+                          icon: const Icon(Icons.edit_rounded, size: 18),
+                          label: Text(l10n.editProfile),
+                        ),
                       ),
-                    ),
-                  const SizedBox(height: 16),
-                  OutlinedButton.icon(
-                    onPressed: () => context.go('/settings'),
-                    icon: const Icon(Icons.edit_rounded, size: 18),
-                    label: Text(l10n.editProfile),
+                      const SizedBox(width: 8),
+                      IconButton.outlined(
+                        tooltip: l10n.shareProfile,
+                        onPressed: () => SharePlus.instance.share(
+                          ShareParams(
+                            text:
+                                '${l10n.appName}: ${user?.displayName ?? 'AID Viewer'}',
+                          ),
+                        ),
+                        icon: const Icon(Icons.share_outlined),
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -182,6 +273,16 @@ class ProfileScreen extends ConsumerWidget {
               },
             ),
           ),
+          const SizedBox(height: 8),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: _InfoCard(
+              icon: Icons.subtitles_outlined,
+              title: l10n.audioSubtitles,
+              subtitle: l10n.audioSubtitlesSubtitle,
+              onTap: () => context.go('/settings'),
+            ),
+          ),
           const SizedBox(height: 24),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -196,7 +297,17 @@ class ProfileScreen extends ConsumerWidget {
             child: _InfoCard(
               icon: Icons.cloud_sync_rounded,
               title: l10n.cloudSync,
-              subtitle: l10n.syncedLocally,
+              subtitle: l10n.syncActive,
+              onTap: () => context.go('/settings'),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: _InfoCard(
+              icon: Icons.workspace_premium_outlined,
+              title: l10n.manageSubscription,
+              subtitle: l10n.proPlanAnnualActive,
               onTap: () => context.go('/settings'),
             ),
           ),
@@ -230,9 +341,29 @@ class ProfileScreen extends ConsumerWidget {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: _InfoCard(
+              icon: Icons.notifications_none_rounded,
+              title: l10n.notificationPreferences,
+              subtitle: l10n.notificationPreferencesSubtitle,
+              onTap: () => context.go('/settings'),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: _InfoCard(
               icon: Icons.settings_outlined,
               title: l10n.settings,
               subtitle: l10n.appearanceTheme,
+              onTap: () => context.go('/settings'),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: _InfoCard(
+              icon: Icons.info_outline_rounded,
+              title: l10n.aboutLegal,
+              subtitle: l10n.aboutSubtitle,
               onTap: () => context.go('/settings'),
             ),
           ),
