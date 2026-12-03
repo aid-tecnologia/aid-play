@@ -1040,5 +1040,7 @@
   "guestAccessBody": "Acesso instantâneo aos canais de transmissão não criptografados",
   "@guestAccessBody": { "description": "guestAccessBody" },
   "protectedBy": "Protegido pelo Protocolo de Segurança e Privacidade da AID Tecnologia",
-  "@protectedBy": { "description": "protectedBy" }
+  "@protectedBy": { "description": "protectedBy" },
+  "outOfFive": "de 5.0",
+  "@outOfFive": { "description": "outOfFive" }
 }

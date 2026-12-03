@@ -251,37 +251,125 @@ class _ChannelDetailsScreenState extends ConsumerState<ChannelDetailsScreen> {
                           color: colors.surfaceContainer,
                           borderRadius: BorderRadius.circular(16),
                         ),
-                        child: Row(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            Icon(
-                              Icons.star_rate_rounded,
-                              color: colors.tertiary,
-                            ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    l10n.viewerRatings,
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .titleMedium,
+                            Row(
+                              children: [
+                                Icon(
+                                  Icons.star_rate_rounded,
+                                  color: colors.tertiary,
+                                ),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        l10n.viewerRatings,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .titleMedium,
+                                      ),
+                                      Text(
+                                        '${summary.average.toStringAsFixed(1)} ★ • ${summary.count} ${l10n.ratingCount}',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodySmall
+                                            ?.copyWith(
+                                              color: colors.onSurfaceVariant,
+                                            ),
+                                      ),
+                                    ],
                                   ),
-                                  Text(
-                                    '${summary.average.toStringAsFixed(1)} ★ • ${summary.count} ${l10n.ratingCount}',
-                                    style: Theme.of(context).textTheme.bodySmall
-                                        ?.copyWith(
-                                          color: colors.onSurfaceVariant,
+                                ),
+                                TextButton(
+                                  onPressed: () => context.push(
+                                    '/channel/${data.id}/reviews',
+                                  ),
+                                  child: Text(l10n.reviews),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 8),
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                Column(
+                                  children: [
+                                    Text(
+                                      summary.formattedAverage,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .headlineMedium
+                                          ?.copyWith(
+                                            color: colors.tertiary,
+                                            fontWeight: FontWeight.w700,
+                                          ),
+                                    ),
+                                    Text(
+                                      l10n.outOfFive,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .labelSmall
+                                          ?.copyWith(
+                                            color: colors.onSurfaceVariant,
+                                          ),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(width: 16),
+                                Expanded(
+                                  child: Column(
+                                    children: [
+                                      for (var score = 5; score >= 1; score--)
+                                        Padding(
+                                          padding: const EdgeInsets.symmetric(
+                                            vertical: 1.5,
+                                          ),
+                                          child: Row(
+                                            children: [
+                                              SizedBox(
+                                                width: 10,
+                                                child: Text(
+                                                  '$score',
+                                                  style: Theme.of(context)
+                                                      .textTheme
+                                                      .labelSmall
+                                                      ?.copyWith(
+                                                        color: colors
+                                                            .onSurfaceVariant,
+                                                      ),
+                                                ),
+                                              ),
+                                              const SizedBox(width: 6),
+                                              Expanded(
+                                                child: ClipRRect(
+                                                  borderRadius:
+                                                      BorderRadius.circular(
+                                                        999,
+                                                      ),
+                                                  child:
+                                                      LinearProgressIndicator(
+                                                        value: summary
+                                                            .percentage(
+                                                              score,
+                                                            ),
+                                                        minHeight: 5,
+                                                        backgroundColor: colors
+                                                            .surfaceContainerHighest,
+                                                        color: colors.tertiary,
+                                                      ),
+                                                ),
+                                              ),
+                                            ],
+                                          ),
                                         ),
+                                    ],
                                   ),
-                                ],
-                              ),
-                            ),
-                            TextButton(
-                              onPressed: () =>
-                                  context.push('/channel/${data.id}/reviews'),
-                              child: Text(l10n.reviews),
+                                ),
+                              ],
                             ),
                           ],
                         ),

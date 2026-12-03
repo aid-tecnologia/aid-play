@@ -898,6 +898,9 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get protectedBy =>
       'Protegido pelo Protocolo de Segurança e Privacidade da AID Tecnologia';
+
+  @override
+  String get outOfFive => 'de 5.0';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -1793,4 +1796,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get protectedBy =>
       'Protegido pelo Protocolo de Segurança e Privacidade da AID Tecnologia';
+
+  @override
+  String get outOfFive => 'de 5.0';
 }

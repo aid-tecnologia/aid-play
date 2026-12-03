@@ -1842,6 +1842,12 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Protegido pelo Protocolo de Segurança e Privacidade da AID Tecnologia'**
   String get protectedBy;
+
+  /// outOfFive
+  ///
+  /// In pt, this message translates to:
+  /// **'de 5.0'**
+  String get outOfFive;
 }
 
 class _AppLocalizationsDelegate
