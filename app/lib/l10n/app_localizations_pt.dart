@@ -929,6 +929,45 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get audioSubtitlesSubtitle => 'Português (BR) • Legendas ativadas';
+
+  @override
+  String get checkSpam =>
+      'Verifique sua pasta de spam ou lixo eletrônico se não receber o e-mail em 2 minutos.';
+
+  @override
+  String get tryAnotherWay => 'ou tente outra forma';
+
+  @override
+  String get magicLink => 'Link mágico de uso único';
+
+  @override
+  String get magicLinkBody =>
+      'Login instantâneo com um toque enviado por e-mail';
+
+  @override
+  String get smsPhoneVerification => 'Verificação por SMS';
+
+  @override
+  String get smsPhoneVerificationBody =>
+      'Código para o número vinculado terminando em ••82';
+
+  @override
+  String get connectAndroidTv => 'Conectar via Android TV';
+
+  @override
+  String get connectAndroidTvBody => 'Escaneie o QR no seu AID Play box ativo';
+
+  @override
+  String get rememberPassword => 'Lembrou a senha?';
+
+  @override
+  String get backToSignIn => 'Voltar para entrar';
+
+  @override
+  String get needHelp => 'Ainda com problemas?';
+
+  @override
+  String get contactSupport => 'Falar com o suporte AID';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -1855,4 +1894,43 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get audioSubtitlesSubtitle => 'Português (BR) • Legendas ativadas';
+
+  @override
+  String get checkSpam =>
+      'Verifique sua pasta de spam ou lixo eletrônico se não receber o e-mail em 2 minutos.';
+
+  @override
+  String get tryAnotherWay => 'ou tente outra forma';
+
+  @override
+  String get magicLink => 'Link mágico de uso único';
+
+  @override
+  String get magicLinkBody =>
+      'Login instantâneo com um toque enviado por e-mail';
+
+  @override
+  String get smsPhoneVerification => 'Verificação por SMS';
+
+  @override
+  String get smsPhoneVerificationBody =>
+      'Código para o número vinculado terminando em ••82';
+
+  @override
+  String get connectAndroidTv => 'Conectar via Android TV';
+
+  @override
+  String get connectAndroidTvBody => 'Escaneie o QR no seu AID Play box ativo';
+
+  @override
+  String get rememberPassword => 'Lembrou a senha?';
+
+  @override
+  String get backToSignIn => 'Voltar para entrar';
+
+  @override
+  String get needHelp => 'Ainda com problemas?';
+
+  @override
+  String get contactSupport => 'Falar com o suporte AID';
 }

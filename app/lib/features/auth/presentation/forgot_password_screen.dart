@@ -167,8 +167,8 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                 const SizedBox(height: 16),
                 AuthStatusCard(
                   icon: Icons.info_outline_rounded,
-                  title: l10n.email,
-                  body: l10n.recoveryBody,
+                  title: l10n.checkEmail,
+                  body: l10n.checkSpam,
                   iconColor: colors.primary,
                 ),
                 if (_error != null) ...[
@@ -183,32 +183,67 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                   icon: Icons.send_rounded,
                 ),
                 const SizedBox(height: 24),
-                AuthDivider(label: l10n.enterDetails),
+                AuthDivider(label: l10n.tryAnotherWay),
                 const SizedBox(height: 16),
                 AuthStatusCard(
                   icon: Icons.auto_awesome_outlined,
-                  title: l10n.email,
-                  body: l10n.verificationSent,
+                  title: l10n.magicLink,
+                  body: l10n.magicLinkBody,
                 ),
                 const SizedBox(height: 12),
                 AuthStatusCard(
                   icon: Icons.sms_outlined,
-                  title: l10n.password,
-                  body: l10n.recoveryBody,
+                  title: l10n.smsPhoneVerification,
+                  body: l10n.smsPhoneVerificationBody,
                   iconColor: colors.primary,
+                ),
+                const SizedBox(height: 12),
+                AuthStatusCard(
+                  icon: Icons.tv_rounded,
+                  title: l10n.connectAndroidTv,
+                  body: l10n.connectAndroidTvBody,
                 ),
                 const SizedBox(height: 24),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Icon(Icons.arrow_back_rounded, size: 16),
+                    Text(
+                      l10n.rememberPassword,
+                      style: textTheme.bodySmall?.copyWith(
+                        color: colors.onSurfaceVariant,
+                      ),
+                    ),
                     TextButton(
                       onPressed: () => context.go('/sign-in'),
-                      child: Text('${l10n.signIn} • ${l10n.forgotPassword}'),
+                      child: Text(l10n.backToSignIn),
                     ),
                   ],
                 ),
               ],
+              const SizedBox(height: 16),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    Icons.support_agent_rounded,
+                    size: 16,
+                    color: colors.onSurfaceVariant,
+                  ),
+                  const SizedBox(width: 6),
+                  Text(
+                    l10n.needHelp,
+                    style: textTheme.labelSmall?.copyWith(
+                      color: colors.onSurfaceVariant,
+                    ),
+                  ),
+                  TextButton(
+                    onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text(l10n.comingSoon)),
+                    ),
+                    child: Text(l10n.contactSupport),
+                  ),
+                ],
+              ),
             ],
           ),
         ),

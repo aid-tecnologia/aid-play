@@ -1902,6 +1902,78 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Português (BR) • Legendas ativadas'**
   String get audioSubtitlesSubtitle;
+
+  /// checkSpam
+  ///
+  /// In pt, this message translates to:
+  /// **'Verifique sua pasta de spam ou lixo eletrônico se não receber o e-mail em 2 minutos.'**
+  String get checkSpam;
+
+  /// tryAnotherWay
+  ///
+  /// In pt, this message translates to:
+  /// **'ou tente outra forma'**
+  String get tryAnotherWay;
+
+  /// magicLink
+  ///
+  /// In pt, this message translates to:
+  /// **'Link mágico de uso único'**
+  String get magicLink;
+
+  /// magicLinkBody
+  ///
+  /// In pt, this message translates to:
+  /// **'Login instantâneo com um toque enviado por e-mail'**
+  String get magicLinkBody;
+
+  /// smsPhoneVerification
+  ///
+  /// In pt, this message translates to:
+  /// **'Verificação por SMS'**
+  String get smsPhoneVerification;
+
+  /// smsPhoneVerificationBody
+  ///
+  /// In pt, this message translates to:
+  /// **'Código para o número vinculado terminando em ••82'**
+  String get smsPhoneVerificationBody;
+
+  /// connectAndroidTv
+  ///
+  /// In pt, this message translates to:
+  /// **'Conectar via Android TV'**
+  String get connectAndroidTv;
+
+  /// connectAndroidTvBody
+  ///
+  /// In pt, this message translates to:
+  /// **'Escaneie o QR no seu AID Play box ativo'**
+  String get connectAndroidTvBody;
+
+  /// rememberPassword
+  ///
+  /// In pt, this message translates to:
+  /// **'Lembrou a senha?'**
+  String get rememberPassword;
+
+  /// backToSignIn
+  ///
+  /// In pt, this message translates to:
+  /// **'Voltar para entrar'**
+  String get backToSignIn;
+
+  /// needHelp
+  ///
+  /// In pt, this message translates to:
+  /// **'Ainda com problemas?'**
+  String get needHelp;
+
+  /// contactSupport
+  ///
+  /// In pt, this message translates to:
+  /// **'Falar com o suporte AID'**
+  String get contactSupport;
 }
 
 class _AppLocalizationsDelegate
