@@ -4,7 +4,7 @@ Gerado por `scripts/diff_screens.py` (tolerância ≤ 24/255).
 
 | Spec | Similaridade | Pixels na tolerância | Nota |
 |---|---|---|---|
-| `aid_play_category_details` | 88.2% | 80.3% | 🔴 referência inválida spec mostra a tela de onboarding, não a categoria |
+| `aid_play_category_details` | 86.9% | 68.7% | 🟡 |
 | `aid_play_channel_details` | 66.3% | 49.6% | 🟡 |
 | `aid_play_create_list` | 93.9% | 89.2% | 🟢 |
 | `aid_play_email_verification` | 92.5% | 85.5% | 🟢 |

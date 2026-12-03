@@ -50,7 +50,7 @@ A diferença é pequena isoladamente, mas aparece em praticamente todo component
 ### 3. Ausência de evidência visual
 
 - `git ls-files` com extensões de imagem retorna apenas os 17 `specs/<tela>/screen.png` (prévias dos próprios HTML, conforme `README.md:48`) e os 5 ícones launcher do Android.
-- **A própria referência está corrompida em um caso:** `specs/aid_play_category_details/screen.png` mostra a tela de onboarding ("PILLAR 01 • WORLD IPTV", "Discover Global Channels", "Continue", "Skip"), não o `code.html` da categoria.
+- **A própria referência está corrompida em um caso:** `specs/aid_play_category_details/screen.png` mostrava a tela de onboarding ("PILLAR 01 • WORLD IPTV", "Discover Global Channels", "Continue", "Skip"), não o `code.html` da categoria. **Corrigido em 03/12/2026:** a prévia foi re-renderizada do `code.html` com Chrome headless na geometria original (390×884 @2x).
 - `docs/product/ui-fidelity.md:12` exige captura do dispositivo ao marcar uma tela como concluída; `docs/product/player-validation.md:12,33,47` afirma "capturas anexadas", e `implementation-plan.md:429` cita validação "por capturas de tela" — nenhum arquivo está anexado.
 - Não há golden tests/screenshot tests (`app/test/` contém apenas testes funcionais/widget).
 - Consequência: os status "✅ fiel" do checklist atual são **afirmações de estrutura**, não de paridade visual.
@@ -81,7 +81,7 @@ Legenda: **P** = parcial (seções/elementos faltando) · **E** = estruturalment
 | 2 | `aid_play_onboarding` | `OnboardingScreen` | E | Slides 2–3 alinhados a Performance/Comunidade e 5 estrelas (`64d50f5`); colagens externas continuam ausentes |
 | 3 | `aid_play_home` | `HomeScreen` | E | Assistidos recentemente agora com capa, LIVE e nota (`adc0587`); cards usam logo em vez de thumbnail e não há pills HD/4K (sem dado no catálogo) |
 | 4 | `aid_play_explore` | `ExploreScreen` | E | Grid, busca, sort e empty state funcionais; cards usam logo e não há pills HD/4K |
-| 5 | `aid_play_category_details` | `ChannelListScreen` | **P** | Grade de 2 colunas com capas implementada (`25b0710`); faltam imagem/descrição no hero, segmento 4K/HD, audiência, coração e card de jogos |
+| 5 | `aid_play_category_details` | `ChannelListScreen` | **P** | Grade 2 colunas com capas (`25b0710`), coração de favorito no card e pill de contagem com ponto pulsante (03/12); faltam imagem/descrição no hero, segmento 4K/HD, audiência e card de jogos (sem dado no catálogo) |
 | 6 | `aid_play_channel_details` | `ChannelDetailsScreen` | **P** | Hero centralizado com share flutuante, logo 96 transbordante, favorito ao lado de Watch Live, composer inline com estrelas e similares w-40 (03/12); sem foto/`verified`/descrição (sem dado no catálogo) |
 | 7 | `aid_play_live_player` | `PlayerScreen` | E | Vídeo arredondado com margens, ponto pulsante, ícone HD, estrelas inline e blur σ12 (03/12); sem programa/EPG e thumbs → logos (sem dado no catálogo) |
 | 8 | `aid_play_rate_review_modal` | `RateReviewModal` | E | Scrim borrado, meta line derivada do catálogo, footer de diretrizes, glow no submit/estrelas e pílula de arraste (03/12); sem `verified`/FHD e texto pré-preenchido (sem dado/demo no protótipo) |
@@ -114,6 +114,7 @@ Isso resolve o item "logo ausente" levantado na auditoria, mas **não altera os 
 Rodada de fechamento das divergências apontadas na última revisão visual (análise limpa, 95 testes passando):
 
 - **`aid_play_rate_review_modal`** — banner do canal com linha secundária derivada do catálogo (`extension CatalogChannelMeta`, ex.: "UK • general"); footer "Diretrizes da Comunidade" com shield; glow roxo no botão de envio e nas estrelas selecionadas (`StarRow.glow`); pílula de arraste do spec; abertura sobre scrim escurecido e borrado.
+- **`aid_play_category_details`** — prévia da spec re-renderizada do `code.html` (a referência corrompida mostrava onboarding); no app, coração de favorito direto na grade (mesmo repositório dos detalhes) e pill de contagem com ponto pulsante no hero.
 - **`aid_play_channel_details`** — hero reestruturado: banner 208 com gradiente, share flutuante (`ios_share`), logo 96×96 transbordando o banner, identidade centralizada e favorito (48×48) ao lado de Watch Live; composer inline com estrelas na seção de comentários (pill "Escrever avaliação" + nota + comentário publicados juntos); rail de similares com a largura do spec (w-40).
 - **`aid_play_ratings_reviews`** — pills de aspectos do stream (Qualidade de transmissão / Sincronização de áudio / Conteúdo e notícias), informativas.
 - **`aid_play_create_list`** — scrim `surface-container-lowest/70 + backdrop-blur-md` via `showBlurredBottomSheet` (rota própria com fade + slide; `showModalBottomSheet` não permite personalizar o scrim). Em API 28 o `BackdropFilter` já borrava a tela inteira na nav (`9b3a50a`); aqui o efeito fica confinado à rota do sheet.

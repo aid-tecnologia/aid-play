@@ -28,11 +28,10 @@ CAPTURES = ROOT / "docs/product/screenshots"
 SPECS = ROOT / "specs"
 REPORT = CAPTURES / "diff-report.md"
 
-# Exceções conhecidas: a referência da spec está corrompida (mostra outra
-# tela) — registradas na auditoria, mantidas no relatório com ressalva.
-KNOWN_BAD_REFERENCES = {
-    "aid_play_category_details": "spec mostra a tela de onboarding, não a categoria",
-}
+# Exceções conhecidas: referências com problema registrado na auditoria.
+# `aid_play_category_details` saiu da lista em 03/12/2026, quando a prévia
+# corrompida (mostrava onboarding) foi re-renderizada do `code.html`.
+KNOWN_BAD_REFERENCES = {}
 
 
 def score(capture: Image.Image, reference: Image.Image, tolerance: int) -> tuple[float, float]:

@@ -7,7 +7,9 @@ import 'unavailable_badge.dart';
 
 /// Cartão de canal para grades de 2 colunas (Home, Explore, detalhes).
 ///
-/// Capa 16:9 com scrims, badge LIVE sobreposto, nome e categoria.
+/// Capa 16:9 com scrims, badge LIVE sobreposto, nome e categoria. O botão
+/// de favorito ([onToggleFavorite]) é opcional — o protótipo só o pede na
+/// grade de categoria (`aid_play_category_details`).
 class ChannelCard extends StatelessWidget {
   const ChannelCard({
     super.key,
@@ -15,6 +17,8 @@ class ChannelCard extends StatelessWidget {
     this.onTap,
     this.width,
     this.rating,
+    this.isFavorite,
+    this.onToggleFavorite,
   });
 
   final CatalogChannel channel;
@@ -23,6 +27,12 @@ class ChannelCard extends StatelessWidget {
 
   /// Média formatada (ex.: `4.8`); omitida quando o canal não tem notas.
   final String? rating;
+
+  /// Estado do coração; exibido apenas com [onToggleFavorite].
+  final bool? isFavorite;
+
+  /// Coração no canto inferior direito da capa, como no protótipo.
+  final VoidCallback? onToggleFavorite;
 
   @override
   Widget build(BuildContext context) {
@@ -87,6 +97,15 @@ class ChannelCard extends StatelessWidget {
                         ? const LiveBadge()
                         : const UnavailableBadge(),
                   ),
+                  if (onToggleFavorite != null)
+                    Positioned(
+                      bottom: 8,
+                      right: 8,
+                      child: _FavoriteButton(
+                        isFavorite: isFavorite ?? false,
+                        onPressed: onToggleFavorite!,
+                      ),
+                    ),
                 ],
               ),
               Padding(
@@ -139,6 +158,37 @@ class ChannelCard extends StatelessWidget {
                 ),
               ),
             ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Coração circular sobre a capa (`bg-surface/80` + blur no protótipo).
+class _FavoriteButton extends StatelessWidget {
+  const _FavoriteButton({required this.isFavorite, required this.onPressed});
+
+  final bool isFavorite;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+
+    return Material(
+      color: colors.surface.withValues(alpha: 0.80),
+      shape: const CircleBorder(),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onPressed,
+        child: SizedBox(
+          width: 30,
+          height: 30,
+          child: Icon(
+            isFavorite ? Icons.favorite_rounded : Icons.favorite_border_rounded,
+            size: 16,
+            color: isFavorite ? colors.primary : colors.onSurface,
           ),
         ),
       ),

@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:aid_play/l10n/app_localizations.dart';
 import 'package:aid_play/shared/widgets/app_logo.dart';
+import 'package:aid_play/shared/widgets/pulsing_dot.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,6 +10,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../../shared/utils/country_flag.dart';
 import '../../../shared/widgets/channel_card.dart';
 import '../../../shared/widgets/state_widgets.dart';
+import '../../favorites/data/favorites_providers.dart';
+import '../../favorites/domain/favorite_channel.dart';
 import '../../ratings/data/rating_providers.dart';
 import '../application/catalog_providers.dart';
 import '../application/discovery_providers.dart';
@@ -33,10 +38,43 @@ class _ChannelListScreenState extends ConsumerState<ChannelListScreen> {
   int _limit = 20;
   int _sort = 0; // 0 populares, 1 A-Z, 2 mais bem avaliados
 
+  /// Coração do card (spec `aid_play_category_details`): favorita direto
+  /// da grade, com o mesmo repositório da tela de detalhes.
+  Future<void> _toggleFavorite(CatalogChannel channel) async {
+    final l10n = AppLocalizations.of(context)!;
+    final repository = await ref.read(favoriteRepositoryProvider.future);
+    final isFavorite =
+        ref
+            .read(favoritesStreamProvider)
+            .value
+            ?.any((item) => item.id == channel.id) ??
+        false;
+    if (isFavorite) {
+      await repository.remove(channel.id);
+    } else {
+      await repository.add(
+        FavoriteChannel(
+          id: channel.id,
+          name: channel.name,
+          logo: channel.logo,
+          createdAt: DateTime.now().toUtc(),
+        ),
+      );
+    }
+    if (mounted) {
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+        SnackBar(
+          content: Text(isFavorite ? l10n.favoriteRemoved : l10n.favoriteAdded),
+        ),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
     final query = CatalogQuery(
       category: widget.category,
       country: widget.country,
@@ -48,6 +86,7 @@ class _ChannelListScreenState extends ConsumerState<ChannelListScreen> {
     final popular = ref.watch(popularChannelIdsProvider).value;
     final topRated = ref.watch(topRatedChannelIdsProvider).value;
     final summaries = ref.watch(allRatingSummariesProvider);
+    final favorites = ref.watch(favoritesStreamProvider);
     final title =
         widget.category ?? widget.country?.toUpperCase() ?? l10n.liveChannels;
 
@@ -121,18 +160,38 @@ class _ChannelListScreenState extends ConsumerState<ChannelListScreen> {
                               letterSpacing: 1,
                             ),
                           ),
+                          const Spacer(),
+                          // Pill de contagem do protótipo (secondary/15 + ponto).
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 5,
+                            ),
+                            decoration: BoxDecoration(
+                              color: colors.secondary.withValues(alpha: 0.15),
+                              borderRadius: BorderRadius.circular(999),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                PulsingDot(size: 6, color: colors.secondary),
+                                const SizedBox(width: 6),
+                                Text(
+                                  '${result.total} ${l10n.channelsFound}',
+                                  style: textTheme.labelSmall?.copyWith(
+                                    color: colors.secondary,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
                         ],
                       ),
                       const SizedBox(height: 10),
                       Text(
                         title,
                         style: Theme.of(context).textTheme.headlineMedium,
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        '${result.total} ${l10n.channelsFound}',
-                        style: Theme.of(context).textTheme.bodyMedium
-                            ?.copyWith(color: colors.onSurfaceVariant),
                       ),
                     ],
                   ),
@@ -233,6 +292,11 @@ class _ChannelListScreenState extends ConsumerState<ChannelListScreen> {
                     return ChannelCard(
                       channel: channel,
                       rating: summaries.value?[channel.id]?.formattedAverage,
+                      isFavorite: favorites.value?.any(
+                        (item) => item.id == channel.id,
+                      ),
+                      onToggleFavorite: () =>
+                          unawaited(_toggleFavorite(channel)),
                       onTap: () => context.push('/channel/${channel.id}'),
                     );
                   }, childCount: items.length),

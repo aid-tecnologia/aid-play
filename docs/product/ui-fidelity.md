@@ -26,7 +26,7 @@ Todas as telas do AID Play devem ser conferidas contra o protótipo corresponden
 | `aid_play_onboarding` | `OnboardingScreen` | 2 | ✅ fiel | 3 páginas com colagem própria, dots clicáveis, CTA "Começar", botão gradiente, link Sign In |
 | `aid_play_home` | `HomeScreen` | 2 | ✅ fiel | Header, destaques, chips de categoria/país, populares, top rated, "Assistidos recentemente" (F4) e notas (F5) |
 | `aid_play_explore` | `ExploreScreen` | 2 | ✅ fiel | Mic, labels, filtros, ordenação, notas nos cards. Cards usam logos (catálogo não tem thumbnails) |
-| `aid_play_category_details` | `ChannelListScreen` | 2 | ✅/⚠️ | Hero com gradiente e contagem, chips de país/categoria, ordenação paginada e grade 2 colunas. Falta segmento de qualidade (sem dado no catálogo) |
+| `aid_play_category_details` | `ChannelListScreen` | 2 | ✅/⚠️ | Hero com pill de contagem, chips de país/categoria, ordenação paginada, grade 2 colunas e coração de favorito no card. Falta segmento de qualidade (sem dado no catálogo) |
 | `aid_play_channel_details` | `ChannelDetailsScreen` | 2 | ✅/⚠️ | Hero centralizado (share flutuante, logo transbordante, favorito junto de Watch Live), avaliações reais com histograma 5★, composer inline com estrelas, streams e similares w-40. Falta descrição (inexistente no catálogo) |
 | `aid_play_sign_in` | `SignInScreen` | 5 | ✅/⚠️ | Login real validado no aparelho, nó de streaming, cloud sync, TV Code e convidado; OAuth Google/Apple permanece placeholder |
 | `aid_play_sign_up_register` | `SignUpScreen` | 5 | ✅ | Cadastro real com perfil criado por trigger, checklist de senha, alertas e links legais |
