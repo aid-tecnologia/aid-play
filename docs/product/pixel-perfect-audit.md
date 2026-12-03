@@ -77,26 +77,26 @@ Legenda: **P** = parcial (seções/elementos faltando) · **E** = estruturalment
 
 | # | Spec | Tela | Veredito | Principal divergência |
 |---|---|---|---|---|
-| 1 | `aid_play_splash_screen` | `SplashScreen` | E | Logo SVG com ondas → ícone; 4 glows/grid ausentes; 4 estados de status → texto fixo; loader indeterminado |
-| 2 | `aid_play_onboarding` | `OnboardingScreen` | **P** | 3 colagens externas ausentes; slides 2–3 com conteúdo diferente; sem mocks/flags/estrelas |
-| 3 | `aid_play_home` | `HomeScreen` | E | 11 thumbnails → logos; sem pills HD/4K; "Assistidos recentemente" sem capa/LIVE/progresso/nota |
-| 4 | `aid_play_explore` | `ExploreScreen` | E | 6 thumbnails → logos; busca/sort/empty state com estilos e comportamentos diferentes; sem HD/4K |
-| 5 | `aid_play_category_details` | `ChannelListScreen` | **P** | Grid 2 colunas → lista 1 coluna; sem imagem/descrição no hero, segmento 4K/HD, badges, audiência, coração, "Watch" e card de jogos; `screen.png` da pasta está trocado (mostra onboarding) |
-| 6 | `aid_play_channel_details` | `ChannelDetailsScreen` | **P** | Hero sem foto, sem `verified`/descrição, título ~36 px vs 24 px; histograma 5★ e composer inline ausentes; similares 280 px vs 160 px |
+| 1 | `aid_play_splash_screen` | `SplashScreen` | E | Logo do projeto; 4 glows, 4 estados e loader determinístico implementados (`5f02087`); ondas/grid do protótipo ainda ausentes |
+| 2 | `aid_play_onboarding` | `OnboardingScreen` | E | Slides 2–3 alinhados a Performance/Comunidade e 5 estrelas (`64d50f5`); colagens externas continuam ausentes |
+| 3 | `aid_play_home` | `HomeScreen` | E | Assistidos recentemente agora com capa, LIVE e nota (`adc0587`); cards usam logo em vez de thumbnail e não há pills HD/4K (sem dado no catálogo) |
+| 4 | `aid_play_explore` | `ExploreScreen` | E | Grid, busca, sort e empty state funcionais; cards usam logo e não há pills HD/4K |
+| 5 | `aid_play_category_details` | `ChannelListScreen` | **P** | Grade de 2 colunas com capas implementada (`25b0710`); faltam imagem/descrição no hero, segmento 4K/HD, audiência, coração e card de jogos |
+| 6 | `aid_play_channel_details` | `ChannelDetailsScreen` | **P** | Histograma 5★ adicionado (`5086555`); hero sem foto/`verified`/descrição, composer inline ausente e similares mais largos |
 | 7 | `aid_play_live_player` | `PlayerScreen` | E | Estrutura/overlays preservados; sem poster/rounded, ponto pulsante, ícone HD, estrelas inline e programa/EPG; blur σ8 vs 12; thumbs → logos |
 | 8 | `aid_play_rate_review_modal` | `RateReviewModal` | E | Blocos preservados; faltam backdrop blur, `verified`/FHD, texto e contador pré-preenchidos, checks iniciais nas tags, footer e glow; título traduzido |
-| 9 | `aid_play_sign_in` | `SignInScreen` | **P** | Botão TV Code/QR ausente; logo; pills; labels flutuantes; SVGs Google/Apple; estado "Connected" |
-| 10 | `aid_play_sign_up_register` | `SignUpScreen` | **P** | Sem chip 1080p, checklist de senha, card de notificações, links Termos/Privacidade e badge de criptografia |
-| 11 | `aid_play_forgot_password` | `ForgotPasswordScreen` | **P** | "Connect via Android TV" e "Contact Support" ausentes; copy e estados divergentes |
-| 12 | `aid_play_email_verification` | `EmailVerificationScreen` | E | Contador regressivo do reenvio ausente; OTP sem glow; textos fixos do spec substituídos |
+| 9 | `aid_play_sign_in` | `SignInScreen` | E | TV Code, cloud sync, convidado e nó de streaming adicionados (`3a1e9aa`); faltam pills/estado "Connected" e SVGs Google/Apple |
+| 10 | `aid_play_sign_up_register` | `SignUpScreen` | E | Chip 1080p, checklist de senha, alertas, links legais e badge de criptografia adicionados (`2758736`); campo Public ID segue sem backend |
+| 11 | `aid_play_forgot_password` | `ForgotPasswordScreen` | E | Formas alternativas (magic link/SMS/Android TV), dica de spam e suporte adicionados (`887d60e`) |
+| 12 | `aid_play_email_verification` | `EmailVerificationScreen` | E | Contador de 30 s no reenvio (`1d1f833`); OTP sem glow e textos ainda traduzidos |
 | 13 | `aid_play_history` | `HistoryScreen` | ✅/⚠️ | Sheet de opções (favorito/EPG/remover) e CTA "Explore Live TV" adicionados (`d4f9fdd`); cards seguem com logo em vez de thumbnail (decisão aceita) |
-| 14 | `aid_play_profile` | `ProfileScreen` | **P** | Badge verificado, foto, share, "Sync Active"; card de review; Audio/Subtitles, Assinatura, Notificações e Legal ausentes |
+| 14 | `aid_play_profile` | `ProfileScreen` | E | Verificado, foto, share, "Sync Active" e seções de áudio/assinatura/notificações/legal adicionados (`c5025da`); card de review segue simplificado |
 | 15 | `aid_play_settings` | `SettingsScreen` | ✅/⚠️ | Todas as seções do spec presentes (`bdbfd27`, `d4f9fdd`): perfil/VIP, buffer, User-Agent, áudio/legendas, ambiente do player, densidade EPG e legal. Diferenças residem em dimensões/widgets M3 |
-| 16 | `aid_play_ratings_reviews` | `RatingsReviewsScreen` | E | Números dinâmicos no lugar dos fixos; faltam pills de qualidade, 5 chips de sort, "Verified Viewer"/"24 Helpful" |
+| 16 | `aid_play_ratings_reviews` | `RatingsReviewsScreen` | E | Sort por menor nota adicionado (`f253166`); faltam pills de qualidade, "Most Helpful" real e "Verified Viewer"/"24 Helpful" |
 | 17 | `aid_play_create_list` | `CreateListSheet` | E | Sheet completo e funcional; dimensões, blur do scrim e widgets M3 diferentes |
-| 18 | `specs/aid_play/DESIGN.md` | sistema visual | **P** | Tokens primários corretos; Inter não embarcada, escala tipográfica e superfícies divergentes; sem glassmorphism/mini-player/grid responsivo generalizado |
+| 18 | `specs/aid_play/DESIGN.md` | sistema visual | **P** | Inter, escala tipográfica, superfícies e chips pill implementados; faltam glassmorphism, mini-player e grid responsivo generalizado |
 
-**Contagem final (18 entradas):** **0 pixel-perfect · 8 estruturalmente fiéis · 10 parciais.**
+**Contagem final (18 entradas):** **0 pixel-perfect · 13 estruturalmente fiéis · 3 parciais · 2 fiéis com ressalvas.**
 
 ## Atualização de 30/11/2026 — logo do projeto
 
@@ -109,10 +109,31 @@ A marca substituiu ícones genéricos em 13 telas: splash, home, Sign In, Sign U
 
 Isso resolve o item "logo ausente" levantado na auditoria, mas **não altera os vereditos**: o app usa PNG (o Flutter não renderiza SVG nativamente) e permanecem os bloqueadores de tipografia, superfícies e thumbnails.
 
+## Atualização de 02/12/2026 — seções e componentes
+
+Rodada de fechamento das divergências estruturais (todos os commits com `flutter analyze` limpo e 94 testes passando):
+
+| Commit | Mudança |
+|---|---|
+| `8431e68` | Inter embarcada, `textTheme` do DESIGN.md e `surfaceContainer*` canônicos |
+| `5f02087` | Splash com auras, estados progressivos, loader determinístico e cards radius 12 |
+| `64d50f5` | Slides 2–3 do onboarding alinhados às specs |
+| `9b3a50a` / `f03fc04` | Nav inferior translúcida; `BackdropFilter` removido por borrar a tela em API 28 |
+| `bdbfd27` / `d4f9fdd` | Configurações completas (perfil/VIP, buffer, User-Agent, áudio/legendas, EPG, legal) e opções do histórico |
+| `25b0710` | Lista de categoria em grade 2 colunas com capas |
+| `2758736` | Cadastro com checklist de senha, chips, alertas e links legais |
+| `3a1e9aa` | Login com nó de streaming, cloud sync, TV Code e convidado |
+| `5086555` | Histograma de notas no card de avaliações do canal |
+| `f253166` | Ordenação por menor nota nas avaliações |
+| `adc0587` | Assistidos recentemente com capa, LIVE e nota |
+| `c5025da` | Perfil com verificado, sync ativo, share e seções do spec |
+| `887d60e` / `1d1f833` | Recuperação de senha (formas alternativas/suporte) e contador de reenvio |
+| `a26945f` | Tema global de chips em formato pill |
+
 ## O que está de fato validado
 
 - Paleta primária canônica e `Brightness.dark` com teste de regressão (`app/test/core/theme/app_theme_test.dart`).
-- Hierarquia, fluxos e estados: busca, filtros, ordenação, auth, player, favoritos, histórico, avaliações, listas — 83 testes Dart passando e `flutter analyze` limpo no commit auditado.
+- Hierarquia, fluxos e estados: busca, filtros, ordenação, auth, player, favoritos, histórico, avaliações, listas — 94 testes Dart passando e `flutter analyze` limpo no commit auditado.
 - Correções de fidelidade estrutural de 30/11/2026 (commits `f58b6b7`..`6c3a733`) fecharam as seções e elementos ausentes identificados na auditoria anterior.
 - Nada disso equivale a pixel-paridade: testes funcionais não comparam geometria, cor resolvida ou imagem.
 
@@ -131,8 +152,8 @@ Isso resolve o item "logo ausente" levantado na auditoria, mas **não altera os 
 - ✅ **1. Inter + escala tipográfica** — fonte variável embarcada em `app/assets/fonts/`, `textTheme` explícito com os 15 estilos do `DESIGN.md` (commit `8431e68`).
 - ✅ **2. Tokens de superfície** — `surfaceContainer*` fixados com `AppColors` e cobertos por testes de regressão (commit `8431e68`).
 - ✅ **3. Assets/thumbnails — decisão: manter como está.** O catálogo expõe apenas `logo` (`catalog_models.dart:32`, `parse.py:180`) e `ChannelCard` usa esse logo sobre fundo escuro. Não haverá campo `thumbnail` nem URLs das specs; a diferença em relação às fotos dos protótipos passa a ser **limitação Aceita**, não pendência.
-- ⏳ **4. Componentes base** — AppBar translúcida com blur e chips/pills ainda pendentes. Já feitos: radius 12 nos cards (`5f02087`), splash com auras/estados progressivos/loader determinístico (`5f02087`), slides 2–3 do onboarding alinhados às specs (`64d50f5`), nav inferior translúcida com blur (`9b3a50a`), configurações completas (`bdbfd27`, `d4f9fdd`) e opções do histórico (`d4f9fdd`).
-- ⏳ **5–7. Capturas, golden tests e reclassificação** — capturas começaram no dispositivo; falta o conjunto completo das 18 telas.
+- ⏳ **4. Componentes base** — quase concluído. Já feitos: radius 12 nos cards (`5f02087`), splash com auras/estados/loader (`5f02087`), slides 2–3 do onboarding (`64d50f5`), nav inferior translúcida **sem blur** (`9b3a50a`, `f03fc04` — o `BackdropFilter` borrava a tela inteira em API 28), tema global de chips pill (`a26945f`), configurações completas (`bdbfd27`, `d4f9fdd`) e telas de auth (`3a1e9aa`, `2758736`, `887d60e`, `1d1f833`). Resta decidir sobre AppBar translúcida: sem blur e sobre fundo da mesma cor o ganho é imperceptível.
+- ⏳ **5–7. Capturas, golden tests e reclassificação** — o dispositivo desconectou antes da captura completa; nenhuma imagem foi anexada ainda.
 
 Validação após os itens 1–2: `flutter analyze` limpo e **94 testes Dart passando**.
 

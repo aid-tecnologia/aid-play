@@ -26,18 +26,18 @@ Todas as telas do AID Play devem ser conferidas contra o protótipo corresponden
 | `aid_play_onboarding` | `OnboardingScreen` | 2 | ✅ fiel | 3 páginas com colagem própria, dots clicáveis, CTA "Começar", botão gradiente, link Sign In |
 | `aid_play_home` | `HomeScreen` | 2 | ✅ fiel | Header, destaques, chips de categoria/país, populares, top rated, "Assistidos recentemente" (F4) e notas (F5) |
 | `aid_play_explore` | `ExploreScreen` | 2 | ✅ fiel | Mic, labels, filtros, ordenação, notas nos cards. Cards usam logos (catálogo não tem thumbnails) |
-| `aid_play_category_details` | `ChannelListScreen` | 2 | ✅/⚠️ | Hero com gradiente e contagem, chips de país/categoria, ordenação paginada. Falta segmento de qualidade (sem dado no catálogo) |
-| `aid_play_channel_details` | `ChannelDetailsScreen` | 2 | ✅/⚠️ | Hero em gradiente, compartilhar, favorito, avaliações reais, streams e similares com nota. Falta descrição (inexistente no catálogo) |
-| `aid_play_sign_in` | `SignInScreen` | 5 | ✅/⚠️ | Login real validado no aparelho; OAuth Google/Apple permanece placeholder |
-| `aid_play_sign_up_register` | `SignUpScreen` | 5 | ✅ | Cadastro real com perfil criado por trigger |
-| `aid_play_forgot_password` | `ForgotPasswordScreen` | 5 | ✅ | Fluxo de recuperação com Supabase Auth |
-| `aid_play_email_verification` | `EmailVerificationScreen` | 5 | ✅/⚠️ | OTP de 6 dígitos validado, reenvio e ações secundárias corrigidas. OAuth permanece placeholder |
+| `aid_play_category_details` | `ChannelListScreen` | 2 | ✅/⚠️ | Hero com gradiente e contagem, chips de país/categoria, ordenação paginada e grade 2 colunas. Falta segmento de qualidade (sem dado no catálogo) |
+| `aid_play_channel_details` | `ChannelDetailsScreen` | 2 | ✅/⚠️ | Hero em gradiente, compartilhar, favorito, avaliações reais com histograma 5★, streams e similares com nota. Falta descrição (inexistente no catálogo) |
+| `aid_play_sign_in` | `SignInScreen` | 5 | ✅/⚠️ | Login real validado no aparelho, nó de streaming, cloud sync, TV Code e convidado; OAuth Google/Apple permanece placeholder |
+| `aid_play_sign_up_register` | `SignUpScreen` | 5 | ✅ | Cadastro real com perfil criado por trigger, checklist de senha, alertas e links legais |
+| `aid_play_forgot_password` | `ForgotPasswordScreen` | 5 | ✅ | Fluxo de recuperação com Supabase Auth, formas alternativas e suporte |
+| `aid_play_email_verification` | `EmailVerificationScreen` | 5 | ✅/⚠️ | OTP de 6 dígitos validado, reenvio com contador e ações secundárias corrigidas. OAuth permanece placeholder |
 | `aid_play_live_player` | `PlayerScreen` | 3 | ✅/⚠️ | Glassmorphism nos pills/scrims, título do canal, LIVE, fonte/qualidade, fullscreen e "Próximos" em cards. Falta EPG real |
 | `aid_play_rate_review_modal` | `RateReviewModal` | 5 | ✅ fiel | 1–5 estrelas, sentimento, tags de qualidade, diagnósticos e comentário com escrita real |
-| `aid_play_ratings_reviews` | `RatingsReviewsScreen` | 5 | ✅ fiel | Identidade do canal, média, distribuição, "% recomendam", "Útil" e feed com leitura pública |
-| `aid_play_history` | `HistoryScreen` | 4 | ✅/⚠️ | Continuar assistindo, grupos por data, filtros, limpar, card de sincronização. Faltam sheet de opções e CTA "Explore Live TV" |
-| `aid_play_profile` | `ProfileScreen` | 4/5 | ✅/⚠️ | Avatar, contadores reais de notas/comentários e próprio review. Faltam seções Audio/Legendas, Assinatura e Legal |
-| `aid_play_settings` | `SettingsScreen` | 4 | ⚠️ parcial | Preferências locais persistentes e reconciliação manual; faltam seções do spec (perfil, buffer, User-Agent, áudio/legendas, tema do player, legal) |
+| `aid_play_ratings_reviews` | `RatingsReviewsScreen` | 5 | ✅ fiel | Identidade do canal, média, distribuição, "% recomendam", "Útil", sort (incluindo menor nota) e feed com leitura pública |
+| `aid_play_history` | `HistoryScreen` | 4 | ✅/⚠️ | Continuar assistindo, grupos por data, filtros, limpar, sheet de opções (favorito/EPG/remover) e CTA "Explore Live TV" |
+| `aid_play_profile` | `ProfileScreen` | 4/5 | ✅/⚠️ | Avatar com câmera, verificado, "Sync Active", share, contadores reais e seções Audio/Legendas, Assinatura, Notificações e Legal |
+| `aid_play_settings` | `SettingsScreen` | 4 | ✅ | Preferências locais persistentes, reconciliação manual e todas as seções do spec (perfil/VIP, buffer, User-Agent, áudio/legendas, EPG, legal) |
 
 ### Spec adicional criada na Fase 6
 
