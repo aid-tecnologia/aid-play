@@ -24,10 +24,8 @@ Future<T?> showBlurredBottomSheet<T>(
       barrierColor: Colors.transparent,
       transitionDuration: const Duration(milliseconds: 260),
       reverseTransitionDuration: const Duration(milliseconds: 200),
-      pageBuilder: (context, animation, _) => _BlurredScrimPage(
-        animation: animation,
-        child: builder(context),
-      ),
+      pageBuilder: (context, animation, _) =>
+          _BlurredScrimPage(animation: animation, child: builder(context)),
     ),
   );
 }
@@ -57,9 +55,7 @@ class _BlurredScrimPage extends StatelessWidget {
               child: BackdropFilter(
                 filter: ui.ImageFilter.blur(sigmaX: 12, sigmaY: 12),
                 child: ColoredBox(
-                  color: colors.surfaceContainerLowest.withValues(
-                    alpha: 0.70,
-                  ),
+                  color: colors.surfaceContainerLowest.withValues(alpha: 0.70),
                 ),
               ),
             ),

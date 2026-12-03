@@ -30,8 +30,9 @@ class VideoPlayerAdapter implements VideoPlayerPort {
     _emit(const PlayerState(PlaybackStatus.loading));
     final previous = _controller;
     previous?.removeListener(_onControllerChanged);
-    final controller =
-        (factory ?? VideoPlayerController.networkUrl)(Uri.parse(url));
+    final controller = (factory ?? VideoPlayerController.networkUrl)(
+      Uri.parse(url),
+    );
     _controller = controller;
     controller.addListener(_onControllerChanged);
     try {

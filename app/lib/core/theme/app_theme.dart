@@ -105,9 +105,7 @@ class AppTheme {
         backgroundColor: AppColors.surfaceHigh,
         selectedColor: AppColors.primaryContainer,
         disabledColor: AppColors.surfaceLow,
-        labelStyle: textTheme.labelLarge?.copyWith(
-          color: AppColors.onSurface,
-        ),
+        labelStyle: textTheme.labelLarge?.copyWith(color: AppColors.onSurface),
         secondaryLabelStyle: textTheme.labelLarge?.copyWith(
           color: AppColors.onPrimaryContainer,
         ),

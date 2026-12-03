@@ -87,16 +87,18 @@ class SupabaseRatingRepository implements RatingRepository {
     for (final row in rows) {
       final channelId = row['channel_id'] as String;
       final score = row['score'] as int;
-      grouped.putIfAbsent(channelId, () => <Rating>[]).add(
-        Rating(
-          id: '',
-          userId: '',
-          channelId: channelId,
-          score: score,
-          createdAt: DateTime.utc(1970),
-          updatedAt: DateTime.utc(1970),
-        ),
-      );
+      grouped
+          .putIfAbsent(channelId, () => <Rating>[])
+          .add(
+            Rating(
+              id: '',
+              userId: '',
+              channelId: channelId,
+              score: score,
+              createdAt: DateTime.utc(1970),
+              updatedAt: DateTime.utc(1970),
+            ),
+          );
     }
     return {
       for (final entry in grouped.entries)

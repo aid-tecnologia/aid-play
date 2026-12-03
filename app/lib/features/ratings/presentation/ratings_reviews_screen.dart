@@ -47,11 +47,10 @@ class _RatingsReviewsScreenState extends ConsumerState<RatingsReviewsScreen> {
       initialScore: initialScore,
       channelName: widget.channelName,
       channelLogo: widget.channelLogo,
-      channelMeta:
-          ref
-              .read(channelDetailsProvider(widget.channelId))
-              .value
-              ?.metaLine,
+      channelMeta: ref
+          .read(channelDetailsProvider(widget.channelId))
+          .value
+          ?.metaLine,
       onSaved: () {
         ref.invalidate(ratingsStreamProvider(widget.channelId));
         ref.invalidate(commentsStreamProvider(widget.channelId));
@@ -142,9 +141,7 @@ class _RatingsReviewsScreenState extends ConsumerState<RatingsReviewsScreen> {
                               const SizedBox(width: 10),
                               Text(
                                 '${((summary.percentage(4) + summary.percentage(5)) * 100).round()}% ${l10n.recommend}',
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .titleMedium
+                                style: Theme.of(context).textTheme.titleMedium
                                     ?.copyWith(fontWeight: FontWeight.w600),
                               ),
                             ],
@@ -171,9 +168,7 @@ class _RatingsReviewsScreenState extends ConsumerState<RatingsReviewsScreen> {
                         children: [
                           _AspectPill(
                             icon: Icons.hd_outlined,
-                            iconColor: Theme.of(
-                              context,
-                            ).colorScheme.secondary,
+                            iconColor: Theme.of(context).colorScheme.secondary,
                             label: l10n.aspectStreamQuality,
                           ),
                           _AspectPill(

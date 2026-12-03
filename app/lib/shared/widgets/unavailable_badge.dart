@@ -29,7 +29,11 @@ class UnavailableBadge extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.wifi_off_rounded, size: 12, color: colors.onSurfaceVariant),
+            Icon(
+              Icons.wifi_off_rounded,
+              size: 12,
+              color: colors.onSurfaceVariant,
+            ),
             const SizedBox(width: 4),
             Text(AppLocalizations.of(context)!.noStreamBadge),
           ],

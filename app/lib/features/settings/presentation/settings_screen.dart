@@ -157,10 +157,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final user = ref.watch(authStateProvider).value;
 
     return Scaffold(
-      appBar: AppBar(
-        leading: const AppBarLogo(),
-        title: Text(l10n.settings),
-      ),
+      appBar: AppBar(leading: const AppBarLogo(), title: Text(l10n.settings)),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 32),
         children: [
@@ -177,10 +174,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   CircleAvatar(
                     radius: 26,
                     backgroundColor: colors.surfaceContainerHighest,
-                    child: Icon(
-                      Icons.person_rounded,
-                      color: colors.primary,
-                    ),
+                    child: Icon(Icons.person_rounded, color: colors.primary),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -421,9 +415,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   leading: Icon(Icons.gavel_rounded, color: colors.primary),
                   title: Text(label),
                   trailing: const Icon(Icons.chevron_right_rounded),
-                  onTap: () => ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text(l10n.comingSoon)),
-                  ),
+                  onTap: () => ScaffoldMessenger.of(context)
+                      .showSnackBar(SnackBar(content: Text(l10n.comingSoon))),
                 ),
             ],
           ),

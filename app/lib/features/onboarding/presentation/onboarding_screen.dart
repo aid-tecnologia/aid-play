@@ -249,47 +249,47 @@ class _HeroCollage extends StatelessWidget {
     // Cada slide do protótipo tem a própria composição visual.
     final cards = switch (index) {
       0 => [
-          (
-            Icons.sports_soccer_rounded,
-            l10n.sample1,
-            l10n.live,
-            colors.secondary
-          ),
-          (
-            Icons.movie_rounded,
-            l10n.sample2,
-            '4K UHD',
-            colors.surfaceContainerHighest
-          ),
-        ],
+        (
+          Icons.sports_soccer_rounded,
+          l10n.sample1,
+          l10n.live,
+          colors.secondary,
+        ),
+        (
+          Icons.movie_rounded,
+          l10n.sample2,
+          '4K UHD',
+          colors.surfaceContainerHighest,
+        ),
+      ],
       1 => [
-          (
-            Icons.bolt_rounded,
-            l10n.lowLatency,
-            l10n.chipZeroLag,
-            colors.secondary
-          ),
-          (
-            Icons.sync_rounded,
-            l10n.quickSwitch,
-            l10n.chipUltraHd,
-            colors.primaryContainer
-          ),
-        ],
+        (
+          Icons.bolt_rounded,
+          l10n.lowLatency,
+          l10n.chipZeroLag,
+          colors.secondary,
+        ),
+        (
+          Icons.sync_rounded,
+          l10n.quickSwitch,
+          l10n.chipUltraHd,
+          colors.primaryContainer,
+        ),
+      ],
       _ => [
-          (
-            Icons.star_rounded,
-            l10n.communityReviews,
-            '4.9 / 5.0',
-            colors.tertiaryContainer
-          ),
-          (
-            Icons.cloud_sync_rounded,
-            l10n.cloudSync,
-            l10n.verified,
-            colors.secondaryContainer
-          ),
-        ],
+        (
+          Icons.star_rounded,
+          l10n.communityReviews,
+          '4.9 / 5.0',
+          colors.tertiaryContainer,
+        ),
+        (
+          Icons.cloud_sync_rounded,
+          l10n.cloudSync,
+          l10n.verified,
+          colors.secondaryContainer,
+        ),
+      ],
     };
     final floater = switch (index) {
       0 => (Icons.public_rounded, l10n.sample3, colors.secondary),

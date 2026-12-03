@@ -52,10 +52,7 @@ class _ChannelListScreenState extends ConsumerState<ChannelListScreen> {
         widget.category ?? widget.country?.toUpperCase() ?? l10n.liveChannels;
 
     return Scaffold(
-      appBar: AppBar(
-        leading: const AppBarLogo(),
-        title: Text(title),
-      ),
+      appBar: AppBar(leading: const AppBarLogo(), title: Text(title)),
       body: page.when(
         loading: () => const LoadingState(),
         error: (error, _) => ErrorState(
@@ -83,9 +80,11 @@ class _ChannelListScreenState extends ConsumerState<ChannelListScreen> {
               for (final id in ranked) {
                 order.putIfAbsent(id, () => order.length);
               }
-              items.sort((a, b) => (order[a.id] ?? order.length).compareTo(
-                order[b.id] ?? order.length,
-              ));
+              items.sort(
+                (a, b) => (order[a.id] ?? order.length).compareTo(
+                  order[b.id] ?? order.length,
+                ),
+              );
             }
           }
 
@@ -132,9 +131,8 @@ class _ChannelListScreenState extends ConsumerState<ChannelListScreen> {
                       const SizedBox(height: 4),
                       Text(
                         '${result.total} ${l10n.channelsFound}',
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: colors.onSurfaceVariant,
-                        ),
+                        style: Theme.of(context).textTheme.bodyMedium
+                            ?.copyWith(color: colors.onSurfaceVariant),
                       ),
                     ],
                   ),
@@ -149,34 +147,38 @@ class _ChannelListScreenState extends ConsumerState<ChannelListScreen> {
                     child: Row(
                       children: [
                         ...facets.when(
-                          data: (data) => data.categories.keys.take(6).map(
-                            (category) => Padding(
-                              padding: const EdgeInsets.only(right: 8),
-                              child: FilterChip(
-                                label: Text(category),
-                                selected: widget.category == category,
-                                onSelected: (_) =>
-                                    context.go('/category/$category'),
+                          data: (data) => data.categories.keys
+                              .take(6)
+                              .map(
+                                (category) => Padding(
+                                  padding: const EdgeInsets.only(right: 8),
+                                  child: FilterChip(
+                                    label: Text(category),
+                                    selected: widget.category == category,
+                                    onSelected: (_) =>
+                                        context.go('/category/$category'),
+                                  ),
+                                ),
                               ),
-                            ),
-                          ),
                           loading: () => const <Widget>[],
                           error: (_, _) => const <Widget>[],
                         ),
                         ...facets.when(
-                          data: (data) => data.countries.keys.take(6).map(
-                            (country) => Padding(
-                              padding: const EdgeInsets.only(right: 8),
-                              child: FilterChip(
-                                label: Text(
-                                  '${countryFlag(country)} ${country.toUpperCase()}',
+                          data: (data) => data.countries.keys
+                              .take(6)
+                              .map(
+                                (country) => Padding(
+                                  padding: const EdgeInsets.only(right: 8),
+                                  child: FilterChip(
+                                    label: Text(
+                                      '${countryFlag(country)} ${country.toUpperCase()}',
+                                    ),
+                                    selected: widget.country == country,
+                                    onSelected: (_) =>
+                                        context.go('/country/$country'),
+                                  ),
                                 ),
-                                selected: widget.country == country,
-                                onSelected: (_) =>
-                                    context.go('/country/$country'),
                               ),
-                            ),
-                          ),
                           loading: () => const <Widget>[],
                           error: (_, _) => const <Widget>[],
                         ),

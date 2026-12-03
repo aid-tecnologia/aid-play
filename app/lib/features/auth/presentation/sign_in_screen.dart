@@ -266,9 +266,9 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
               ),
               const SizedBox(height: 16),
               OutlinedButton.icon(
-                onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text(l10n.comingSoon)),
-                ),
+                onPressed: () =>
+                    ScaffoldMessenger.of(context)
+                        .showSnackBar(SnackBar(content: Text(l10n.comingSoon))),
                 icon: const Icon(Icons.qr_code_scanner_rounded),
                 label: Text(l10n.tvCode),
               ),
@@ -287,10 +287,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            l10n.browseAsGuest,
-                            style: textTheme.titleSmall,
-                          ),
+                          Text(l10n.browseAsGuest, style: textTheme.titleSmall),
                           Text(
                             l10n.guestAccessBody,
                             style: textTheme.bodySmall?.copyWith(

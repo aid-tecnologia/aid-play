@@ -57,10 +57,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
         };
 
     return Scaffold(
-      appBar: AppBar(
-        leading: const AppBarLogo(),
-        title: Text(l10n.explore),
-      ),
+      appBar: AppBar(leading: const AppBarLogo(), title: Text(l10n.explore)),
       body: Column(
         children: [
           Padding(
@@ -212,8 +209,8 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                           final channel = items[index];
                           return ChannelCard(
                             channel: channel,
-                            rating: summaries.value?[channel.id]
-                                ?.formattedAverage,
+                            rating:
+                                summaries.value?[channel.id]?.formattedAverage,
                             onTap: () => context.push('/channel/${channel.id}'),
                           );
                         }, childCount: result.items.length),

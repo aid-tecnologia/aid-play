@@ -257,8 +257,7 @@ class _CommentsSectionState extends ConsumerState<CommentsSection> {
                       spacing: 2,
                       onChanged: _sending
                           ? null
-                          : (value) =>
-                                setState(() => _composerScore = value),
+                          : (value) => setState(() => _composerScore = value),
                     ),
                   ],
                 ),

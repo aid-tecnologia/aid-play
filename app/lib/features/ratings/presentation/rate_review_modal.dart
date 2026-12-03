@@ -405,7 +405,10 @@ class _RateReviewModalState extends ConsumerState<RateReviewModal> {
                       l10n.diagnosticsBody,
                       style: textTheme.bodySmall,
                     ),
-                    secondary: Icon(Icons.memory_rounded, color: colors.primary),
+                    secondary: Icon(
+                      Icons.memory_rounded,
+                      color: colors.primary,
+                    ),
                     contentPadding: const EdgeInsets.symmetric(horizontal: 12),
                   ),
                 ),
@@ -459,7 +462,11 @@ class _RateReviewModalState extends ConsumerState<RateReviewModal> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(Icons.shield_outlined, size: 14, color: colors.outline),
+                    Icon(
+                      Icons.shield_outlined,
+                      size: 14,
+                      color: colors.outline,
+                    ),
                     const SizedBox(width: 6),
                     Expanded(
                       child: Text.rich(

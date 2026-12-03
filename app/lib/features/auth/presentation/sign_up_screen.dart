@@ -33,9 +33,8 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
 
   bool get _hasMinLength => _passwordController.text.length >= 8;
 
-  bool get _hasNumberOrSymbol => RegExp(
-    r'[0-9]|[^A-Za-z0-9]',
-  ).hasMatch(_passwordController.text);
+  bool get _hasNumberOrSymbol =>
+      RegExp(r'[0-9]|[^A-Za-z0-9]').hasMatch(_passwordController.text);
 
   int get _passwordScore {
     final value = _passwordController.text;
@@ -44,8 +43,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
     if (value.length >= 8) score++;
     if (value.length >= 12) score++;
     if (_hasNumberOrSymbol) score++;
-    if (RegExp(r'[A-Z]').hasMatch(value) &&
-        RegExp(r'[a-z]').hasMatch(value)) {
+    if (RegExp(r'[A-Z]').hasMatch(value) && RegExp(r'[a-z]').hasMatch(value)) {
       score++;
     }
     return score.clamp(1, 4);
@@ -312,10 +310,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                 }),
               ),
               const SizedBox(height: 10),
-              _PasswordRule(
-                label: l10n.atLeast8Chars,
-                met: _hasMinLength,
-              ),
+              _PasswordRule(label: l10n.atLeast8Chars, met: _hasMinLength),
               _PasswordRule(
                 label: l10n.includesNumberOrSymbol,
                 met: _hasNumberOrSymbol,
@@ -367,10 +362,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                 ),
                 child: Row(
                   children: [
-                    Icon(
-                      Icons.sports_soccer_rounded,
-                      color: colors.secondary,
-                    ),
+                    Icon(Icons.sports_soccer_rounded, color: colors.secondary),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Column(

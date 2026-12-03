@@ -241,10 +241,7 @@ class SqliteCatalogSource implements CatalogLocalSource {
     batch.delete('stream_health');
     for (final entry in failures.entries) {
       if (!_permanentFailures.contains(entry.value)) continue;
-      batch.insert('stream_health', {
-        'url': entry.key,
-        'reason': entry.value,
-      });
+      batch.insert('stream_health', {'url': entry.key, 'reason': entry.value});
     }
     batch.execute(_recomputeActive);
     await batch.commit(noResult: true);

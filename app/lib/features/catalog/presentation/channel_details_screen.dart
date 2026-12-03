@@ -37,9 +37,10 @@ class _ChannelDetailsScreenState extends ConsumerState<ChannelDetailsScreen> {
     final l10n = AppLocalizations.of(context)!;
     final repository = await ref.read(favoriteRepositoryProvider.future);
     final isFavorite =
-        ref.read(favoritesStreamProvider).value?.any(
-          (item) => item.id == data.id,
-        ) ??
+        ref
+            .read(favoritesStreamProvider)
+            .value
+            ?.any((item) => item.id == data.id) ??
         false;
     if (isFavorite) {
       await repository.remove(data.id);
@@ -70,9 +71,10 @@ class _ChannelDetailsScreenState extends ConsumerState<ChannelDetailsScreen> {
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final isFavorite =
-        ref.watch(favoritesStreamProvider).value?.any(
-          (item) => item.id == data.id,
-        ) ??
+        ref
+            .watch(favoritesStreamProvider)
+            .value
+            ?.any((item) => item.id == data.id) ??
         false;
 
     return Column(
@@ -98,9 +100,7 @@ class _ChannelDetailsScreenState extends ConsumerState<ChannelDetailsScreen> {
             Positioned(
               top: 12,
               left: 12,
-              child: data.active
-                  ? const LiveBadge()
-                  : const UnavailableBadge(),
+              child: data.active ? const LiveBadge() : const UnavailableBadge(),
             ),
             Positioned(
               top: 12,
@@ -196,9 +196,7 @@ class _ChannelDetailsScreenState extends ConsumerState<ChannelDetailsScreen> {
                         ? Icons.play_arrow_rounded
                         : Icons.wifi_off_rounded,
                   ),
-                  label: Text(
-                    data.active ? l10n.watchLive : l10n.brokenStream,
-                  ),
+                  label: Text(data.active ? l10n.watchLive : l10n.brokenStream),
                 ),
               ),
             ),
@@ -396,17 +394,15 @@ class _ChannelDetailsScreenState extends ConsumerState<ChannelDetailsScreen> {
                                                       BorderRadius.circular(
                                                         999,
                                                       ),
-                                                  child:
-                                                      LinearProgressIndicator(
-                                                        value: summary
-                                                            .percentage(
-                                                              score,
-                                                            ),
-                                                        minHeight: 5,
-                                                        backgroundColor: colors
-                                                            .surfaceContainerHighest,
-                                                        color: colors.tertiary,
-                                                      ),
+                                                  child: LinearProgressIndicator(
+                                                    value: summary.percentage(
+                                                      score,
+                                                    ),
+                                                    minHeight: 5,
+                                                    backgroundColor: colors
+                                                        .surfaceContainerHighest,
+                                                    color: colors.tertiary,
+                                                  ),
                                                 ),
                                               ),
                                             ],
@@ -480,7 +476,8 @@ class _ChannelDetailsScreenState extends ConsumerState<ChannelDetailsScreen> {
                       separatorBuilder: (_, _) => const SizedBox(width: 12),
                       itemBuilder: (_, index) => ChannelCard(
                         channel: items[index],
-                        rating: allSummaries?[items[index].id]?.formattedAverage,
+                        rating:
+                            allSummaries?[items[index].id]?.formattedAverage,
                         // Spec: cartões w-40 (160px) no rail horizontal.
                         width: 160,
                         onTap: () =>

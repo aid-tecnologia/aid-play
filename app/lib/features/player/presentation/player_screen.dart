@@ -54,6 +54,11 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
 
   static const _fallbackTimeout = Duration(seconds: 8);
   static const _controlsTimeout = Duration(seconds: 4);
+
+  /// Rodadas completas de tentativa sobre todas as fontes antes de
+  /// desistir: falhas transitórias (rede oscilando) merecem nova volta.
+  static const _maxRounds = 3;
+  int _round = 0;
   static const _iconShadow = <Shadow>[
     Shadow(offset: Offset(0, 1), blurRadius: 4, color: Colors.black54),
   ];
@@ -73,6 +78,10 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
     switch (state.status) {
       case PlaybackStatus.ready:
         _bufferingTimer?.cancel();
+        // A fonte atual funciona: falhas anteriores podem ter sido
+        // transitórias — nova rodada tem orçamento cheio de novo.
+        _failedSources.clear();
+        _round = 0;
         _showControls();
         unawaited(
           AppTelemetry.logEvent('first_frame', {
@@ -111,21 +120,35 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
   void _useNextSource() {
     if (!mounted || _streams.isEmpty) return;
     _failedSources.add(_sourceIndex);
-    // Tenta todas as fontes do canal, including as que estão antes da atual.
-    // Quando todas falharam, mantém a mensagem de erro em vez de girar em loop.
+    // 1) Próxima fonte ainda não tentada nesta rodada (o wrap-around cobre
+    // as que vêm antes da atual).
     for (var offset = 1; offset < _streams.length; offset++) {
       final next = (_sourceIndex + offset) % _streams.length;
       if (_failedSources.contains(next)) continue;
-      unawaited(
-        AppTelemetry.logEvent('source_fallback', {
-          'channel_id': widget.channelId,
-          'from_source': _sourceIndex,
-          'to_source': next,
-        }),
-      );
-      unawaited(_prepare(next));
+      _fallbackTo(next);
       return;
     }
+    // 2) Todas falharam nesta rodada: se ainda houver orçamento, recomeça
+    // da Fonte 1 — falhas podem ser transitórias (rede oscilando), e o
+    // fallback antigo só avançava, sem nunca voltar (e2e-report.md).
+    if (_round + 1 < _maxRounds) {
+      _round++;
+      _failedSources.clear();
+      final next = (_sourceIndex + 1) % _streams.length;
+      _fallbackTo(next);
+    }
+  }
+
+  void _fallbackTo(int next) {
+    unawaited(
+      AppTelemetry.logEvent('source_fallback', {
+        'channel_id': widget.channelId,
+        'from_source': _sourceIndex,
+        'to_source': next,
+        'round': _round,
+      }),
+    );
+    unawaited(_prepare(next));
   }
 
   Future<void> _prepare(int index) async {
@@ -705,6 +728,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
                 selected: selected,
                 onSelected: (_) {
                   _failedSources.clear();
+                  _round = 0;
                   unawaited(_prepare(index));
                 },
               );

@@ -237,9 +237,8 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                     ),
                   ),
                   TextButton(
-                    onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text(l10n.comingSoon)),
-                    ),
+                    onPressed: () => ScaffoldMessenger.of(context)
+                        .showSnackBar(SnackBar(content: Text(l10n.comingSoon))),
                     child: Text(l10n.contactSupport),
                   ),
                 ],

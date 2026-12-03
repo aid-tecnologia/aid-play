@@ -31,9 +31,10 @@ class HomeScreen extends ConsumerWidget {
       AsyncData(:final value) => value,
       _ => const <String>[],
     };
-    final recent = (ref.watch(historyStreamProvider).value ?? const <HistoryEntry>[])
-        .take(8)
-        .toList();
+    final recent =
+        (ref.watch(historyStreamProvider).value ?? const <HistoryEntry>[])
+            .take(8)
+            .toList();
     final summaries = ref.watch(allRatingSummariesProvider);
 
     return Scaffold(
@@ -321,10 +322,7 @@ class _RecentCard extends ConsumerWidget {
                       child: Padding(
                         padding: const EdgeInsets.all(20),
                         child: entry.logo.isEmpty
-                            ? Icon(
-                                Icons.live_tv_rounded,
-                                color: colors.primary,
-                              )
+                            ? Icon(Icons.live_tv_rounded, color: colors.primary)
                             : Image.network(
                                 entry.logo,
                                 fit: BoxFit.contain,

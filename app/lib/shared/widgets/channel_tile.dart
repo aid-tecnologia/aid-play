@@ -31,9 +31,7 @@ class ChannelTile extends StatelessWidget {
     final trailingWidget =
         trailing ??
         (showLive
-            ? (channel.active
-                ? const LiveBadge()
-                : const UnavailableBadge())
+            ? (channel.active ? const LiveBadge() : const UnavailableBadge())
             : null);
     final subtitle = [
       '${countryFlag(channel.country)} ${channel.country.toUpperCase()}',

@@ -75,15 +75,15 @@ class ProfileScreen extends ConsumerWidget {
                             bottom: -2,
                             child: CircleAvatar(
                               radius: 13,
-                              backgroundColor: Theme.of(
-                                context,
-                              ).colorScheme.primaryContainer,
+                              backgroundColor: Theme.of(context)
+                                  .colorScheme
+                                  .primaryContainer,
                               child: Icon(
                                 Icons.photo_camera_rounded,
                                 size: 14,
-                                color: Theme.of(
-                                  context,
-                                ).colorScheme.onPrimaryContainer,
+                                color: Theme.of(context)
+                                    .colorScheme
+                                    .onPrimaryContainer,
                               ),
                             ),
                           ),
@@ -101,9 +101,9 @@ class ProfileScreen extends ConsumerWidget {
                                     user?.displayName ?? 'AID Viewer',
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
-                                    style: Theme.of(
-                                      context,
-                                    ).textTheme.headlineSmall,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .headlineSmall,
                                   ),
                                 ),
                                 if (user?.emailVerified ?? false) ...[
@@ -111,9 +111,9 @@ class ProfileScreen extends ConsumerWidget {
                                   Icon(
                                     Icons.verified_rounded,
                                     size: 18,
-                                    color: Theme.of(
-                                      context,
-                                    ).colorScheme.secondary,
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .secondary,
                                   ),
                                 ],
                               ],
@@ -125,9 +125,9 @@ class ProfileScreen extends ConsumerWidget {
                               overflow: TextOverflow.ellipsis,
                               style: Theme.of(context).textTheme.bodySmall
                                   ?.copyWith(
-                                    color: Theme.of(
-                                      context,
-                                    ).colorScheme.onSurfaceVariant,
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .onSurfaceVariant,
                                   ),
                             ),
                             const SizedBox(height: 4),
@@ -137,9 +137,9 @@ class ProfileScreen extends ConsumerWidget {
                                   width: 7,
                                   height: 7,
                                   decoration: BoxDecoration(
-                                    color: Theme.of(
-                                      context,
-                                    ).colorScheme.secondary,
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .secondary,
                                     shape: BoxShape.circle,
                                   ),
                                 ),
@@ -148,9 +148,9 @@ class ProfileScreen extends ConsumerWidget {
                                   l10n.syncActive,
                                   style: Theme.of(context).textTheme.labelSmall
                                       ?.copyWith(
-                                        color: Theme.of(
-                                          context,
-                                        ).colorScheme.secondary,
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .secondary,
                                       ),
                                 ),
                               ],
@@ -236,9 +236,7 @@ class ProfileScreen extends ConsumerWidget {
               subtitle: ownReview?.content ?? l10n.ratingSoon,
               onTap: ownReview == null
                   ? () => context.go('/settings')
-                  : () => context.go(
-                      '/channel/${ownReview.channelId}/reviews',
-                    ),
+                  : () => context.go('/channel/${ownReview.channelId}/reviews'),
             ),
           ),
           const SizedBox(height: 24),
