@@ -13,21 +13,22 @@ void main() {
     expect(source, contains("DELETE FROM meta WHERE key = 'manifest_version'"));
   });
 
-  test('canais sem fonte reproduzível são desativados e saem das listagens', () {
-    final source = File(
-      'lib/features/catalog/data/catalog_local_source.dart',
-    ).readAsStringSync();
-    expect(source, contains("lower(s.name) NOT LIKE '%geo-block%'"));
-    expect(source, contains("lower(s.name) NOT LIKE '%geoblock%'"));
-    expect(source, contains('lower(s.name) NOT LIKE \'%geo-block%\''));
-    // Canais sem transmissões continuam listados (com selo), não filtrados.
-    expect(source, contains("final buffer = StringBuffer();"));
-  });
+  test(
+    'canais sem fonte reproduzível são desativados e saem das listagens',
+    () {
+      final source = File('lib/features/catalog/data/catalog_local_source.dart')
+          .readAsStringSync();
+      expect(source, contains("lower(s.name) NOT LIKE '%geo-block%'"));
+      expect(source, contains("lower(s.name) NOT LIKE '%geoblock%'"));
+      expect(source, contains('lower(s.name) NOT LIKE \'%geo-block%\''));
+      // Canais sem transmissões continuam listados (com selo), não filtrados.
+      expect(source, contains("final buffer = StringBuffer();"));
+    },
+  );
 
   test('saúde das fontes vem do relatório remoto e controla o active', () {
-    final local = File(
-      'lib/features/catalog/data/catalog_local_source.dart',
-    ).readAsStringSync();
+    final local = File('lib/features/catalog/data/catalog_local_source.dart')
+        .readAsStringSync();
     expect(local, contains('CREATE TABLE stream_health'));
     expect(local, contains('batch.execute(_recomputeActive)'));
     expect(local, contains('if (oldVersion < 5)'));
@@ -36,9 +37,8 @@ void main() {
     expect(local, contains('if (oldVersion < 8)'));
     expect(local, contains("_permanentFailures.contains(entry.value)"));
 
-    final remote = File(
-      'lib/features/catalog/data/catalog_remote_source.dart',
-    ).readAsStringSync();
+    final remote = File('lib/features/catalog/data/catalog_remote_source.dart')
+        .readAsStringSync();
     expect(remote, contains('fetchInvalidStreams'));
     expect(remote, contains('invalid-streams.json'));
 
@@ -47,8 +47,14 @@ void main() {
     ).readAsStringSync();
     expect(repository, contains('local.updateStreamHealth'));
 
-    expect(File('../catalog/reports/invalid-streams.json').existsSync(), isTrue);
-    expect(File('../catalog/curation/blocked-streams.json').existsSync(), isTrue);
+    expect(
+      File('../catalog/reports/invalid-streams.json').existsSync(),
+      isTrue,
+    );
+    expect(
+      File('../catalog/curation/blocked-streams.json').existsSync(),
+      isTrue,
+    );
   });
 
   test('Android permite cleartext para as fontes HTTP do catálogo', () {
