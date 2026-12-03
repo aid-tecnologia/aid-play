@@ -6,6 +6,7 @@
 |---|---|---|
 | [`iptv-org/database`](https://github.com/iptv-org/database) | `channels.csv`, `feeds.csv`, `logos.csv`, `countries.csv`, `languages.csv`, `categories.csv`, `blocklist.csv` | Metadados canônicos |
 | [`iptv-org/iptv`](https://github.com/iptv-org/iptv) | `streams/*.m3u` | Streams ativos |
+| Curadoria local | `catalog/curation/*.json` | Remoção (`blocked-streams.json`) e adição (`custom-streams.json`, ADR-010) de streams |
 
 ## Regras de importação
 
@@ -14,6 +15,7 @@
 - Canais em `blocklist.csv` (DMCA/NSFW) e com `is_nsfw=TRUE` são descartados (ADR-008).
 - Canais encerrados são mantidos com `active=false` e `lastChecked=null`.
 - Streams são aceitos apenas com URL `http(s)` e canal conhecido; duplicatas são removidas.
+- Streams curados (`custom-streams.json`) seguem as mesmas restrições e são mesclados após os do upstream; canal `closed` permanece inativo (ADR-010).
 - `active=true` exige pelo menos um stream válido; `lastChecked` recebe o timestamp da geração.
 
 ## Artefatos gerados (`catalog/generated/`)

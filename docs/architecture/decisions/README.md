@@ -15,3 +15,4 @@ Formato: **Contexto → Decisão → Consequências → Alternativas considerada
 | [007](007-telemetria-e-popularidade.md) | Telemetria, popularidade e privacidade | Aceito |
 | [008](008-conformidade-e-publicacao.md) | Conformidade legal e publicação | Aceito |
 | [009](009-identidade-visual.md) | Identidade visual: tokens canônicos | Aceito |
+| [010](010-curadoria-de-streams-proprios.md) | Curadoria de streams próprios | Aceito |

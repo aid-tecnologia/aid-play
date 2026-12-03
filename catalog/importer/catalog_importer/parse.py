@@ -34,6 +34,7 @@ class Report:
     streams_valid: int = 0
     streams_rejected: int = 0
     aliases_found: int = 0
+    custom_streams: int = 0
     reasons: dict[str, int] = field(default_factory=dict)
 
     def reject(self, reason: str) -> None:
@@ -50,6 +51,7 @@ class Report:
             "streamsValid": self.streams_valid,
             "streamsRejected": self.streams_rejected,
             "aliasesFound": self.aliases_found,
+            "customStreams": self.custom_streams,
             "reasons": dict(sorted(self.reasons.items())),
         }
 
@@ -268,6 +270,77 @@ def load_blocked_streams(path: Path) -> dict[str, str]:
     if not isinstance(items, list):
         return {}
     return {str(url): "curated" for url in items if isinstance(url, str) and url}
+
+
+def load_custom_streams(path: Path, report: Report) -> list[dict]:
+    """Streams curados manualmente (`curation/custom-streams.json` — ADR-010).
+
+    Cada entrada é um objeto com `channelId` e `url` obrigatórios e
+    `name`/`feed`/`format` opcionais. O formato é inferido da URL e o feed,
+    quando ausente, é `main` (mesma convenção do parse_m3u). Entradas
+    inválidas são contabilizadas em `custom_invalid` e descartadas; canal
+    desconhecido e duplicidade são verificados na mesclagem.
+    """
+    if not path.is_file():
+        return []
+    try:
+        items = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        report.reject("custom_invalid")
+        return []
+    if not isinstance(items, list):
+        report.reject("custom_invalid")
+        return []
+
+    streams: list[dict] = []
+    for item in items:
+        if not isinstance(item, dict):
+            report.reject("custom_invalid")
+            continue
+        channel_id = str(item.get("channelId") or "").strip()
+        url = str(item.get("url") or "").strip()
+        if not CHANNEL_ID_RE.match(channel_id) or not url.startswith(("http://", "https://")):
+            report.reject("custom_invalid")
+            continue
+        feed = str(item.get("feed") or "main").strip() or "main"
+        streams.append(
+            {
+                "id": f"{channel_id}@{feed}",
+                "channelId": channel_id,
+                "name": str(item.get("name") or "").strip() or channel_id,
+                "url": url,
+                "format": str(item.get("format") or "").strip()
+                or ("hls" if ".m3u8" in url.lower() else "unknown"),
+            }
+        )
+    return streams
+
+
+def merge_custom_streams(
+    streams: list[dict],
+    custom: list[dict],
+    valid_ids: set[str],
+    report: Report,
+) -> None:
+    """Mescla streams curados aos do IPTV-org, in place (ADR-010).
+
+    Regras: o canal precisa existir em `channels.csv` (o `channelId` é o
+    identificador canônico de ADR-001) e a URL não pode repetir uma fonte
+    já aceita — streams curados servem de fallback do player (ADR-005),
+    não de duplicata.
+    """
+    seen: set[tuple[str, str]] = {(s["channelId"], s["url"]) for s in streams}
+    for stream in custom:
+        if stream["channelId"] not in valid_ids:
+            report.reject("custom_unknown_channel")
+            continue
+        key = (stream["channelId"], stream["url"])
+        if key in seen:
+            report.reject("custom_duplicate")
+            continue
+        seen.add(key)
+        streams.append(stream)
+        report.custom_streams += 1
 
 
 def parse_streams(

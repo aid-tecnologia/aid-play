@@ -14,11 +14,13 @@ from .generate import generate
 from .health import check_streams
 from .parse import (
     Report,
+    load_custom_streams,
     load_feeds,
     load_logos,
     load_blocked_streams,
     load_lookups,
     load_unhealthy_streams,
+    merge_custom_streams,
     parse_channels,
     parse_streams,
 )
@@ -66,6 +68,7 @@ def run(
     output: Path,
     invalid_streams: Path | None = None,
     blocked_streams: Path | None = None,
+    custom_streams: Path | None = None,
 ) -> tuple[dict, Report]:
     report = Report()
     countries, languages, categories = load_lookups(input_dir)
@@ -81,12 +84,16 @@ def run(
     unhealthy = load_unhealthy_streams(invalid_streams) if invalid_streams else {}
     if blocked_streams:
         unhealthy.update(load_blocked_streams(blocked_streams))
+    valid_ids = {item["id"] for item in channels}
     streams = parse_streams(
         input_dir / "streams",
         report,
-        {item["id"] for item in channels},
+        valid_ids,
         unhealthy,
     )
+    if custom_streams:
+        custom = load_custom_streams(custom_streams, report)
+        merge_custom_streams(streams, custom, valid_ids, report)
 
     manifest = generate(
         output=output,
@@ -143,6 +150,12 @@ def main(argv: list[str] | None = None) -> int:
         type=Path,
         default=catalog_dir / "curation" / "blocked-streams.json",
         help="Lista curada de URLs mortas que devem ser removidas",
+    )
+    parser.add_argument(
+        "--custom-streams",
+        type=Path,
+        default=catalog_dir / "curation" / "custom-streams.json",
+        help="Lista curada de streams próprios adicionados ao catálogo (ADR-010)",
     )
 
     commands = parser.add_subparsers(dest="command")
@@ -221,6 +234,7 @@ def main(argv: list[str] | None = None) -> int:
         args.output,
         args.invalid_streams,
         args.blocked_streams,
+        args.custom_streams,
     )
     print(json.dumps({"version": manifest["version"], "counts": manifest["counts"], "report": report.to_dict()}, indent=2))
     return 0

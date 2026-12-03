@@ -31,9 +31,10 @@ Aplicativo de **televisão ao vivo pela internet (IPTV)** da **AID Tecnologia**.
 |---|---|
 | [Plano de implementação](implementation-plan.md) | Escopo, arquitetura, banco de dados, telas, 9 fases com matrizes de atividades/validação/entregável e critérios do MVP |
 | [Design system](specs/aid_play/DESIGN.md) | Cores, tipografia, espaçamento, componentes e adaptação responsiva |
-| [Decisões arquiteturais](docs/architecture/decisions/README.md) | ADRs 001–009 (IDs de canal, catálogo, sincronização, moderação, player, i18n, telemetria, conformidade e identidade visual) |
+| [Decisões arquiteturais](docs/architecture/decisions/README.md) | ADRs 001–010 (IDs de canal, catálogo, sincronização, moderação, player, i18n, telemetria, conformidade, identidade visual e curadoria de streams) |
 | [Schema do catálogo](docs/database/catalog-schema.md) | Fontes do IPTV-org, regras de importação e artefatos gerados |
 | [Importador](catalog/importer/README.md) | Como gerar/atualizar o catálogo localmente |
+| [Curadoria do catálogo](catalog/curation/README.md) | Remoção e adição manual de streams (emissoras locais) e caminho de PR no IPTV-org |
 | [Checklist de fidelidade visual](docs/product/ui-fidelity.md) | Mapa das 16 specs e validação obrigatória de cada tela |
 | [Validação do player](docs/product/player-validation.md) | Critérios ADR-005, streams reais testados e pendências |
 | [Schema do Supabase](docs/database/supabase-schema.md) | Tabelas, RLS e como aplicar a migration |

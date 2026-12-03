@@ -1,0 +1,22 @@
+[
+  {
+    "channelId": "TVCidadeVerde.br",
+    "name": "TV Cidade Verde (1080p)",
+    "url": "https://6836041ea1117.streamlock.net/cverde/cverde/chunklist_w635120748.m3u8"
+  },
+  {
+    "channelId": "RedeMeioNorte.br",
+    "name": "Rede Meio Norte (1080p)",
+    "url": "https://isaocorp.cloudecast.com/redemeio/index.m3u8"
+  },
+  {
+    "channelId": "ODiaTV.br",
+    "name": "O Dia TV (450p)",
+    "url": "https://6836041ea1117.streamlock.net/tvodia/tvodia/playlist.m3u8"
+  },
+  {
+    "channelId": "TVAntena10.br",
+    "name": "TV Antena 10 (1080p)",
+    "url": "https://srt01.logicahost.com.br/a10mais/tracks-v1a1/mono.ts.m3u8"
+  }
+]

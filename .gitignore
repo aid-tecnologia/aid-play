@@ -39,3 +39,6 @@ catalog/importer/.cache/
 # Python
 __pycache__/
 *.pyc
+
+# Cache do Gradle em plugins aninhados
+**/.gradle/
