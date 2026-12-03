@@ -27,8 +27,29 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
   final _passwordController = TextEditingController();
   bool _obscurePassword = true;
   bool _acceptedTerms = false;
+  bool _alertsEnabled = true;
   bool _loading = false;
   String? _error;
+
+  bool get _hasMinLength => _passwordController.text.length >= 8;
+
+  bool get _hasNumberOrSymbol => RegExp(
+    r'[0-9]|[^A-Za-z0-9]',
+  ).hasMatch(_passwordController.text);
+
+  int get _passwordScore {
+    final value = _passwordController.text;
+    if (value.isEmpty) return 0;
+    var score = 0;
+    if (value.length >= 8) score++;
+    if (value.length >= 12) score++;
+    if (_hasNumberOrSymbol) score++;
+    if (RegExp(r'[A-Z]').hasMatch(value) &&
+        RegExp(r'[a-z]').hasMatch(value)) {
+      score++;
+    }
+    return score.clamp(1, 4);
+  }
 
   @override
   void initState() {
@@ -88,6 +109,23 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
     } finally {
       if (mounted) setState(() => _loading = false);
     }
+  }
+
+  void _showLegal(String title) {
+    final l10n = AppLocalizations.of(context)!;
+    showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(title),
+        content: Text(l10n.comingSoon),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text(l10n.close),
+          ),
+        ],
+      ),
+    );
   }
 
   @override
@@ -177,6 +215,14 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                             color: colors.primary,
                           ),
                         ),
+                        Chip(
+                          label: Text(l10n.lowLatency1080p),
+                          avatar: Icon(
+                            Icons.bolt_rounded,
+                            size: 16,
+                            color: colors.secondary,
+                          ),
+                        ),
                       ],
                     ),
                   ],
@@ -189,6 +235,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                 textCapitalization: TextCapitalization.words,
                 decoration: InputDecoration(
                   labelText: l10n.displayName,
+                  helperText: l10n.displayNameHelper,
                   prefixIcon: const Icon(Icons.person_outline_rounded),
                   border: const OutlineInputBorder(),
                 ),
@@ -227,8 +274,27 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
               ),
               const SizedBox(height: 12),
               Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      l10n.strongPassword,
+                      style: textTheme.bodySmall?.copyWith(
+                        color: colors.onSurfaceVariant,
+                      ),
+                    ),
+                  ),
+                  Text(
+                    l10n.passwordLevel(_passwordScore),
+                    style: textTheme.labelSmall?.copyWith(
+                      color: colors.primary,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 6),
+              Row(
                 children: List.generate(4, (index) {
-                  final filled = _passwordController.text.length > index * 3;
+                  final filled = _passwordScore > index;
                   return Expanded(
                     child: Container(
                       margin: const EdgeInsets.only(right: 4),
@@ -245,9 +311,18 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                   );
                 }),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 10),
+              _PasswordRule(
+                label: l10n.atLeast8Chars,
+                met: _hasMinLength,
+              ),
+              _PasswordRule(
+                label: l10n.includesNumberOrSymbol,
+                met: _hasNumberOrSymbol,
+              ),
+              const SizedBox(height: 12),
               Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Checkbox(
                     value: _acceptedTerms,
@@ -255,29 +330,81 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                         setState(() => _acceptedTerms = value ?? false),
                   ),
                   Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.only(top: 12),
-                      child: Text(
-                        l10n.termsAccept,
-                        style: textTheme.bodySmall?.copyWith(
-                          color: colors.onSurfaceVariant,
+                    child: Wrap(
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Text(
+                          l10n.iAgreeTo,
+                          style: textTheme.bodySmall?.copyWith(
+                            color: colors.onSurfaceVariant,
+                          ),
                         ),
-                      ),
+                        _InlineLink(
+                          label: l10n.termsOfService,
+                          onTap: () => _showLegal(l10n.termsOfService),
+                        ),
+                        Text(
+                          l10n.andConjunction,
+                          style: textTheme.bodySmall?.copyWith(
+                            color: colors.onSurfaceVariant,
+                          ),
+                        ),
+                        _InlineLink(
+                          label: l10n.privacyPolicy,
+                          onTap: () => _showLegal(l10n.privacyPolicy),
+                        ),
+                      ],
                     ),
                   ),
                 ],
+              ),
+              const SizedBox(height: 4),
+              Container(
+                padding: const EdgeInsets.fromLTRB(12, 10, 6, 10),
+                decoration: BoxDecoration(
+                  color: colors.surfaceContainerLow,
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.sports_soccer_rounded,
+                      color: colors.secondary,
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(l10n.matchAlerts, style: textTheme.titleSmall),
+                          Text(
+                            l10n.matchAlertsSubtitle,
+                            style: textTheme.bodySmall?.copyWith(
+                              color: colors.onSurfaceVariant,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Switch(
+                      value: _alertsEnabled,
+                      onChanged: (value) =>
+                          setState(() => _alertsEnabled = value),
+                    ),
+                  ],
+                ),
               ),
               if (_error != null) ...[
                 AuthErrorBanner(message: _error!),
                 const SizedBox(height: 12),
               ],
               AuthPrimaryButton(
-                label: l10n.createAccount,
+                label: l10n.createFreeAccount,
                 loading: _loading,
                 onPressed: _submit,
               ),
               const SizedBox(height: 24),
-              AuthDivider(label: l10n.enterDetails),
+              AuthDivider(label: l10n.registerWith),
               const SizedBox(height: 12),
               Row(
                 children: [
@@ -308,15 +435,86 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                 ],
               ),
               const SizedBox(height: 8),
-              Text(
-                l10n.privacyPolicy,
-                textAlign: TextAlign.center,
-                style: textTheme.labelSmall?.copyWith(
-                  color: colors.onSurfaceVariant,
-                ),
+              Row(
+                children: [
+                  Icon(
+                    Icons.lock_person_rounded,
+                    size: 16,
+                    color: colors.onSurfaceVariant,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      l10n.encryptedPrivacy,
+                      style: textTheme.labelSmall?.copyWith(
+                        color: colors.onSurfaceVariant,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _PasswordRule extends StatelessWidget {
+  const _PasswordRule({required this.label, required this.met});
+
+  final String label;
+  final bool met;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 2),
+      child: Row(
+        children: [
+          Icon(
+            met ? Icons.check_circle_rounded : Icons.circle_outlined,
+            size: 15,
+            color: met ? colors.secondary : colors.onSurfaceVariant,
+          ),
+          const SizedBox(width: 8),
+          Text(
+            label,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              color: met ? colors.onSurface : colors.onSurfaceVariant,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _InlineLink extends StatelessWidget {
+  const _InlineLink({required this.label, required this.onTap});
+
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return TextButton(
+      onPressed: onTap,
+      style: TextButton.styleFrom(
+        padding: const EdgeInsets.symmetric(horizontal: 4),
+        minimumSize: Size.zero,
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        visualDensity: VisualDensity.compact,
+      ),
+      child: Text(
+        label,
+        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+          color: colors.primary,
+          decoration: TextDecoration.underline,
+          decorationColor: colors.primary,
         ),
       ),
     );

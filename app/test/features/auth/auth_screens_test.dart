@@ -128,6 +128,8 @@ void main() {
     await _submit(tester);
 
     expect(find.byKey(const Key('auth-error-banner')), findsOneWidget);
+    await tester.ensureVisible(find.byType(Checkbox));
+    await tester.pump();
     await tester.tap(find.byType(Checkbox));
     await tester.pump();
     await _submit(tester);

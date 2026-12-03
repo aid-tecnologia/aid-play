@@ -1692,6 +1692,96 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Explorar TV ao vivo'**
   String get exploreLiveTv;
+
+  /// lowLatency1080p
+  ///
+  /// In pt, this message translates to:
+  /// **'1080p baixa latência'**
+  String get lowLatency1080p;
+
+  /// displayNameHelper
+  ///
+  /// In pt, this message translates to:
+  /// **'Exibido nas suas avaliações públicas'**
+  String get displayNameHelper;
+
+  /// strongPassword
+  ///
+  /// In pt, this message translates to:
+  /// **'Senha forte'**
+  String get strongPassword;
+
+  /// passwordLevel
+  ///
+  /// In pt, this message translates to:
+  /// **'Nível {level} / 4'**
+  String passwordLevel(int level);
+
+  /// atLeast8Chars
+  ///
+  /// In pt, this message translates to:
+  /// **'Pelo menos 8 caracteres'**
+  String get atLeast8Chars;
+
+  /// includesNumberOrSymbol
+  ///
+  /// In pt, this message translates to:
+  /// **'Inclui número ou símbolo'**
+  String get includesNumberOrSymbol;
+
+  /// iAgreeTo
+  ///
+  /// In pt, this message translates to:
+  /// **'Aceito os'**
+  String get iAgreeTo;
+
+  /// termsOfService
+  ///
+  /// In pt, this message translates to:
+  /// **'Termos de Serviço'**
+  String get termsOfService;
+
+  /// andConjunction
+  ///
+  /// In pt, this message translates to:
+  /// **'e'**
+  String get andConjunction;
+
+  /// matchAlerts
+  ///
+  /// In pt, this message translates to:
+  /// **'Alertas de jogos e transmissões'**
+  String get matchAlerts;
+
+  /// matchAlertsSubtitle
+  ///
+  /// In pt, this message translates to:
+  /// **'Notificações de início e eventos esportivos ao vivo'**
+  String get matchAlertsSubtitle;
+
+  /// createFreeAccount
+  ///
+  /// In pt, this message translates to:
+  /// **'Criar conta grátis'**
+  String get createFreeAccount;
+
+  /// registerWith
+  ///
+  /// In pt, this message translates to:
+  /// **'Ou registre-se com'**
+  String get registerWith;
+
+  /// encryptedPrivacy
+  ///
+  /// In pt, this message translates to:
+  /// **'Ao se cadastrar, seus dados de visualização permanecem privados e criptografados sob os padrões da AID Tecnologia.'**
+  String get encryptedPrivacy;
+
+  /// close
+  ///
+  /// In pt, this message translates to:
+  /// **'Fechar'**
+  String get close;
 }
 
 class _AppLocalizationsDelegate

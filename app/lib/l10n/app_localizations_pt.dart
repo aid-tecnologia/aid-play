@@ -816,6 +816,55 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get exploreLiveTv => 'Explorar TV ao vivo';
+
+  @override
+  String get lowLatency1080p => '1080p baixa latência';
+
+  @override
+  String get displayNameHelper => 'Exibido nas suas avaliações públicas';
+
+  @override
+  String get strongPassword => 'Senha forte';
+
+  @override
+  String passwordLevel(int level) {
+    return 'Nível $level / 4';
+  }
+
+  @override
+  String get atLeast8Chars => 'Pelo menos 8 caracteres';
+
+  @override
+  String get includesNumberOrSymbol => 'Inclui número ou símbolo';
+
+  @override
+  String get iAgreeTo => 'Aceito os';
+
+  @override
+  String get termsOfService => 'Termos de Serviço';
+
+  @override
+  String get andConjunction => 'e';
+
+  @override
+  String get matchAlerts => 'Alertas de jogos e transmissões';
+
+  @override
+  String get matchAlertsSubtitle =>
+      'Notificações de início e eventos esportivos ao vivo';
+
+  @override
+  String get createFreeAccount => 'Criar conta grátis';
+
+  @override
+  String get registerWith => 'Ou registre-se com';
+
+  @override
+  String get encryptedPrivacy =>
+      'Ao se cadastrar, seus dados de visualização permanecem privados e criptografados sob os padrões da AID Tecnologia.';
+
+  @override
+  String get close => 'Fechar';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -1629,4 +1678,53 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get exploreLiveTv => 'Explorar TV ao vivo';
+
+  @override
+  String get lowLatency1080p => '1080p baixa latência';
+
+  @override
+  String get displayNameHelper => 'Exibido nas suas avaliações públicas';
+
+  @override
+  String get strongPassword => 'Senha forte';
+
+  @override
+  String passwordLevel(int level) {
+    return 'Nível $level / 4';
+  }
+
+  @override
+  String get atLeast8Chars => 'Pelo menos 8 caracteres';
+
+  @override
+  String get includesNumberOrSymbol => 'Inclui número ou símbolo';
+
+  @override
+  String get iAgreeTo => 'Aceito os';
+
+  @override
+  String get termsOfService => 'Termos de Serviço';
+
+  @override
+  String get andConjunction => 'e';
+
+  @override
+  String get matchAlerts => 'Alertas de jogos e transmissões';
+
+  @override
+  String get matchAlertsSubtitle =>
+      'Notificações de início e eventos esportivos ao vivo';
+
+  @override
+  String get createFreeAccount => 'Criar conta grátis';
+
+  @override
+  String get registerWith => 'Ou registre-se com';
+
+  @override
+  String get encryptedPrivacy =>
+      'Ao se cadastrar, seus dados de visualização permanecem privados e criptografados sob os padrões da AID Tecnologia.';
+
+  @override
+  String get close => 'Fechar';
 }
