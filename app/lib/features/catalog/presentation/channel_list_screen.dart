@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../shared/utils/country_flag.dart';
-import '../../../shared/widgets/channel_tile.dart';
+import '../../../shared/widgets/channel_card.dart';
 import '../../../shared/widgets/state_widgets.dart';
 import '../../ratings/data/rating_providers.dart';
 import '../application/catalog_providers.dart';
@@ -89,146 +89,165 @@ class _ChannelListScreenState extends ConsumerState<ChannelListScreen> {
             }
           }
 
-          return Column(
-            children: [
+          return CustomScrollView(
+            slivers: [
               // Hero com gradiente e contagem, como no protótipo.
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.fromLTRB(16, 20, 16, 24),
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [
-                      colors.primaryContainer.withValues(alpha: 0.32),
-                      colors.secondaryContainer.withValues(alpha: 0.10),
-                    ],
-                  ),
-                  borderRadius: const BorderRadius.vertical(
-                    bottom: Radius.circular(24),
-                  ),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Icon(Icons.live_tv_rounded, color: colors.primary),
-                        const SizedBox(width: 8),
-                        Text(
-                          l10n.liveNow,
-                          style: TextStyle(
-                            color: colors.primary,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: 1,
-                          ),
-                        ),
+              SliverToBoxAdapter(
+                child: Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.fromLTRB(16, 20, 16, 24),
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [
+                        colors.primaryContainer.withValues(alpha: 0.32),
+                        colors.secondaryContainer.withValues(alpha: 0.10),
                       ],
                     ),
-                    const SizedBox(height: 10),
-                    Text(title, style: Theme.of(context).textTheme.headlineMedium),
-                    const SizedBox(height: 4),
-                    Text(
-                      '${result.total} ${l10n.channelsFound}',
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: colors.onSurfaceVariant,
-                      ),
+                    borderRadius: const BorderRadius.vertical(
+                      bottom: Radius.circular(24),
                     ),
-                  ],
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Icon(Icons.live_tv_rounded, color: colors.primary),
+                          const SizedBox(width: 8),
+                          Text(
+                            l10n.liveNow,
+                            style: TextStyle(
+                              color: colors.primary,
+                              fontWeight: FontWeight.w700,
+                              letterSpacing: 1,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 10),
+                      Text(
+                        title,
+                        style: Theme.of(context).textTheme.headlineMedium,
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        '${result.total} ${l10n.channelsFound}',
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: colors.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
               // Filtros rápidos e ordenação.
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-                child: SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      children: [
+                        ...facets.when(
+                          data: (data) => data.categories.keys.take(6).map(
+                            (category) => Padding(
+                              padding: const EdgeInsets.only(right: 8),
+                              child: FilterChip(
+                                label: Text(category),
+                                selected: widget.category == category,
+                                onSelected: (_) =>
+                                    context.go('/category/$category'),
+                              ),
+                            ),
+                          ),
+                          loading: () => const <Widget>[],
+                          error: (_, _) => const <Widget>[],
+                        ),
+                        ...facets.when(
+                          data: (data) => data.countries.keys.take(6).map(
+                            (country) => Padding(
+                              padding: const EdgeInsets.only(right: 8),
+                              child: FilterChip(
+                                label: Text(
+                                  '${countryFlag(country)} ${country.toUpperCase()}',
+                                ),
+                                selected: widget.country == country,
+                                onSelected: (_) =>
+                                    context.go('/country/$country'),
+                              ),
+                            ),
+                          ),
+                          loading: () => const <Widget>[],
+                          error: (_, _) => const <Widget>[],
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
                   child: Row(
                     children: [
-                      ...facets.when(
-                        data: (data) => data.categories.keys.take(6).map(
-                          (category) => Padding(
-                            padding: const EdgeInsets.only(right: 8),
-                            child: FilterChip(
-                              label: Text(category),
-                              selected: widget.category == category,
-                              onSelected: (_) =>
-                                  context.go('/category/$category'),
-                            ),
-                          ),
-                        ),
-                        loading: () => const <Widget>[],
-                        error: (_, _) => const <Widget>[],
+                      Text(
+                        l10n.sortBy,
+                        style: Theme.of(context).textTheme.bodyMedium,
                       ),
-                      ...facets.when(
-                        data: (data) => data.countries.keys.take(6).map(
-                          (country) => Padding(
-                            padding: const EdgeInsets.only(right: 8),
-                            child: FilterChip(
-                              label: Text(
-                                '${countryFlag(country)} ${country.toUpperCase()}',
-                              ),
-                              selected: widget.country == country,
-                              onSelected: (_) =>
-                                  context.go('/country/$country'),
-                            ),
+                      const SizedBox(width: 8),
+                      DropdownButton<int>(
+                        value: _sort,
+                        items: [
+                          DropdownMenuItem(
+                            value: 0,
+                            child: Text(l10n.sortMostPopular),
                           ),
-                        ),
-                        loading: () => const <Widget>[],
-                        error: (_, _) => const <Widget>[],
+                          DropdownMenuItem(value: 1, child: Text(l10n.sortAZ)),
+                          DropdownMenuItem(
+                            value: 2,
+                            child: Text(l10n.highestRated),
+                          ),
+                        ],
+                        onChanged: (value) {
+                          if (value != null) setState(() => _sort = value);
+                        },
                       ),
                     ],
                   ),
                 ),
               ),
-              Padding(
+              // Grade de 2 colunas como no protótipo de categoria.
+              SliverPadding(
                 padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-                child: Row(
-                  children: [
-                    Text(l10n.sortBy, style: Theme.of(context).textTheme.bodyMedium),
-                    const SizedBox(width: 8),
-                    DropdownButton<int>(
-                      value: _sort,
-                      items: [
-                        DropdownMenuItem(
-                          value: 0,
-                          child: Text(l10n.sortMostPopular),
-                        ),
-                        DropdownMenuItem(value: 1, child: Text(l10n.sortAZ)),
-                        DropdownMenuItem(
-                          value: 2,
-                          child: Text(l10n.highestRated),
-                        ),
-                      ],
-                      onChanged: (value) {
-                        if (value != null) setState(() => _sort = value);
-                      },
-                    ),
-                  ],
-                ),
-              ),
-              Expanded(
-                child: ListView.separated(
-                  padding: const EdgeInsets.symmetric(vertical: 8),
-                  itemCount:
-                      items.length + (items.length < result.total ? 1 : 0),
-                  separatorBuilder: (_, _) => const Divider(height: 1),
-                  itemBuilder: (_, index) {
-                    if (index == items.length) {
-                      return Padding(
-                        padding: const EdgeInsets.all(16),
-                        child: OutlinedButton(
-                          onPressed: () => setState(() => _limit += 20),
-                          child: Text(l10n.seeAll),
-                        ),
-                      );
-                    }
+                sliver: SliverGrid(
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    mainAxisSpacing: 12,
+                    crossAxisSpacing: 12,
+                    childAspectRatio: 0.95,
+                  ),
+                  delegate: SliverChildBuilderDelegate((_, index) {
                     final channel = items[index];
-                    return ChannelTile(
+                    return ChannelCard(
                       channel: channel,
                       rating: summaries.value?[channel.id]?.formattedAverage,
                       onTap: () => context.push('/channel/${channel.id}'),
                     );
-                  },
+                  }, childCount: items.length),
                 ),
               ),
+              if (items.length < result.total)
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+                    child: OutlinedButton(
+                      onPressed: () => setState(() => _limit += 20),
+                      child: Text(l10n.seeAll),
+                    ),
+                  ),
+                )
+              else
+                const SliverToBoxAdapter(child: SizedBox(height: 24)),
             ],
           );
         },
