@@ -152,8 +152,15 @@ Rodada de fechamento das divergências estruturais (todos os commits com `flutte
 - ✅ **1. Inter + escala tipográfica** — fonte variável embarcada em `app/assets/fonts/`, `textTheme` explícito com os 15 estilos do `DESIGN.md` (commit `8431e68`).
 - ✅ **2. Tokens de superfície** — `surfaceContainer*` fixados com `AppColors` e cobertos por testes de regressão (commit `8431e68`).
 - ✅ **3. Assets/thumbnails — decisão: manter como está.** O catálogo expõe apenas `logo` (`catalog_models.dart:32`, `parse.py:180`) e `ChannelCard` usa esse logo sobre fundo escuro. Não haverá campo `thumbnail` nem URLs das specs; a diferença em relação às fotos dos protótipos passa a ser **limitação Aceita**, não pendência.
-- ⏳ **4. Componentes base** — quase concluído. Já feitos: radius 12 nos cards (`5f02087`), splash com auras/estados/loader (`5f02087`), slides 2–3 do onboarding (`64d50f5`), nav inferior translúcida **sem blur** (`9b3a50a`, `f03fc04` — o `BackdropFilter` borrava a tela inteira em API 28), tema global de chips pill (`a26945f`), configurações completas (`bdbfd27`, `d4f9fdd`) e telas de auth (`3a1e9aa`, `2758736`, `887d60e`, `1d1f833`). Resta decidir sobre AppBar translúcida: sem blur e sobre fundo da mesma cor o ganho é imperceptível.
-- ⏳ **5–7. Capturas, golden tests e reclassificação** — o dispositivo desconectou antes da captura completa; nenhuma imagem foi anexada ainda.
+- ⏳ **4. Componentes base** — quase concluído. Já feitos: radius 12 nos cards (`5f02087`), splash com auras/estados/loader (`5f02087`), slides 2–3 do onboarding (`64d50f5`), nav inferior translúcida **sem blur** (`9b3a50a`, `f03fc04` — o `BackdropFilter` borrava a tela inteira em API 28), tema global de chips pill (`a26945f`), configurações completas (`bdbfd27`, `d4f9fdd`), telas de auth (`3a1e9aa`, `2758736`, `887d60e`, `1d1f833`) e `SegmentedButton` compacto sem ícone de seleção (rótulos como "Automática"/"Equilibrado" quebravam em 3 linhas). Resta decidir sobre AppBar translúcida: sem blur e sobre fundo da mesma cor o ganho é imperceptível.
+- ✅ **5. Capturas** — as 17 telas do app foram capturadas no emulador (1080×2400) em `docs/product/screenshots/`. O emulador usa GPU software e o Impeller falhava com `EGL Error 12288`; o `AndroidManifest.xml` de **debug** desliga o Impeller (`io.flutter.embedding.android.EnableImpeller=false`) apenas para AVDs — builds de release seguem com Impeller.
+- ⏳ **6–7. Golden tests e reclassificação** — pendente; sem goldens, a comparação segue manual.
+
+### Capturas versionadas (`docs/product/screenshots/`)
+
+`splash_screen`, `onboarding`, `home`, `explore`, `category_details`, `channel_details`, `live_player`, `rate_review_modal`, `ratings_reviews`, `create_list`, `sign_in`, `sign_up_register`, `forgot_password`, `email_verification`, `history`, `profile`, `settings` — 17 PNGs, 1080×2400, emulador `sdk_gphone64_arm64` (API 36) com o flavor `dev`.
+
+Observações: as capturas de `profile`/`history` foram feitas com uma conta real; `settings` e as telas de auth foram refeitas após o ajuste do `SegmentedButton`. O cadastro de teste `qashot1203@example.com` foi criado no Supabase de dev para chegar em `email_verification`.
 
 Validação após os itens 1–2: `flutter analyze` limpo e **94 testes Dart passando**.
 

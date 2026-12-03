@@ -530,11 +530,18 @@ class _Segmented<T> extends StatelessWidget {
           Text(label, style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 8),
           SegmentedButton<T>(
+            // O ícone de seleção rouba largura e força rótulos longos como
+            // "Automática"/"Equilibrado" a quebrar em três linhas.
+            showSelectedIcon: false,
+            style: SegmentedButton.styleFrom(
+              visualDensity: VisualDensity.compact,
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+            ),
             segments: items
                 .map(
                   (item) => ButtonSegment<T>(
                     value: item.value,
-                    label: Text(item.label),
+                    label: Text(item.label, maxLines: 1),
                   ),
                 )
                 .toList(),
