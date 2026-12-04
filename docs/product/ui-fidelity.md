@@ -3,6 +3,8 @@
 Todas as telas do AID Play devem ser conferidas contra o protótipo correspondente em `specs/` **antes** de serem consideradas concluídas. Este documento é a fonte de verdade do processo; ele complementa as matrizes de validação do `implementation-plan.md`.
 
 > **Nota (04/12/2026):** os status "✅ fiel" abaixo significam fidelidade **estrutural e funcional**, não paridade visual. A auditoria em `docs/product/pixel-perfect-audit.md` concluiu que **0 de 18 entradas são pixel-perfect** (13 estruturalmente fiéis, 3 parciais e 2 fiéis com ressalvas). Nesta rodada o tema centralizou CTA/segmentos/inputs e a versão passou a vir do pacote; as capturas das 17 telas foram atualizadas no aparelho (média do diff: 90,4%).
+>
+> **Divergências deliberadas (ADR-011):** prévia de vídeo no hero da Home, filtro de categoria/país **no lugar** (sem empilhar telas), busca da AppBar **só na Home**, rolagem infinita no Explorar e **tela única** de canal (Detalhes + Player). Esses ajustes são decisões de UX documentadas — quando a captura divergir da spec nesses pontos, não é regressão.
 
 ## Regras obrigatórias
 

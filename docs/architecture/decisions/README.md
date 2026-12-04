@@ -16,3 +16,4 @@ Formato: **Contexto → Decisão → Consequências → Alternativas considerada
 | [008](008-conformidade-e-publicacao.md) | Conformidade legal e publicação | Aceito |
 | [009](009-identidade-visual.md) | Identidade visual: tokens canônicos | Aceito |
 | [010](010-curadoria-de-streams-proprios.md) | Curadoria de streams próprios | Aceito |
+| [011](011-ajustes-de-ux-fora-das-specs.md) | Ajustes de UX além dos protótipos | Aceito |
