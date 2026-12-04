@@ -16,13 +16,13 @@ Os 18 `code.html` em `specs/` são protótipos estáticos e não cobrem alguns c
 - **Hero da Home com prévia ao vivo.** A Home reproduz, **sem áudio**, a prévia de um **único** destaque (o card centralizado), liberando o stream ao sair da Home ou ao rolar. Em falha, volta para a logo. Requer controle de volume na porta do player (`VideoPlayerPort`).
 - **Filtro no lugar, sem empilhar rotas.** `ChannelListScreen` refiltra em memória (categoria/país/idioma), com opção "Todos" e reset de paginação. O parâmetro de rota continua definindo o filtro inicial (deep-link `/category/:id`, `/country/:code`).
 - **Explorar mais coerente.** Corrigir o reset de filtros para permitir "Todos"; manter o ícone de busca da AppBar **apenas na Home** (o Explorar usa a lupa do próprio campo); e carregar itens por **rolagem infinita** em vez de parar em 20.
-- **Tela única de canal.** "Detalhes do canal" e "Player ao vivo" viram uma tela só: player no topo com **play por toque**, detalhes abaixo. A rota `/player/:id` passa a **redirecionar** para `/channel/:id`.
+- **Tela única de canal.** "Detalhes do canal" e "Player ao vivo" viram uma tela só: player no topo com **autoplay** ao abrir (quando há fonte), detalhes abaixo. A rota `/player/:id` passa a **redirecionar** para `/channel/:id`. *(Ajuste em 04/12/2026: o play, inicialmente "por toque", passou a automático a pedido da validação.)*
 
 ## Consequências
 
 - Divergência intencional e documentada em relação aos protótipos; `ui-fidelity.md` e `pixel-perfect-audit.md` passam a registrar isso como decisão, não como pendência.
 - Custo de reprodução controlado: apenas um stream de prévia por vez, mudo e liberado fora de foco — evita sobrecarga em aparelhos fracos (ver `device-matrix.md`).
-- A gravação de histórico passa a depender do play explícito: abrir os detalhes de um canal não grava mais no histórico.
+- Com autoplay, abrir a tela de um canal volta a gravar no histórico; sem fonte, nada é gravado.
 - Deep-links antigos para `/player/:id` continuam funcionando via redirecionamento.
 
 ## Alternativas consideradas

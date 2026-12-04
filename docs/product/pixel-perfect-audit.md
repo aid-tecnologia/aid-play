@@ -157,7 +157,7 @@ Mudanças **deliberadas** fora dos protótipos — não são regressões de fide
 - **Home:** o hero "No ar agora" reproduz a prévia **muda** do card centralizado (um stream por vez, liberado ao rolar ou sair da Home; falha cai para a logo).
 - **Categoria/País:** as pills refiltram a mesma lista, com opção "Todos"; o filtro da rota continua como ponto de partida (deep-link).
 - **Explorar:** "Todos" volta a limpar os filtros (bug de `copyWith` com nulos), a busca da AppBar fica só na Home e a lista carrega por rolagem infinita.
-- **Canal único:** `/channel/:id` passou a concentrar player (play por toque) + detalhes; `/player/:id` redireciona. O histórico só é gravado quando o usuário dá play.
+- **Canal único:** `/channel/:id` passou a concentrar player (autoplay) + detalhes; `/player/:id` redireciona. O histórico é gravado ao abrir a tela (quando há fonte).
 
 As capturas e a média de diff dessas telas serão atualizadas na próxima rodada no aparelho.
 
