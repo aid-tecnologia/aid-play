@@ -146,6 +146,25 @@ void main() {
     expect(find.text('Nada por aqui'), findsOneWidget);
   });
 
+  testWidgets('lista de categoria refiltra no lugar (sem empilhar telas)', (
+    tester,
+  ) async {
+    await pumpApp(tester, location: '/category/news');
+    await settle(tester);
+
+    // Título/hero vêm do filtro da rota.
+    expect(find.text('news'), findsWidgets);
+    expect(find.text('CNN International'), findsWidgets);
+
+    // A pill "Todos" limpa o filtro e recarrega a mesma lista.
+    await tester.tap(find.widgetWithText(FilterChip, 'Todos').first);
+    await settle(tester);
+
+    expect(find.text('Canais ao vivo'), findsWidgets);
+    expect(find.text('Globo'), findsWidgets);
+    expect(find.text('CNN International'), findsWidgets);
+  });
+
   testWidgets('player exibe identificação do canal e controles', (
     tester,
   ) async {

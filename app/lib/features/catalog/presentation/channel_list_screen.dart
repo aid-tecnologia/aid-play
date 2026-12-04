@@ -37,6 +37,42 @@ class ChannelListScreen extends ConsumerStatefulWidget {
 class _ChannelListScreenState extends ConsumerState<ChannelListScreen> {
   int _limit = 20;
   int _sort = 0; // 0 populares, 1 A-Z, 2 mais bem avaliados
+  String? _category;
+  String? _country;
+  String? _language;
+
+  @override
+  void initState() {
+    super.initState();
+    // O filtro da rota é só o ponto de partida (deep-link); as pills
+    // refiltram a mesma lista em memória, sem empilhar novas telas (ADR-011).
+    _category = widget.category;
+    _country = widget.country;
+    _language = widget.language;
+  }
+
+  void _selectCategory(String? value) {
+    setState(() {
+      _category = value;
+      _limit = 20;
+    });
+  }
+
+  void _selectCountry(String? value) {
+    setState(() {
+      _country = value;
+      _limit = 20;
+    });
+  }
+
+  void _clearFilters() {
+    setState(() {
+      _category = null;
+      _country = null;
+      _language = null;
+      _limit = 20;
+    });
+  }
 
   /// Coração do card (spec `aid_play_category_details`): favorita direto
   /// da grade, com o mesmo repositório da tela de detalhes.
@@ -76,9 +112,9 @@ class _ChannelListScreenState extends ConsumerState<ChannelListScreen> {
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final query = CatalogQuery(
-      category: widget.category,
-      country: widget.country,
-      language: widget.language,
+      category: _category,
+      country: _country,
+      language: _language,
       limit: _limit,
     );
     final page = ref.watch(catalogPageProvider(query));
@@ -87,8 +123,7 @@ class _ChannelListScreenState extends ConsumerState<ChannelListScreen> {
     final topRated = ref.watch(topRatedChannelIdsProvider).value;
     final summaries = ref.watch(allRatingSummariesProvider);
     final favorites = ref.watch(favoritesStreamProvider);
-    final title =
-        widget.category ?? widget.country?.toUpperCase() ?? l10n.liveChannels;
+    final title = _category ?? _country?.toUpperCase() ?? l10n.liveChannels;
 
     return Scaffold(
       appBar: AidAppBar(title: title, showBack: true, showAvatar: true),
@@ -205,6 +240,17 @@ class _ChannelListScreenState extends ConsumerState<ChannelListScreen> {
                     scrollDirection: Axis.horizontal,
                     child: Row(
                       children: [
+                        Padding(
+                          padding: const EdgeInsets.only(right: 8),
+                          child: FilterChip(
+                            label: Text(l10n.all),
+                            selected:
+                                _category == null &&
+                                _country == null &&
+                                _language == null,
+                            onSelected: (_) => _clearFilters(),
+                          ),
+                        ),
                         ...facets.when(
                           data: (data) => data.categories.keys
                               .take(6)
@@ -213,9 +259,10 @@ class _ChannelListScreenState extends ConsumerState<ChannelListScreen> {
                                   padding: const EdgeInsets.only(right: 8),
                                   child: FilterChip(
                                     label: Text(category),
-                                    selected: widget.category == category,
-                                    onSelected: (_) =>
-                                        context.push('/category/$category'),
+                                    selected: _category == category,
+                                    onSelected: (_) => _selectCategory(
+                                      _category == category ? null : category,
+                                    ),
                                   ),
                                 ),
                               ),
@@ -232,9 +279,10 @@ class _ChannelListScreenState extends ConsumerState<ChannelListScreen> {
                                     label: Text(
                                       '${countryFlag(country)} ${country.toUpperCase()}',
                                     ),
-                                    selected: widget.country == country,
-                                    onSelected: (_) =>
-                                        context.push('/country/$country'),
+                                    selected: _country == country,
+                                    onSelected: (_) => _selectCountry(
+                                      _country == country ? null : country,
+                                    ),
                                   ),
                                 ),
                               ),
