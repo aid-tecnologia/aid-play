@@ -98,6 +98,51 @@ Legenda: **P** = parcial (seções/elementos faltando) · **E** = estruturalment
 
 **Contagem final (18 entradas):** **0 pixel-perfect · 13 estruturalmente fiéis · 3 parciais · 2 fiéis com ressalvas.**
 
+## Auditoria de 03/12/2026 — as 17 telas (spec × captura × código)
+
+**Escopo:** as 17 specs de `specs/aid_play_*/` versus as capturas de `docs/product/screenshots/` e o código em `app/lib/`. O player tem seção própria logo abaixo; esta rodada cobre as 16 restantes com o mesmo método (ler `code.html`, comparar `screen.png` × captura, confirmar no código com `file:line`).
+
+**Procedência das capturas:** todas as 16 vinham do commit `0d23aa9` (03/12 00:47), **anteriores** a mudanças de UI já commitadas — `f108a9c` (02:04, hero de `channel_details` e modal de avaliação), `f55a270` (10:57, pill de contagem e coração em `category_details`) e `223f330` (18:22, chips da home em linha única com scroll). Onde isso ocorre, a divergência é de **evidência**, não de código, e está marcada abaixo. A captura do `splash_screen` estava **inteiramente preta** (média 0,35/255) e foi substituída por uma captura real do aparelho; o score saiu de 86,9%/21,6% 🔴 para **90,9%/74,6% 🟢**.
+
+| # | Spec | Score (sim./tol.) | Veredito | Principal divergência (evidência) |
+|---|---|---|---|---|
+| 1 | `splash_screen` | 90,9% / 74,6% 🟢 | E | Fundo com gradiente roxo/glows nos cantos em vez de `#111318` + grid radial; emblema PNG 108 sem auras/ondas; "AID Play" sem gradiente; tagline `bodyLarge`; badges sem separadores; loader ~347dp e ciclo de 350ms (`splash_screen.dart:56-66, 74-110, 112-162, 168-225`) |
+| 2 | `onboarding` | 90,0% / 78,5% 🟢 | E | Pill do topo teal em vez de `surface-container-high`; hero 210/raio 20 vs `aspect-4/3`/raio 12; mock cards sem subtítulo/bandeira/rotação; título 20 vs 24; CTA 54/raio 16 vs 48/raio 12 (`onboarding_screen.dart:62-85, 124-135, 171-198, 300-336`) |
+| 3 | `home` | 89,2% / 76,6% 🟢 | E | `SectionHeader` com padding 4 e chevron em toda ação; destaque 280×240 vs `w-[85%]`; populares em grade 2 col vs rail; top-rated 280 vs 176; sem barra de progresso em "Assistidos". **Chips em 2 linhas é captura antiga** — o código já usa 1 linha com scroll (`home_screen.dart:91-114, 175-228`; `section_header.dart:21-51`) |
+| 4 | `explore` | 87,6% / 71,9% 🟢 | E | Header sem busca/avatar; busca `OutlineInputBorder` raio 4 vs `surface-container-low` h-12 raio 12; labels acima vs inline; país/idioma como códigos crus (`us`, `eng`); contagem 16px quebrando em 2 linhas; `DropdownButton` vs pill; empty state sem "Reset Filters" (`explore_screen.dart:60-83, 109-162, 167-173, 247-287`) |
+| 5 | `category_details` | 86,9% / 68,7% 🟡 | **P** | Header sem voltar; hero sem foto/descrição; 12 chips de categoria+país vs só países + segmento de qualidade; cards sem 4K/programa/audiência/"Watch"; rodapé de jogos ausente. **Pill de contagem e coração já existem no código** (captura antiga) (`channel_list_screen.dart:94, 133-188, 208-279, 305-314`) |
+| 6 | `channel_details` | 66,3% / 49,6% 🟡 | **P** | **Captura anterior a `f108a9c`** (hero antigo). No código: hero full-bleed vs card com margem; sem `verified`/subtítulo; "Assistir" em estádio + botão extra "Adicionar à lista"; avaliações em `tertiary`/barras 5px; reviews sem estrelas; similares sem "Ver tudo"; seção "Fontes" extra (`channel_details_screen.dart:80-225, 301-415, 423-491`) |
+| 7 | `live_player` | 87,3% / 70,9% 🟢 | E | Ver seção detalhada abaixo |
+| 8 | `rate_review_modal` | 90,0% / 81,8% 🟢 | E | Sheet cobre a tela toda vs começar a ~25%; `surfaceContainerLow` vs `surfaceContainer`; header copy/estilo; "Limpar" `OutlinedButton` vs "Cancel" preenchido; "Enviar" em `primary` lavanda vs `primaryContainer`; rodapé abaixo da dobra. **Pílula de arraste já existe no código** (captura antiga) (`rate_review_modal.dart:166-207, 416-495`) |
+| 9 | `sign_in` | 92,9% / 86,4% 🟢 | E | Emblema 84/halo 120 vs 64 glass; card de sync sem dot; campos M3 outline vs preenchidos; "Pular" sem fundo; CTA 52/raio 14 vs 48/raio 12; social placeholders; card de convidado flat (`sign_in_screen.dart:128-338`; `auth_widgets.dart:24-74, 160-171`) |
+| 10 | `sign_up_register` | 89,7% / 80,0% 🟢 | E | Card de abertura flat vs mesh/eyebrow com ícone; chips em `Wrap` de 3 linhas vs linha com scroll; floating labels vs label acima; força sem painel/dot; checklist sem pills; `Switch` roxo vs teal; social placeholders; selo sem fundo (`sign_up_screen.dart:171-272, 274-317, 357-447`) |
+| 11 | `forgot_password` | 92,1% / 86,5% 🟢 | E | Título 20 vs 28; subtítulo fala em link vs código de 6 dígitos; campo outline vs preenchido; card de dica ganha título; hero quadrado vs círculos + ponto verde; alternativas sem chevron/"Fast"/QR; rodapé abaixo da dobra (`forgot_password_screen.dart:104-205`; `auth_widgets.dart:38-47, 81-139`) |
+| 12 | `email_verification` | 92,5% / 85,5% 🟢 | E | Pill "Verificar e-mail" vs "Step 2 of 2"; subtítulo link vs código; card de reenvio `AuthStatusCard` truncado; "Reenviar Reenviar" duplicado; selo de escudo flutuando solto (`Positioned(right: 78)`); slots 46×56 sem glow; bento `OutlinedButton`; promo genérica (`email_verification_screen.dart:177-360`; `auth_widgets.dart:49-65`) |
+| 13 | `history` | 89,3% / 79,8% 🟢 | ✅/⚠️ | `ListTile` transparente vs card com thumb 112×80 e badges; seção **"Continuar assistindo" extra** com barra fixa em 65% (`history_screen.dart:208-218, 331-390`); cor de grupo fixa; "Limpar" outlined; sheet sem título/blur (`:34-59, 292-324`) |
+| 14 | `profile` | 90,8% / 83,8% 🟢 | E | Card `surfaceContainer`/raio 16 vs `low`/raio 12; avatar 72 vs 80; identidade e-mail vs "@handle • Member since"; botões outlined vs preenchidos; stats sem cores; atividade da comunidade em fallback; grupos em `ListTile` isolados; "Sair" outlined (`profile_screen.dart:52-90, 184-204, 244-382`) |
+| 15 | `settings` | 89,8% / 77,5% 🟢 | ✅/⚠️ | Header sem voltar/avatar; banner sem nome/VIP/plano; títulos de seção sem ícone/badge; `SegmentedButton` seleciona em **teal** e "Automático" cortado; switches sem subtítulo; User-Agent em campo vs pill; Interface antes de Áudio; conta/sobre com chevrons (`settings_screen.dart:160-195, 217-255, 304-440, 447-543`) |
+| 16 | `ratings_reviews` | 85,8% / 70,8% 🟢 | E | Header sem voltar; identidade sem bandeira/LIVE/categoria; CTA em `primary` lavanda vs `primaryContainer`; **pills de aspectos já existem no código** (captura antiga); sort sem "Most Helpful"; estado vazio no lugar do feed; bento raio 20 vs 12; barra rápida plana (`ratings_reviews_screen.dart:73-77, 155-186, 257-431, 624-669`) |
+| 17 | `create_list` | 93,9% / 89,2% 🟢 | E* | **Captura inválida:** mostra o sheet "Adicionar à lista" sobre *Detalhes do canal* (com spinner), não o `CreateListSheet` (`add_to_list_sheet.dart:75, 91`). No código: sheet raio 28 vs 24; header sem ícone/fundo; contador "0/60"; `SegmentedButton` teal; CTA `primary` claro; card de lista M3 (`create_list_sheet.dart:95-198`; `lists_screen.dart:168-230`) |
+
+\* `create_list` mantém o veredito de código, mas **não tem evidência visual válida** nesta rodada.
+
+**Achados transversais (valem para várias telas):**
+
+1. **Botão de ação com token trocado.** A spec usa `primary-container` (violeta `#7657F6`) em CTAs; o app usa `FilledButton` padrão = `primary` (lavanda `#CABEFF`) em `rate_review_modal.dart:443`, `ratings_reviews_screen.dart:155` e `create_list_sheet.dart:181`. É o ajuste de maior impacto por linha de código.
+2. **`SegmentedButton` sem override de cor.** Seleção sai em `secondaryContainer` (teal) onde a spec pede violeta — `settings_screen.dart:525-543` e `create_list_sheet.dart:158-179`.
+3. **`InputDecoration` M3 outline** em todas as telas de formulário (sign in/up, forgot, OTP, busca do explore) onde a spec tem caixa preenchida sem borda. Corrigir no tema resolve 5 telas de uma vez.
+4. **Capturas defasadas** em `home`, `category_details`, `channel_details`, `rate_review_modal`, `ratings_reviews` e `create_list`. Antes de qualquer nova rodada de pixel-perfect, é preciso recapturar — hoje o diff mede código antigo (ou, no caso do `create_list`, outro fluxo).
+5. **Versão fixa no texto.** O splash e Configurações mostram `v1.0.0` porque `versionLabel` é string literal em `app_pt.arb:247` e `app_pt_BR.arb:247`, sem ligação com `pubspec.yaml` (build atual `1.0.1+2`).
+
+**Ações priorizadas (menor esforço → maior impacto):**
+
+1. Recapturar as 6 telas com evidência defasada/inválida e regerar `diff-report.md`.
+2. Ligar `versionLabel` à versão real do pacote (`package_info_plus` ou constante gerada).
+3. Centralizar no tema: CTA `primaryContainer`, `SegmentedButton` violeta, input preenchido — resolve divergências em ~8 telas.
+4. Só então atacar gaps estruturais por tela (`category_details`/`channel_details` continuam **P** por seções e dados ausentes).
+
+**Veredito:** nenhum veredito muda nesta rodada — **0 PF · 13 E · 3 P · 2 ✅/⚠️**. O que muda é a qualidade da evidência: o 🔴 do splash era captura preta, e 6 telas estão sendo medidas contra versões antigas do app.
+
 ## Auditoria de 03/12/2026 — player ao vivo em dispositivo real
 
 **Escopo:** `aid_play_live_player` (`PlayerScreen`) versus `specs/aid_play_live_player/{code.html,screen.png}`.

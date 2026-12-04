@@ -20,9 +20,9 @@ Gerado por `scripts/diff_screens.py` (tolerância ≤ 24/255).
 | `aid_play_settings` | 89.8% | 77.5% | 🟢 |
 | `aid_play_sign_in` | 92.9% | 86.4% | 🟢 |
 | `aid_play_sign_up_register` | 89.7% | 80.0% | 🟢 |
-| `aid_play_splash_screen` | 86.9% | 21.6% | 🔴 |
+| `aid_play_splash_screen` | 90.9% | 74.6% | 🟢 |
 
-**Média de similaridade:** 88.3%
+**Média de similaridade:** 88.5%
 
 Score alto não equivale a pixel-perfect: dados dinâmicos (catálogo,
 notas, histórico) e assets ausentes pesam no diff. Use o número para
