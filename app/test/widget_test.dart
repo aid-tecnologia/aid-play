@@ -1,3 +1,4 @@
+import 'package:aid_play/core/theme/app_colors.dart';
 import 'package:aid_play/features/catalog/application/catalog_providers.dart';
 import 'package:aid_play/features/catalog/domain/catalog_models.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -464,6 +465,36 @@ void main() {
     await tester.tap(find.text('Limpar').last);
     await settle(tester);
     expect(testHistory.entries, isEmpty);
+  });
+
+  testWidgets('histórico usa play violeta de alto contraste', (tester) async {
+    await pumpApp(
+      tester,
+      location: '/history',
+      history: [
+        HistoryEntry(
+          channelId: 'Globo.br',
+          name: 'Globo',
+          logo: '',
+          watchedAt: DateTime.now().toUtc(),
+        ),
+      ],
+    );
+    await settle(tester);
+
+    // O IconTheme do ListTile não pode apagar o ícone do play: o botão usa
+    // explicitamente primary-container + on-primary-container (spec).
+    final play = tester.widget<IconButton>(
+      find.widgetWithIcon(IconButton, Icons.play_arrow_rounded).first,
+    );
+    expect(
+      play.style?.foregroundColor?.resolve(const <WidgetState>{}),
+      AppColors.onPrimaryContainer,
+    );
+    expect(
+      play.style?.backgroundColor?.resolve(const <WidgetState>{}),
+      AppColors.primaryContainer,
+    );
   });
 
   testWidgets('perfil exibe estatísticas locais e abre configurações', (

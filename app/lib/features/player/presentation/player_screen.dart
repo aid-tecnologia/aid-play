@@ -530,6 +530,12 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
         children: [
           IconButton.filled(
             iconSize: 40,
+            // Violeta + ícone branco (DESIGN.md §Buttons), sem depender do
+            // IconTheme ambiente.
+            style: IconButton.styleFrom(
+              backgroundColor: colors.primaryContainer,
+              foregroundColor: colors.onPrimaryContainer,
+            ),
             onPressed: canPlay ? _startPlayback : null,
             tooltip: l10n.watchLive,
             icon: const Icon(Icons.play_arrow_rounded),

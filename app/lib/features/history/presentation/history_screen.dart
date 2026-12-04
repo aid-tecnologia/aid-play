@@ -238,6 +238,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
   }
 
   List<Widget> _buildGroups(List<HistoryEntry> items, AppLocalizations l10n) {
+    final colors = Theme.of(context).colorScheme;
     final now = DateTime.now();
     final groups = <int, List<HistoryEntry>>{};
     for (final entry in items) {
@@ -294,6 +295,13 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 IconButton.filled(
+                  // Spec: bg-primary-container + on-primary-container. Sem o
+                  // estilo explícito, o IconTheme do ListTile sobrescreve a
+                  // cor do ícone (fica claro sobre claro).
+                  style: IconButton.styleFrom(
+                    backgroundColor: colors.primaryContainer,
+                    foregroundColor: colors.onPrimaryContainer,
+                  ),
                   icon: const Icon(Icons.play_arrow_rounded),
                   onPressed: () => context.push('/channel/${entry.channelId}'),
                 ),

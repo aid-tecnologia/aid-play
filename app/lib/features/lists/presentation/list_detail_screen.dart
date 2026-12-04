@@ -105,6 +105,11 @@ class _ListDetailScreenState extends ConsumerState<ListDetailScreen> {
       title: Text(channel.name, maxLines: 1, overflow: TextOverflow.ellipsis),
       subtitle: Text(channel.country.toUpperCase()),
       trailing: IconButton.filled(
+        // Mesmo contraste do design system: violeta com ícone branco.
+        style: IconButton.styleFrom(
+          backgroundColor: colors.primaryContainer,
+          foregroundColor: colors.onPrimaryContainer,
+        ),
         icon: const Icon(Icons.add_rounded),
         tooltip: l10n.addToList,
         onPressed: () => _addChannel(context, ref, channel.id, l10n),
