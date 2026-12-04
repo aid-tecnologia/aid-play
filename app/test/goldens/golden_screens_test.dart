@@ -6,6 +6,7 @@ import 'package:aid_play/features/onboarding/presentation/onboarding_screen.dart
 import 'package:aid_play/features/settings/presentation/settings_screen.dart';
 import 'package:aid_play/features/splash/presentation/splash_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 import '../helpers/pump_app.dart';
 
@@ -21,6 +22,18 @@ import '../helpers/pump_app.dart';
 /// Regenerar: `flutter test --update-goldens test/goldens`.
 void main() {
   final skipOutsideMacOS = !Platform.isMacOS;
+
+  setUp(() {
+    // Sem isso o platform channel de versão não existe no teste e o splash
+    // renderiza apenas "v • AID Tecnologia".
+    PackageInfo.setMockInitialValues(
+      appName: 'AID Play',
+      packageName: 'com.aidtecnologia.aid_play',
+      version: '1.0.1',
+      buildNumber: '2',
+      buildSignature: '',
+    );
+  });
 
   Future<void> useCaptureSurface(WidgetTester tester) async {
     // Mesma superfície das capturas do emulador (1080×2400 @420dpi = 2.625).

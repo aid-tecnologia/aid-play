@@ -3,6 +3,7 @@ import 'package:aid_play/core/sync/user_sync_service.dart';
 import 'package:aid_play/features/auth/data/auth_providers.dart';
 import 'package:aid_play/features/catalog/application/catalog_providers.dart';
 import 'package:aid_play/l10n/app_localizations.dart';
+import 'package:aid_play/shared/utils/app_version.dart';
 import 'package:aid_play/shared/widgets/app_logo.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -430,10 +431,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   l10n.appName,
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
-                Text(
-                  l10n.versionLabel,
-                  style: Theme.of(context).textTheme.bodySmall
-                      ?.copyWith(color: colors.onSurfaceVariant),
+                FutureBuilder<String>(
+                  future: AppVersion.load(),
+                  builder: (context, snapshot) => Text(
+                    l10n.versionLabel(snapshot.data ?? 'v'),
+                    style: Theme.of(context).textTheme.bodySmall
+                        ?.copyWith(color: colors.onSurfaceVariant),
+                  ),
                 ),
               ],
             ),

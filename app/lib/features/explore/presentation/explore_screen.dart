@@ -77,7 +77,6 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                     );
                   },
                 ),
-                border: const OutlineInputBorder(),
                 contentPadding: const EdgeInsets.symmetric(vertical: 12),
               ),
             ),

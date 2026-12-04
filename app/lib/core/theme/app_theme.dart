@@ -99,6 +99,78 @@ class AppTheme {
         backgroundColor: AppColors.surface,
         indicatorColor: AppColors.primaryContainer,
       ),
+      // DESIGN.md §Buttons: primário é `primary-container` (#7657f6), raio 12
+      // e altura mínima de 48. Sem isso o M3 usa `primary` (lavanda).
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          backgroundColor: AppColors.primaryContainer,
+          foregroundColor: AppColors.onPrimaryContainer,
+          disabledBackgroundColor: AppColors.surfaceHigh,
+          disabledForegroundColor: AppColors.onSurfaceVariant,
+          minimumSize: const Size(64, 48),
+          textStyle: textTheme.labelLarge,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+        ),
+      ),
+      // Segmentos selecionados em violeta (spec), não no teal do gerador.
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: ButtonStyle(
+          backgroundColor: WidgetStateProperty.resolveWith(
+            (states) => states.contains(WidgetState.selected)
+                ? AppColors.primaryContainer
+                : AppColors.surfaceHigh,
+          ),
+          foregroundColor: WidgetStateProperty.resolveWith(
+            (states) => states.contains(WidgetState.selected)
+                ? AppColors.onPrimaryContainer
+                : AppColors.onSurface,
+          ),
+          side: const WidgetStatePropertyAll(
+            BorderSide(color: AppColors.outlineVariant),
+          ),
+        ),
+      ),
+      // Inputs do protótipo: caixa preenchida `surface-container-low`, raio 12,
+      // sem contorno; foco em violeta.
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: AppColors.surfaceLow,
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 14,
+        ),
+        hintStyle: textTheme.bodyMedium?.copyWith(
+          color: AppColors.onSurfaceVariant,
+        ),
+        labelStyle: textTheme.bodyMedium?.copyWith(
+          color: AppColors.onSurfaceVariant,
+        ),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: BorderSide.none,
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: BorderSide.none,
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(
+            color: AppColors.primaryContainer,
+            width: 1.5,
+          ),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: AppColors.error),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: AppColors.error, width: 1.5),
+        ),
+      ),
       // Pills do protótipo: formato estádio, sem check e com fundo violeta
       // quando selecionados.
       chipTheme: ChipThemeData(

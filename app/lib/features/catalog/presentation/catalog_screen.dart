@@ -35,7 +35,6 @@ class CatalogScreen extends ConsumerWidget {
               decoration: const InputDecoration(
                 hintText: 'Buscar canal',
                 prefixIcon: Icon(Icons.search_rounded),
-                border: OutlineInputBorder(),
               ),
               onChanged: (value) =>
                   ref.read(catalogQueryProvider.notifier).setSearch(value),

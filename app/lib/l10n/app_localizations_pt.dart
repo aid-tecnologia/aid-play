@@ -196,7 +196,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get syncingEpg => 'Sincronizando guia de programação...';
 
   @override
-  String get versionLabel => 'v1.0.0 • AID Tecnologia';
+  String versionLabel(String version) {
+    return '$version • AID Tecnologia';
+  }
 
   @override
   String get pillar01 => 'PILAR 01 • TV AO VIVO MUNDIAL';
@@ -953,7 +955,9 @@ class AppLocalizationsPt extends AppLocalizations {
       'Inícios de jogos e notícias urgentes';
 
   @override
-  String get aboutSubtitle => 'v2.4.0 (Build 412) • AID Tecnologia';
+  String aboutSubtitle(String version) {
+    return '$version • AID Tecnologia';
+  }
 
   @override
   String get shareProfile => 'Compartilhar perfil';
@@ -1197,7 +1201,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get syncingEpg => 'Sincronizando guia de programação...';
 
   @override
-  String get versionLabel => 'v1.0.0 • AID Tecnologia';
+  String versionLabel(String version) {
+    return '$version • AID Tecnologia';
+  }
 
   @override
   String get pillar01 => 'PILAR 01 • TV AO VIVO MUNDIAL';
@@ -1954,7 +1960,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
       'Inícios de jogos e notícias urgentes';
 
   @override
-  String get aboutSubtitle => 'v2.4.0 (Build 412) • AID Tecnologia';
+  String aboutSubtitle(String version) {
+    return '$version • AID Tecnologia';
+  }
 
   @override
   String get shareProfile => 'Compartilhar perfil';

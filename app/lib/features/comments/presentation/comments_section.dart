@@ -115,10 +115,7 @@ class _CommentsSectionState extends ConsumerState<CommentsSection> {
           maxLines: 4,
           maxLength: 500,
           autofocus: true,
-          decoration: InputDecoration(
-            hintText: l10n.commentHint,
-            border: const OutlineInputBorder(),
-          ),
+          decoration: InputDecoration(hintText: l10n.commentHint),
         ),
         actions: [
           TextButton(

@@ -244,9 +244,14 @@
   "@syncingEpg": {
     "description": "Mensagem de progresso da splash"
   },
-  "versionLabel": "v1.0.0 • AID Tecnologia",
+  "versionLabel": "{version} • AID Tecnologia",
   "@versionLabel": {
-    "description": "Versão exibida na splash"
+    "description": "Versão exibida na splash e nas configurações",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
   },
   "pillar01": "PILAR 01 • TV AO VIVO MUNDIAL",
   "@pillar01": {
@@ -913,201 +918,402 @@
     "description": "support"
   },
   "streamHighlights": "Destaques da transmissão",
-  "@streamHighlights": { "description": "streamHighlights" },
+  "@streamHighlights": {
+    "description": "streamHighlights"
+  },
   "reviewPublicNotice": "Sua avaliação será publicada publicamente seguindo as",
-  "@reviewPublicNotice": { "description": "reviewPublicNotice" },
+  "@reviewPublicNotice": {
+    "description": "reviewPublicNotice"
+  },
   "communityGuidelines": "Diretrizes da Comunidade",
-  "@communityGuidelines": { "description": "communityGuidelines" },
+  "@communityGuidelines": {
+    "description": "communityGuidelines"
+  },
   "postReview": "Publicar avaliação",
-  "@postReview": { "description": "postReview" },
+  "@postReview": {
+    "description": "postReview"
+  },
   "aspectStreamQuality": "Qualidade de transmissão",
-  "@aspectStreamQuality": { "description": "aspectStreamQuality" },
+  "@aspectStreamQuality": {
+    "description": "aspectStreamQuality"
+  },
   "aspectAudioSync": "Sincronização de áudio",
-  "@aspectAudioSync": { "description": "aspectAudioSync" },
+  "@aspectAudioSync": {
+    "description": "aspectAudioSync"
+  },
   "aspectContentNews": "Conteúdo e notícias",
-  "@aspectContentNews": { "description": "aspectContentNews" },
+  "@aspectContentNews": {
+    "description": "aspectContentNews"
+  },
   "cancel": "Cancelar",
-  "@cancel": { "description": "cancel" },
+  "@cancel": {
+    "description": "cancel"
+  },
   "exitAppTitle": "Sair do app?",
-  "@exitAppTitle": { "description": "exitAppTitle" },
+  "@exitAppTitle": {
+    "description": "exitAppTitle"
+  },
   "exitAppMessage": "Você realmente deseja fechar o AID Play?",
-  "@exitAppMessage": { "description": "exitAppMessage" },
+  "@exitAppMessage": {
+    "description": "exitAppMessage"
+  },
   "exitAppConfirm": "Sair",
-  "@exitAppConfirm": { "description": "exitAppConfirm" },
+  "@exitAppConfirm": {
+    "description": "exitAppConfirm"
+  },
   "tapToTag": "Toque para marcar",
-  "@tapToTag": { "description": "tapToTag" },
+  "@tapToTag": {
+    "description": "tapToTag"
+  },
   "includeDiagnostics": "Incluir diagnósticos",
-  "@includeDiagnostics": { "description": "includeDiagnostics" },
+  "@includeDiagnostics": {
+    "description": "includeDiagnostics"
+  },
   "diagnosticsBody": "1080p FHD • Android • Wi-Fi • 60fps",
-  "@diagnosticsBody": { "description": "diagnosticsBody" },
+  "@diagnosticsBody": {
+    "description": "diagnosticsBody"
+  },
   "sentimentPoor": "Transmissão instável",
-  "@sentimentPoor": { "description": "sentimentPoor" },
+  "@sentimentPoor": {
+    "description": "sentimentPoor"
+  },
   "sentimentNeedsImprovement": "Precisa melhorar",
-  "@sentimentNeedsImprovement": { "description": "sentimentNeedsImprovement" },
+  "@sentimentNeedsImprovement": {
+    "description": "sentimentNeedsImprovement"
+  },
   "sentimentAverage": "Qualidade média",
-  "@sentimentAverage": { "description": "sentimentAverage" },
+  "@sentimentAverage": {
+    "description": "sentimentAverage"
+  },
   "sentimentGreat": "Ótima imagem e som",
-  "@sentimentGreat": { "description": "sentimentGreat" },
+  "@sentimentGreat": {
+    "description": "sentimentGreat"
+  },
   "sentimentExcellent": "Excelente! Adorei a transmissão",
-  "@sentimentExcellent": { "description": "sentimentExcellent" },
+  "@sentimentExcellent": {
+    "description": "sentimentExcellent"
+  },
   "tagHighBitrate": "Alto bitrate (1080p)",
-  "@tagHighBitrate": { "description": "tagHighBitrate" },
+  "@tagHighBitrate": {
+    "description": "tagHighBitrate"
+  },
   "tagNoBuffering": "Sem buffering",
-  "@tagNoBuffering": { "description": "tagNoBuffering" },
+  "@tagNoBuffering": {
+    "description": "tagNoBuffering"
+  },
   "tagAudioSync": "Áudio sincronizado",
-  "@tagAudioSync": { "description": "tagAudioSync" },
+  "@tagAudioSync": {
+    "description": "tagAudioSync"
+  },
   "tagEpg": "Guia preciso",
-  "@tagEpg": { "description": "tagEpg" },
+  "@tagEpg": {
+    "description": "tagEpg"
+  },
   "tagFastLoading": "Carregamento rápido",
-  "@tagFastLoading": { "description": "tagFastLoading" },
+  "@tagFastLoading": {
+    "description": "tagFastLoading"
+  },
   "tagReliableAudio": "Áudio estável",
-  "@tagReliableAudio": { "description": "tagReliableAudio" },
+  "@tagReliableAudio": {
+    "description": "tagReliableAudio"
+  },
   "manageAccount": "Gerenciar conta",
-  "@manageAccount": { "description": "manageAccount" },
+  "@manageAccount": {
+    "description": "manageAccount"
+  },
   "balanced": "Equilibrado",
-  "@balanced": { "description": "balanced" },
+  "@balanced": {
+    "description": "balanced"
+  },
   "playerAmbience": "Ambiente do player",
-  "@playerAmbience": { "description": "playerAmbience" },
+  "@playerAmbience": {
+    "description": "playerAmbience"
+  },
   "oledPureBlack": "Preto puro OLED",
-  "@oledPureBlack": { "description": "oledPureBlack" },
+  "@oledPureBlack": {
+    "description": "oledPureBlack"
+  },
   "epgDensity": "Densidade da programação",
-  "@epgDensity": { "description": "epgDensity" },
+  "@epgDensity": {
+    "description": "epgDensity"
+  },
   "compact": "Compacta",
-  "@compact": { "description": "compact" },
+  "@compact": {
+    "description": "compact"
+  },
   "comfortable": "Confortável",
-  "@comfortable": { "description": "comfortable" },
+  "@comfortable": {
+    "description": "comfortable"
+  },
   "licenses": "Licenças",
-  "@licenses": { "description": "licenses" },
+  "@licenses": {
+    "description": "licenses"
+  },
   "customUserAgent": "User-Agent personalizado",
-  "@customUserAgent": { "description": "customUserAgent" },
+  "@customUserAgent": {
+    "description": "customUserAgent"
+  },
   "save": "Salvar",
-  "@save": { "description": "save" },
+  "@save": {
+    "description": "save"
+  },
   "audioSubtitles": "Áudio e legendas",
-  "@audioSubtitles": { "description": "audioSubtitles" },
+  "@audioSubtitles": {
+    "description": "audioSubtitles"
+  },
   "subtitleSize": "Tamanho da legenda",
-  "@subtitleSize": { "description": "subtitleSize" },
+  "@subtitleSize": {
+    "description": "subtitleSize"
+  },
   "subtitleFont": "Fonte da legenda",
-  "@subtitleFont": { "description": "subtitleFont" },
+  "@subtitleFont": {
+    "description": "subtitleFont"
+  },
   "subtitleScrim": "Fundo da legenda",
-  "@subtitleScrim": { "description": "subtitleScrim" },
+  "@subtitleScrim": {
+    "description": "subtitleScrim"
+  },
   "small": "Pequeno",
-  "@small": { "description": "small" },
+  "@small": {
+    "description": "small"
+  },
   "medium": "Médio",
-  "@medium": { "description": "medium" },
+  "@medium": {
+    "description": "medium"
+  },
   "large": "Grande",
-  "@large": { "description": "large" },
+  "@large": {
+    "description": "large"
+  },
   "addToFavorites": "Adicionar aos favoritos",
-  "@addToFavorites": { "description": "addToFavorites" },
+  "@addToFavorites": {
+    "description": "addToFavorites"
+  },
   "viewEpgGuide": "Ver programação do canal",
-  "@viewEpgGuide": { "description": "viewEpgGuide" },
+  "@viewEpgGuide": {
+    "description": "viewEpgGuide"
+  },
   "removeFromHistory": "Remover do histórico",
-  "@removeFromHistory": { "description": "removeFromHistory" },
+  "@removeFromHistory": {
+    "description": "removeFromHistory"
+  },
   "subtle": "Suave",
-  "@subtle": { "description": "subtle" },
+  "@subtle": {
+    "description": "subtle"
+  },
   "strong": "Forte",
-  "@strong": { "description": "strong" },
+  "@strong": {
+    "description": "strong"
+  },
   "exploreLiveTv": "Explorar TV ao vivo",
-  "@exploreLiveTv": { "description": "exploreLiveTv" },
+  "@exploreLiveTv": {
+    "description": "exploreLiveTv"
+  },
   "lowLatency1080p": "1080p baixa latência",
-  "@lowLatency1080p": { "description": "lowLatency1080p" },
+  "@lowLatency1080p": {
+    "description": "lowLatency1080p"
+  },
   "displayNameHelper": "Exibido nas suas avaliações públicas",
-  "@displayNameHelper": { "description": "displayNameHelper" },
+  "@displayNameHelper": {
+    "description": "displayNameHelper"
+  },
   "strongPassword": "Senha forte",
-  "@strongPassword": { "description": "strongPassword" },
+  "@strongPassword": {
+    "description": "strongPassword"
+  },
   "passwordLevel": "Nível {level} / 4",
   "@passwordLevel": {
     "description": "passwordLevel",
-    "placeholders": { "level": { "type": "int" } }
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
   },
   "atLeast8Chars": "Pelo menos 8 caracteres",
-  "@atLeast8Chars": { "description": "atLeast8Chars" },
+  "@atLeast8Chars": {
+    "description": "atLeast8Chars"
+  },
   "includesNumberOrSymbol": "Inclui número ou símbolo",
-  "@includesNumberOrSymbol": { "description": "includesNumberOrSymbol" },
+  "@includesNumberOrSymbol": {
+    "description": "includesNumberOrSymbol"
+  },
   "iAgreeTo": "Aceito os",
-  "@iAgreeTo": { "description": "iAgreeTo" },
+  "@iAgreeTo": {
+    "description": "iAgreeTo"
+  },
   "termsOfService": "Termos de Serviço",
-  "@termsOfService": { "description": "termsOfService" },
+  "@termsOfService": {
+    "description": "termsOfService"
+  },
   "andConjunction": "e",
-  "@andConjunction": { "description": "andConjunction" },
+  "@andConjunction": {
+    "description": "andConjunction"
+  },
   "matchAlerts": "Alertas de jogos e transmissões",
-  "@matchAlerts": { "description": "matchAlerts" },
+  "@matchAlerts": {
+    "description": "matchAlerts"
+  },
   "matchAlertsSubtitle": "Notificações de início e eventos esportivos ao vivo",
-  "@matchAlertsSubtitle": { "description": "matchAlertsSubtitle" },
+  "@matchAlertsSubtitle": {
+    "description": "matchAlertsSubtitle"
+  },
   "createFreeAccount": "Criar conta grátis",
-  "@createFreeAccount": { "description": "createFreeAccount" },
+  "@createFreeAccount": {
+    "description": "createFreeAccount"
+  },
   "registerWith": "Ou registre-se com",
-  "@registerWith": { "description": "registerWith" },
+  "@registerWith": {
+    "description": "registerWith"
+  },
   "encryptedPrivacy": "Ao se cadastrar, seus dados de visualização permanecem privados e criptografados sob os padrões da AID Tecnologia.",
-  "@encryptedPrivacy": { "description": "encryptedPrivacy" },
+  "@encryptedPrivacy": {
+    "description": "encryptedPrivacy"
+  },
   "close": "Fechar",
-  "@close": { "description": "close" },
+  "@close": {
+    "description": "close"
+  },
   "streamingNodeReady": "Nó de streaming pronto",
-  "@streamingNodeReady": { "description": "streamingNodeReady" },
+  "@streamingNodeReady": {
+    "description": "streamingNodeReady"
+  },
   "aidCloudSync": "AID Cloud Sync",
-  "@aidCloudSync": { "description": "aidCloudSync" },
+  "@aidCloudSync": {
+    "description": "aidCloudSync"
+  },
   "cloudSyncReadyBody": "Backup instantâneo pronto para mais de 12 feeds ao vivo de esportes e cinema",
-  "@cloudSyncReadyBody": { "description": "cloudSyncReadyBody" },
+  "@cloudSyncReadyBody": {
+    "description": "cloudSyncReadyBody"
+  },
   "signInToAidPlay": "Entrar no AID Play",
-  "@signInToAidPlay": { "description": "signInToAidPlay" },
+  "@signInToAidPlay": {
+    "description": "signInToAidPlay"
+  },
   "orContinueWith": "Ou continue com",
-  "@orContinueWith": { "description": "orContinueWith" },
+  "@orContinueWith": {
+    "description": "orContinueWith"
+  },
   "rememberDevice": "Lembrar dispositivo",
-  "@rememberDevice": { "description": "rememberDevice" },
+  "@rememberDevice": {
+    "description": "rememberDevice"
+  },
   "tvCode": "Código da TV",
-  "@tvCode": { "description": "tvCode" },
+  "@tvCode": {
+    "description": "tvCode"
+  },
   "browseAsGuest": "Navegar como convidado",
-  "@browseAsGuest": { "description": "browseAsGuest" },
+  "@browseAsGuest": {
+    "description": "browseAsGuest"
+  },
   "guestAccessBody": "Acesso instantâneo aos canais de transmissão não criptografados",
-  "@guestAccessBody": { "description": "guestAccessBody" },
+  "@guestAccessBody": {
+    "description": "guestAccessBody"
+  },
   "protectedBy": "Protegido pelo Protocolo de Segurança e Privacidade da AID Tecnologia",
-  "@protectedBy": { "description": "protectedBy" },
+  "@protectedBy": {
+    "description": "protectedBy"
+  },
   "outOfFive": "de 5.0",
-  "@outOfFive": { "description": "outOfFive" },
+  "@outOfFive": {
+    "description": "outOfFive"
+  },
   "lowestRating": "Menor nota",
-  "@lowestRating": { "description": "lowestRating" },
+  "@lowestRating": {
+    "description": "lowestRating"
+  },
   "syncActive": "Sincronização ativa",
-  "@syncActive": { "description": "syncActive" },
+  "@syncActive": {
+    "description": "syncActive"
+  },
   "manageSubscription": "Gerenciar assinatura",
-  "@manageSubscription": { "description": "manageSubscription" },
+  "@manageSubscription": {
+    "description": "manageSubscription"
+  },
   "proPlanAnnualActive": "Plano Pro AID (anual) • Ativo",
-  "@proPlanAnnualActive": { "description": "proPlanAnnualActive" },
+  "@proPlanAnnualActive": {
+    "description": "proPlanAnnualActive"
+  },
   "notificationPreferences": "Preferências de notificação",
-  "@notificationPreferences": { "description": "notificationPreferences" },
+  "@notificationPreferences": {
+    "description": "notificationPreferences"
+  },
   "notificationPreferencesSubtitle": "Inícios de jogos e notícias urgentes",
-  "@notificationPreferencesSubtitle": { "description": "notificationPreferencesSubtitle" },
-  "aboutSubtitle": "v2.4.0 (Build 412) • AID Tecnologia",
-  "@aboutSubtitle": { "description": "aboutSubtitle" },
+  "@notificationPreferencesSubtitle": {
+    "description": "notificationPreferencesSubtitle"
+  },
+  "aboutSubtitle": "{version} • AID Tecnologia",
+  "@aboutSubtitle": {
+    "description": "Versão exibida no perfil",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "shareProfile": "Compartilhar perfil",
-  "@shareProfile": { "description": "shareProfile" },
+  "@shareProfile": {
+    "description": "shareProfile"
+  },
   "audioSubtitlesSubtitle": "Português (BR) • Legendas ativadas",
-  "@audioSubtitlesSubtitle": { "description": "audioSubtitlesSubtitle" },
+  "@audioSubtitlesSubtitle": {
+    "description": "audioSubtitlesSubtitle"
+  },
   "checkSpam": "Verifique sua pasta de spam ou lixo eletrônico se não receber o e-mail em 2 minutos.",
-  "@checkSpam": { "description": "checkSpam" },
+  "@checkSpam": {
+    "description": "checkSpam"
+  },
   "tryAnotherWay": "ou tente outra forma",
-  "@tryAnotherWay": { "description": "tryAnotherWay" },
+  "@tryAnotherWay": {
+    "description": "tryAnotherWay"
+  },
   "magicLink": "Link mágico de uso único",
-  "@magicLink": { "description": "magicLink" },
+  "@magicLink": {
+    "description": "magicLink"
+  },
   "magicLinkBody": "Login instantâneo com um toque enviado por e-mail",
-  "@magicLinkBody": { "description": "magicLinkBody" },
+  "@magicLinkBody": {
+    "description": "magicLinkBody"
+  },
   "smsPhoneVerification": "Verificação por SMS",
-  "@smsPhoneVerification": { "description": "smsPhoneVerification" },
+  "@smsPhoneVerification": {
+    "description": "smsPhoneVerification"
+  },
   "smsPhoneVerificationBody": "Código para o número vinculado terminando em ••82",
-  "@smsPhoneVerificationBody": { "description": "smsPhoneVerificationBody" },
+  "@smsPhoneVerificationBody": {
+    "description": "smsPhoneVerificationBody"
+  },
   "connectAndroidTv": "Conectar via Android TV",
-  "@connectAndroidTv": { "description": "connectAndroidTv" },
+  "@connectAndroidTv": {
+    "description": "connectAndroidTv"
+  },
   "connectAndroidTvBody": "Escaneie o QR no seu AID Play box ativo",
-  "@connectAndroidTvBody": { "description": "connectAndroidTvBody" },
+  "@connectAndroidTvBody": {
+    "description": "connectAndroidTvBody"
+  },
   "rememberPassword": "Lembrou a senha?",
-  "@rememberPassword": { "description": "rememberPassword" },
+  "@rememberPassword": {
+    "description": "rememberPassword"
+  },
   "backToSignIn": "Voltar para entrar",
-  "@backToSignIn": { "description": "backToSignIn" },
+  "@backToSignIn": {
+    "description": "backToSignIn"
+  },
   "needHelp": "Ainda com problemas?",
-  "@needHelp": { "description": "needHelp" },
+  "@needHelp": {
+    "description": "needHelp"
+  },
   "contactSupport": "Falar com o suporte AID",
-  "@contactSupport": { "description": "contactSupport" },
+  "@contactSupport": {
+    "description": "contactSupport"
+  },
   "resendIn": "Reenviar em {seconds}s",
   "@resendIn": {
     "description": "resendIn",
-    "placeholders": { "seconds": { "type": "int" } }
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
   }
 }

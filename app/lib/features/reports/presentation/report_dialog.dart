@@ -151,7 +151,6 @@ class _ReportDialogState extends ConsumerState<ReportDialog> {
               decoration: InputDecoration(
                 labelText: l10n.description,
                 hintText: l10n.commentHint,
-                border: const OutlineInputBorder(),
               ),
             ),
           ],

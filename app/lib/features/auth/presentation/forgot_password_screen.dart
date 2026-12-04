@@ -157,7 +157,6 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                   decoration: InputDecoration(
                     labelText: l10n.email,
                     prefixIcon: const Icon(Icons.mail_outline_rounded),
-                    border: const OutlineInputBorder(),
                     suffixIcon: IconButton(
                       icon: const Icon(Icons.cancel_outlined),
                       onPressed: () => _emailController.clear(),

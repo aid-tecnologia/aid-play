@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/storage/storage_providers.dart';
+import '../../../shared/utils/app_version.dart';
 import '../../../shared/widgets/app_logo.dart';
 
 /// Splash fiel ao protótipo `aid_play_splash_screen`.
@@ -234,12 +235,17 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                             ),
                             const SizedBox(width: 6),
                             Flexible(
-                              child: Text(
-                                l10n.versionLabel,
-                                style: Theme.of(context).textTheme.bodySmall
-                                    ?.copyWith(color: colors.onSurfaceVariant),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
+                              child: FutureBuilder<String>(
+                                future: AppVersion.load(),
+                                builder: (context, snapshot) => Text(
+                                  l10n.versionLabel(snapshot.data ?? 'v'),
+                                  style: Theme.of(context).textTheme.bodySmall
+                                      ?.copyWith(
+                                        color: colors.onSurfaceVariant,
+                                      ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
                               ),
                             ),
                           ],

@@ -6,6 +6,7 @@ import 'package:aid_play/features/favorites/data/favorites_providers.dart';
 import 'package:aid_play/features/history/data/history_providers.dart';
 import 'package:aid_play/features/ratings/data/rating_providers.dart';
 import 'package:aid_play/l10n/app_localizations.dart';
+import 'package:aid_play/shared/utils/app_version.dart';
 import 'package:aid_play/shared/widgets/app_logo.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -362,7 +363,9 @@ class ProfileScreen extends ConsumerWidget {
             child: _InfoCard(
               icon: Icons.info_outline_rounded,
               title: l10n.aboutLegal,
-              subtitle: l10n.aboutSubtitle,
+              subtitle: l10n.aboutSubtitle(
+                ref.watch(appVersionProvider).value ?? 'v',
+              ),
               onTap: () => context.push('/settings'),
             ),
           ),

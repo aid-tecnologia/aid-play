@@ -182,7 +182,6 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                 decoration: InputDecoration(
                   labelText: l10n.email,
                   prefixIcon: const Icon(Icons.alternate_email_rounded),
-                  border: const OutlineInputBorder(),
                 ),
               ),
               const SizedBox(height: 16),
@@ -193,7 +192,6 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                 decoration: InputDecoration(
                   labelText: l10n.password,
                   prefixIcon: const Icon(Icons.lock_outline_rounded),
-                  border: const OutlineInputBorder(),
                   suffixIcon: IconButton(
                     icon: Icon(
                       _obscurePassword

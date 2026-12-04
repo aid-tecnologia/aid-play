@@ -463,11 +463,11 @@ abstract class AppLocalizations {
   /// **'Sincronizando guia de programação...'**
   String get syncingEpg;
 
-  /// Versão exibida na splash
+  /// Versão exibida na splash e nas configurações
   ///
   /// In pt, this message translates to:
-  /// **'v1.0.0 • AID Tecnologia'**
-  String get versionLabel;
+  /// **'{version} • AID Tecnologia'**
+  String versionLabel(String version);
 
   /// Eyebrow do onboarding 1
   ///
@@ -1945,11 +1945,11 @@ abstract class AppLocalizations {
   /// **'Inícios de jogos e notícias urgentes'**
   String get notificationPreferencesSubtitle;
 
-  /// aboutSubtitle
+  /// Versão exibida no perfil
   ///
   /// In pt, this message translates to:
-  /// **'v2.4.0 (Build 412) • AID Tecnologia'**
-  String get aboutSubtitle;
+  /// **'{version} • AID Tecnologia'**
+  String aboutSubtitle(String version);
 
   /// shareProfile
   ///
