@@ -39,7 +39,6 @@ class ProfileScreen extends ConsumerWidget {
       appBar: AidAppBar(
         title: l10n.profile,
         showLogo: true,
-        showSearch: true,
         showAvatar: true,
         onAvatar: () {},
       ),

@@ -52,14 +52,31 @@ class CatalogQueryNotifier extends Notifier<CatalogQuery> {
   @override
   CatalogQuery build() => const CatalogQuery();
 
-  void setCountry(String? value) =>
-      state = state.copyWith(country: value, offset: 0);
+  // `copyWith` não limpa campos nulos (usa `??`), então os filtros são
+  // reescritos por completo para permitir voltar ao "Todos" (ADR-011).
+  void setCountry(String? value) => state = CatalogQuery(
+    country: value,
+    language: state.language,
+    category: state.category,
+    search: state.search,
+    limit: state.limit,
+  );
 
-  void setLanguage(String? value) =>
-      state = state.copyWith(language: value, offset: 0);
+  void setLanguage(String? value) => state = CatalogQuery(
+    language: value,
+    country: state.country,
+    category: state.category,
+    search: state.search,
+    limit: state.limit,
+  );
 
-  void setCategory(String? value) =>
-      state = state.copyWith(category: value, offset: 0);
+  void setCategory(String? value) => state = CatalogQuery(
+    category: value,
+    country: state.country,
+    language: state.language,
+    search: state.search,
+    limit: state.limit,
+  );
 
   void setSearch(String value) =>
       state = state.copyWith(search: value, offset: 0);

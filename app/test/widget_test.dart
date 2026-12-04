@@ -92,6 +92,34 @@ void main() {
     expect(find.text('Globo'), findsNothing);
   });
 
+  testWidgets('explorar volta ao filtro Todos', (tester) async {
+    await pumpApp(tester, location: '/explore');
+    await settle(tester);
+
+    // Sem filtro: os dois canais do catálogo fake.
+    expect(find.textContaining('2 canais encontrados'), findsOneWidget);
+
+    // Filtra por país dos EUA: só a CNN.
+    await tester.tap(find.widgetWithText(FilterChip, 'us').first);
+    await settle(tester);
+    expect(find.textContaining('1 canais encontrados'), findsOneWidget);
+
+    // "Todos" da linha de país limpa o filtro (bug de copyWith com nulos).
+    await tester.tap(find.widgetWithText(FilterChip, 'Todos').at(1));
+    await settle(tester);
+    expect(find.textContaining('2 canais encontrados'), findsOneWidget);
+  });
+
+  testWidgets('explorar mostra só a lupa do campo (sem busca na AppBar)', (
+    tester,
+  ) async {
+    await pumpApp(tester, location: '/explore');
+    await settle(tester);
+
+    // Só o prefixIcon do TextField; a AppBar não repete o ícone (ADR-011).
+    expect(find.byIcon(Icons.search_rounded), findsOneWidget);
+  });
+
   testWidgets('detalhes do canal exibem as transmissões', (tester) async {
     await pumpApp(tester, location: '/channel/Globo.br');
     await settle(tester);

@@ -119,12 +119,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
     final last = ref.watch(lastWatchedProvider);
 
     return Scaffold(
-      appBar: AidAppBar(
-        title: l10n.history,
-        showLogo: true,
-        showSearch: true,
-        showAvatar: true,
-      ),
+      appBar: AidAppBar(title: l10n.history, showLogo: true, showAvatar: true),
       body: history.when(
         loading: () => const LoadingState(),
         error: (error, _) => ErrorState(message: l10n.errorGeneric),
