@@ -5,6 +5,8 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../shared/widgets/back_guard.dart';
+
 /// Navegação inferior com as 5 abas do plano.
 ///
 /// O botão voltar: dentro do app sempre retorna à tela anterior (as
@@ -31,25 +33,7 @@ class _MainShellState extends State<MainShell> {
     }
 
     // Na home, confirmar antes de fechar o app.
-    final l10n = AppLocalizations.of(context)!;
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(l10n.exitAppTitle),
-        content: Text(l10n.exitAppMessage),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: Text(l10n.cancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: Text(l10n.exitAppConfirm),
-          ),
-        ],
-      ),
-    );
-    if (confirmed == true) {
+    if (await confirmExitApp(context)) {
       await SystemNavigator.pop();
     }
   }

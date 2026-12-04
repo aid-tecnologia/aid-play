@@ -10,6 +10,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../shared/widgets/app_logo.dart';
+import '../../../shared/widgets/back_guard.dart';
 
 import 'auth_widgets.dart';
 
@@ -132,317 +133,323 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
-    return Scaffold(
-      appBar: AppBar(
-        titleSpacing: 8,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new_rounded),
-          onPressed: () => context.go('/sign-in'),
-        ),
-        title: Row(
-          children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(8),
-              child: const AppLogo(size: 30),
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(
-                '${l10n.appName} • ${l10n.signUp}',
-                overflow: TextOverflow.ellipsis,
-                style: textTheme.titleMedium,
+    return BackGuard(
+      fallbackLocation: '/sign-in',
+      child: Scaffold(
+        appBar: AppBar(
+          titleSpacing: 8,
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back_ios_new_rounded),
+            onPressed: () => context.go('/sign-in'),
+          ),
+          title: Row(
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: const AppLogo(size: 30),
               ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  '${l10n.appName} • ${l10n.signUp}',
+                  overflow: TextOverflow.ellipsis,
+                  style: textTheme.titleMedium,
+                ),
+              ),
+            ],
+          ),
+          actions: [
+            IconButton(
+              icon: const Icon(Icons.help_outline_rounded),
+              onPressed: () {},
             ),
           ],
         ),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.help_outline_rounded),
-            onPressed: () {},
-          ),
-        ],
-      ),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Container(
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: colors.surfaceContainerLow,
-                  borderRadius: BorderRadius.circular(18),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      l10n.signUp.toUpperCase(),
-                      style: textTheme.labelMedium?.copyWith(
-                        color: colors.primary,
-                        letterSpacing: 1,
+        body: SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: colors.surfaceContainerLow,
+                    borderRadius: BorderRadius.circular(18),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.signUp.toUpperCase(),
+                        style: textTheme.labelMedium?.copyWith(
+                          color: colors.primary,
+                          letterSpacing: 1,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(l10n.createAccount, style: textTheme.headlineSmall),
-                    const SizedBox(height: 8),
-                    Text(
-                      l10n.enterDetails,
-                      style: textTheme.bodyMedium?.copyWith(
-                        color: colors.onSurfaceVariant,
+                      const SizedBox(height: 8),
+                      Text(l10n.createAccount, style: textTheme.headlineSmall),
+                      const SizedBox(height: 8),
+                      Text(
+                        l10n.enterDetails,
+                        style: textTheme.bodyMedium?.copyWith(
+                          color: colors.onSurfaceVariant,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 12),
-                    Wrap(
-                      spacing: 8,
-                      children: [
-                        Chip(
-                          label: Text(l10n.viewerRatings),
-                          avatar: Icon(
-                            Icons.star_outline_rounded,
-                            size: 16,
-                            color: colors.tertiary,
-                          ),
-                        ),
-                        Chip(
-                          label: Text(l10n.cloudSync),
-                          avatar: Icon(
-                            Icons.cloud_sync_rounded,
-                            size: 16,
-                            color: colors.primary,
-                          ),
-                        ),
-                        Chip(
-                          label: Text(l10n.lowLatency1080p),
-                          avatar: Icon(
-                            Icons.bolt_rounded,
-                            size: 16,
-                            color: colors.secondary,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 24),
-              TextField(
-                key: const Key('sign-up-name'),
-                controller: _nameController,
-                textCapitalization: TextCapitalization.words,
-                decoration: InputDecoration(
-                  labelText: l10n.displayName,
-                  helperText: l10n.displayNameHelper,
-                  prefixIcon: const Icon(Icons.person_outline_rounded),
-                ),
-              ),
-              const SizedBox(height: 16),
-              TextField(
-                key: const Key('sign-up-email'),
-                controller: _emailController,
-                keyboardType: TextInputType.emailAddress,
-                autocorrect: false,
-                decoration: InputDecoration(
-                  labelText: l10n.email,
-                  prefixIcon: const Icon(Icons.mail_outline_rounded),
-                ),
-              ),
-              const SizedBox(height: 16),
-              TextField(
-                key: const Key('sign-up-password'),
-                controller: _passwordController,
-                obscureText: _obscurePassword,
-                decoration: InputDecoration(
-                  labelText: l10n.password,
-                  prefixIcon: const Icon(Icons.lock_outline_rounded),
-                  suffixIcon: IconButton(
-                    icon: Icon(
-                      _obscurePassword
-                          ? Icons.visibility_outlined
-                          : Icons.visibility_off_outlined,
-                    ),
-                    onPressed: () =>
-                        setState(() => _obscurePassword = !_obscurePassword),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 12),
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      l10n.strongPassword,
-                      style: textTheme.bodySmall?.copyWith(
-                        color: colors.onSurfaceVariant,
-                      ),
-                    ),
-                  ),
-                  Text(
-                    l10n.passwordLevel(_passwordScore),
-                    style: textTheme.labelSmall?.copyWith(
-                      color: colors.primary,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 6),
-              Row(
-                children: List.generate(4, (index) {
-                  final filled = _passwordScore > index;
-                  return Expanded(
-                    child: Container(
-                      margin: const EdgeInsets.only(right: 4),
-                      height: 5,
-                      decoration: BoxDecoration(
-                        color: filled
-                            ? (index < 2
-                                  ? colors.secondary
-                                  : colors.primaryContainer)
-                            : colors.surfaceContainerHighest,
-                        borderRadius: BorderRadius.circular(9999),
-                      ),
-                    ),
-                  );
-                }),
-              ),
-              const SizedBox(height: 10),
-              _PasswordRule(label: l10n.atLeast8Chars, met: _hasMinLength),
-              _PasswordRule(
-                label: l10n.includesNumberOrSymbol,
-                met: _hasNumberOrSymbol,
-              ),
-              const SizedBox(height: 12),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Checkbox(
-                    value: _acceptedTerms,
-                    onChanged: (value) =>
-                        setState(() => _acceptedTerms = value ?? false),
-                  ),
-                  Expanded(
-                    child: Wrap(
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [
-                        Text(
-                          l10n.iAgreeTo,
-                          style: textTheme.bodySmall?.copyWith(
-                            color: colors.onSurfaceVariant,
-                          ),
-                        ),
-                        _InlineLink(
-                          label: l10n.termsOfService,
-                          onTap: () => _showLegal(l10n.termsOfService),
-                        ),
-                        Text(
-                          l10n.andConjunction,
-                          style: textTheme.bodySmall?.copyWith(
-                            color: colors.onSurfaceVariant,
-                          ),
-                        ),
-                        _InlineLink(
-                          label: l10n.privacyPolicy,
-                          onTap: () => _showLegal(l10n.privacyPolicy),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 4),
-              Container(
-                padding: const EdgeInsets.fromLTRB(12, 10, 6, 10),
-                decoration: BoxDecoration(
-                  color: colors.surfaceContainerLow,
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                child: Row(
-                  children: [
-                    Icon(Icons.sports_soccer_rounded, color: colors.secondary),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                      const SizedBox(height: 12),
+                      Wrap(
+                        spacing: 8,
                         children: [
-                          Text(l10n.matchAlerts, style: textTheme.titleSmall),
-                          Text(
-                            l10n.matchAlertsSubtitle,
-                            style: textTheme.bodySmall?.copyWith(
-                              color: colors.onSurfaceVariant,
+                          Chip(
+                            label: Text(l10n.viewerRatings),
+                            avatar: Icon(
+                              Icons.star_outline_rounded,
+                              size: 16,
+                              color: colors.tertiary,
+                            ),
+                          ),
+                          Chip(
+                            label: Text(l10n.cloudSync),
+                            avatar: Icon(
+                              Icons.cloud_sync_rounded,
+                              size: 16,
+                              color: colors.primary,
+                            ),
+                          ),
+                          Chip(
+                            label: Text(l10n.lowLatency1080p),
+                            avatar: Icon(
+                              Icons.bolt_rounded,
+                              size: 16,
+                              color: colors.secondary,
                             ),
                           ),
                         ],
                       ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 24),
+                TextField(
+                  key: const Key('sign-up-name'),
+                  controller: _nameController,
+                  textCapitalization: TextCapitalization.words,
+                  decoration: InputDecoration(
+                    labelText: l10n.displayName,
+                    helperText: l10n.displayNameHelper,
+                    prefixIcon: const Icon(Icons.person_outline_rounded),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                TextField(
+                  key: const Key('sign-up-email'),
+                  controller: _emailController,
+                  keyboardType: TextInputType.emailAddress,
+                  autocorrect: false,
+                  decoration: InputDecoration(
+                    labelText: l10n.email,
+                    prefixIcon: const Icon(Icons.mail_outline_rounded),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                TextField(
+                  key: const Key('sign-up-password'),
+                  controller: _passwordController,
+                  obscureText: _obscurePassword,
+                  decoration: InputDecoration(
+                    labelText: l10n.password,
+                    prefixIcon: const Icon(Icons.lock_outline_rounded),
+                    suffixIcon: IconButton(
+                      icon: Icon(
+                        _obscurePassword
+                            ? Icons.visibility_outlined
+                            : Icons.visibility_off_outlined,
+                      ),
+                      onPressed: () =>
+                          setState(() => _obscurePassword = !_obscurePassword),
                     ),
-                    Switch(
-                      value: _alertsEnabled,
-                      onChanged: (value) =>
-                          setState(() => _alertsEnabled = value),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        l10n.strongPassword,
+                        style: textTheme.bodySmall?.copyWith(
+                          color: colors.onSurfaceVariant,
+                        ),
+                      ),
+                    ),
+                    Text(
+                      l10n.passwordLevel(_passwordScore),
+                      style: textTheme.labelSmall?.copyWith(
+                        color: colors.primary,
+                      ),
                     ),
                   ],
                 ),
-              ),
-              if (_error != null) ...[
-                AuthErrorBanner(message: _error!),
+                const SizedBox(height: 6),
+                Row(
+                  children: List.generate(4, (index) {
+                    final filled = _passwordScore > index;
+                    return Expanded(
+                      child: Container(
+                        margin: const EdgeInsets.only(right: 4),
+                        height: 5,
+                        decoration: BoxDecoration(
+                          color: filled
+                              ? (index < 2
+                                    ? colors.secondary
+                                    : colors.primaryContainer)
+                              : colors.surfaceContainerHighest,
+                          borderRadius: BorderRadius.circular(9999),
+                        ),
+                      ),
+                    );
+                  }),
+                ),
+                const SizedBox(height: 10),
+                _PasswordRule(label: l10n.atLeast8Chars, met: _hasMinLength),
+                _PasswordRule(
+                  label: l10n.includesNumberOrSymbol,
+                  met: _hasNumberOrSymbol,
+                ),
                 const SizedBox(height: 12),
-              ],
-              AuthPrimaryButton(
-                label: l10n.createFreeAccount,
-                loading: _loading,
-                onPressed: _submit,
-              ),
-              const SizedBox(height: 24),
-              AuthDivider(label: l10n.registerWith),
-              const SizedBox(height: 12),
-              Row(
-                children: [
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: null,
-                      child: const Text('Google'),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Checkbox(
+                      value: _acceptedTerms,
+                      onChanged: (value) =>
+                          setState(() => _acceptedTerms = value ?? false),
                     ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: null,
-                      child: const Text('Apple'),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 20),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(l10n.haveAccount, style: textTheme.bodyMedium),
-                  TextButton(
-                    onPressed: () => context.go('/sign-in'),
-                    child: Text(l10n.signIn),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 8),
-              Row(
-                children: [
-                  Icon(
-                    Icons.lock_person_rounded,
-                    size: 16,
-                    color: colors.onSurfaceVariant,
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      l10n.encryptedPrivacy,
-                      style: textTheme.labelSmall?.copyWith(
-                        color: colors.onSurfaceVariant,
+                    Expanded(
+                      child: Wrap(
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          Text(
+                            l10n.iAgreeTo,
+                            style: textTheme.bodySmall?.copyWith(
+                              color: colors.onSurfaceVariant,
+                            ),
+                          ),
+                          _InlineLink(
+                            label: l10n.termsOfService,
+                            onTap: () => _showLegal(l10n.termsOfService),
+                          ),
+                          Text(
+                            l10n.andConjunction,
+                            style: textTheme.bodySmall?.copyWith(
+                              color: colors.onSurfaceVariant,
+                            ),
+                          ),
+                          _InlineLink(
+                            label: l10n.privacyPolicy,
+                            onTap: () => _showLegal(l10n.privacyPolicy),
+                          ),
+                        ],
                       ),
                     ),
+                  ],
+                ),
+                const SizedBox(height: 4),
+                Container(
+                  padding: const EdgeInsets.fromLTRB(12, 10, 6, 10),
+                  decoration: BoxDecoration(
+                    color: colors.surfaceContainerLow,
+                    borderRadius: BorderRadius.circular(14),
                   ),
+                  child: Row(
+                    children: [
+                      Icon(
+                        Icons.sports_soccer_rounded,
+                        color: colors.secondary,
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(l10n.matchAlerts, style: textTheme.titleSmall),
+                            Text(
+                              l10n.matchAlertsSubtitle,
+                              style: textTheme.bodySmall?.copyWith(
+                                color: colors.onSurfaceVariant,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Switch(
+                        value: _alertsEnabled,
+                        onChanged: (value) =>
+                            setState(() => _alertsEnabled = value),
+                      ),
+                    ],
+                  ),
+                ),
+                if (_error != null) ...[
+                  AuthErrorBanner(message: _error!),
+                  const SizedBox(height: 12),
                 ],
-              ),
-            ],
+                AuthPrimaryButton(
+                  label: l10n.createFreeAccount,
+                  loading: _loading,
+                  onPressed: _submit,
+                ),
+                const SizedBox(height: 24),
+                AuthDivider(label: l10n.registerWith),
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    Expanded(
+                      child: OutlinedButton(
+                        onPressed: null,
+                        child: const Text('Google'),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: OutlinedButton(
+                        onPressed: null,
+                        child: const Text('Apple'),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 20),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(l10n.haveAccount, style: textTheme.bodyMedium),
+                    TextButton(
+                      onPressed: () => context.go('/sign-in'),
+                      child: Text(l10n.signIn),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Icon(
+                      Icons.lock_person_rounded,
+                      size: 16,
+                      color: colors.onSurfaceVariant,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        l10n.encryptedPrivacy,
+                        style: textTheme.labelSmall?.copyWith(
+                          color: colors.onSurfaceVariant,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       ),

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/storage/storage_providers.dart';
+import '../../../shared/widgets/back_guard.dart';
 
 /// Onboarding de 3 páginas fiel ao protótipo `aid_play_onboarding`.
 class OnboardingScreen extends ConsumerStatefulWidget {
@@ -56,176 +57,180 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       (l10n.onboarding3Title, l10n.onboarding3Body, l10n.pillar03),
     ];
 
-    return Scaffold(
-      appBar: AppBar(
-        titleSpacing: 16,
-        title: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-          decoration: BoxDecoration(
-            color: colors.secondaryContainer,
-            borderRadius: BorderRadius.circular(9999),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 8,
-                height: 8,
-                decoration: const BoxDecoration(
-                  color: Color(0xFF44DDBC),
-                  shape: BoxShape.circle,
+    return BackGuard(
+      child: Scaffold(
+        appBar: AppBar(
+          titleSpacing: 16,
+          title: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            decoration: BoxDecoration(
+              color: colors.secondaryContainer,
+              borderRadius: BorderRadius.circular(9999),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 8,
+                  height: 8,
+                  decoration: const BoxDecoration(
+                    color: Color(0xFF44DDBC),
+                    shape: BoxShape.circle,
+                  ),
                 ),
-              ),
-              const SizedBox(width: 8),
-              Text(
-                l10n.appName.toUpperCase(),
-                style: Theme.of(context).textTheme.labelLarge
-                    ?.copyWith(color: colors.onSecondaryContainer),
-              ),
-            ],
+                const SizedBox(width: 8),
+                Text(
+                  l10n.appName.toUpperCase(),
+                  style: Theme.of(context).textTheme.labelLarge
+                      ?.copyWith(color: colors.onSecondaryContainer),
+                ),
+              ],
+            ),
           ),
+          actions: [TextButton(onPressed: _finish, child: Text(l10n.skip))],
         ),
-        actions: [TextButton(onPressed: _finish, child: Text(l10n.skip))],
-      ),
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-          child: Column(
-            children: [
-              Expanded(
-                child: PageView.builder(
-                  controller: _controller,
-                  onPageChanged: (index) => setState(() => _page = index),
-                  itemCount: pillars.length,
-                  itemBuilder: (context, index) {
-                    final item = pillars[index];
-                    return SingleChildScrollView(
-                      physics: const ClampingScrollPhysics(),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          _HeroCollage(
-                            l10n: l10n,
-                            colors: colors,
-                            index: index,
-                          ),
-                          const SizedBox(height: 20),
-                          Text(
-                            item.$3,
-                            textAlign: TextAlign.center,
-                            style: Theme.of(context).textTheme.labelLarge
-                                ?.copyWith(
-                                  color: colors.primary,
-                                  letterSpacing: 1,
-                                ),
-                          ),
-                          const SizedBox(height: 12),
-                          Text(
-                            item.$1,
-                            textAlign: TextAlign.center,
-                            style: Theme.of(context).textTheme.headlineMedium,
-                          ),
-                          const SizedBox(height: 12),
-                          Text(
-                            item.$2,
-                            textAlign: TextAlign.center,
-                            style: Theme.of(context).textTheme.bodyLarge
-                                ?.copyWith(color: colors.onSurfaceVariant),
-                          ),
-                        ],
-                      ),
-                    );
-                  },
-                ),
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: List.generate(
-                  pillars.length,
-                  (index) => Semantics(
-                    button: true,
-                    label: '${index + 1}',
-                    child: GestureDetector(
-                      key: Key('onboarding-dot-$index'),
-                      onTap: () => _goTo(index),
-                      behavior: HitTestBehavior.opaque,
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 200),
-                        margin: const EdgeInsets.symmetric(horizontal: 4),
-                        padding: const EdgeInsets.symmetric(vertical: 8),
-                        width: index == _page ? 24 : 8,
-                        height: 8,
-                        decoration: BoxDecoration(
-                          color: index == _page
-                              ? colors.primary
-                              : colors.surfaceContainerHighest,
-                          borderRadius: BorderRadius.circular(9999),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 24),
-              SizedBox(
-                width: double.infinity,
-                height: 54,
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [
-                        colors.primaryContainer,
-                        colors.secondaryContainer,
-                      ],
-                    ),
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  child: Material(
-                    color: Colors.transparent,
-                    child: InkWell(
-                      key: const Key('onboarding-continue'),
-                      onTap: _next,
-                      borderRadius: BorderRadius.circular(16),
-                      child: Center(
-                        child: Row(
+        body: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+            child: Column(
+              children: [
+                Expanded(
+                  child: PageView.builder(
+                    controller: _controller,
+                    onPageChanged: (index) => setState(() => _page = index),
+                    itemCount: pillars.length,
+                    itemBuilder: (context, index) {
+                      final item = pillars[index];
+                      return SingleChildScrollView(
+                        physics: const ClampingScrollPhysics(),
+                        child: Column(
                           mainAxisSize: MainAxisSize.min,
+                          mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Text(
-                              _page == pillars.length - 1
-                                  ? l10n.getStarted
-                                  : l10n.continueLabel,
-                              style: Theme.of(context).textTheme.titleMedium
-                                  ?.copyWith(color: colors.onPrimaryContainer),
+                            _HeroCollage(
+                              l10n: l10n,
+                              colors: colors,
+                              index: index,
                             ),
-                            const SizedBox(width: 8),
-                            Icon(
-                              Icons.arrow_forward_rounded,
-                              color: colors.onPrimaryContainer,
+                            const SizedBox(height: 20),
+                            Text(
+                              item.$3,
+                              textAlign: TextAlign.center,
+                              style: Theme.of(context).textTheme.labelLarge
+                                  ?.copyWith(
+                                    color: colors.primary,
+                                    letterSpacing: 1,
+                                  ),
+                            ),
+                            const SizedBox(height: 12),
+                            Text(
+                              item.$1,
+                              textAlign: TextAlign.center,
+                              style: Theme.of(context).textTheme.headlineMedium,
+                            ),
+                            const SizedBox(height: 12),
+                            Text(
+                              item.$2,
+                              textAlign: TextAlign.center,
+                              style: Theme.of(context).textTheme.bodyLarge
+                                  ?.copyWith(color: colors.onSurfaceVariant),
                             ),
                           ],
                         ),
+                      );
+                    },
+                  ),
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: List.generate(
+                    pillars.length,
+                    (index) => Semantics(
+                      button: true,
+                      label: '${index + 1}',
+                      child: GestureDetector(
+                        key: Key('onboarding-dot-$index'),
+                        onTap: () => _goTo(index),
+                        behavior: HitTestBehavior.opaque,
+                        child: AnimatedContainer(
+                          duration: const Duration(milliseconds: 200),
+                          margin: const EdgeInsets.symmetric(horizontal: 4),
+                          padding: const EdgeInsets.symmetric(vertical: 8),
+                          width: index == _page ? 24 : 8,
+                          height: 8,
+                          decoration: BoxDecoration(
+                            color: index == _page
+                                ? colors.primary
+                                : colors.surfaceContainerHighest,
+                            borderRadius: BorderRadius.circular(9999),
+                          ),
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
-              const SizedBox(height: 12),
-              Wrap(
-                alignment: WrapAlignment.center,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  Text(
-                    '${l10n.alreadyAccount} ',
-                    style: Theme.of(context).textTheme.bodyMedium,
+                const SizedBox(height: 24),
+                SizedBox(
+                  width: double.infinity,
+                  height: 54,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [
+                          colors.primaryContainer,
+                          colors.secondaryContainer,
+                        ],
+                      ),
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    child: Material(
+                      color: Colors.transparent,
+                      child: InkWell(
+                        key: const Key('onboarding-continue'),
+                        onTap: _next,
+                        borderRadius: BorderRadius.circular(16),
+                        child: Center(
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                _page == pillars.length - 1
+                                    ? l10n.getStarted
+                                    : l10n.continueLabel,
+                                style: Theme.of(context).textTheme.titleMedium
+                                    ?.copyWith(
+                                      color: colors.onPrimaryContainer,
+                                    ),
+                              ),
+                              const SizedBox(width: 8),
+                              Icon(
+                                Icons.arrow_forward_rounded,
+                                color: colors.onPrimaryContainer,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
                   ),
-                  TextButton(
-                    onPressed: () => context.go('/sign-in'),
-                    child: Text(l10n.signIn),
-                  ),
-                ],
-              ),
-            ],
+                ),
+                const SizedBox(height: 12),
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text(
+                      '${l10n.alreadyAccount} ',
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
+                    TextButton(
+                      onPressed: () => context.go('/sign-in'),
+                      child: Text(l10n.signIn),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       ),
