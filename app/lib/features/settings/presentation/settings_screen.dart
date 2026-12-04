@@ -4,7 +4,7 @@ import 'package:aid_play/features/auth/data/auth_providers.dart';
 import 'package:aid_play/features/catalog/application/catalog_providers.dart';
 import 'package:aid_play/l10n/app_localizations.dart';
 import 'package:aid_play/shared/utils/app_version.dart';
-import 'package:aid_play/shared/widgets/app_logo.dart';
+import 'package:aid_play/shared/widgets/aid_app_bar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -158,7 +158,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final user = ref.watch(authStateProvider).value;
 
     return Scaffold(
-      appBar: AppBar(leading: const AppBarLogo(), title: Text(l10n.settings)),
+      appBar: AidAppBar(title: l10n.settings, showBack: true, showAvatar: true),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 32),
         children: [

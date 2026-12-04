@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:ui' as ui;
 
 import 'package:aid_play/l10n/app_localizations.dart';
-import 'package:aid_play/shared/widgets/app_logo.dart';
+import 'package:aid_play/shared/widgets/aid_app_bar.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -260,17 +260,11 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
     }
 
     return Scaffold(
-      appBar: AppBar(
-        leading: const AppBarLogo(),
-        title: Text(l10n.livePlayer),
-        actions: [
-          CircleAvatar(
-            radius: 16,
-            backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
-            child: const Icon(Icons.person_rounded, size: 20),
-          ),
-          const SizedBox(width: 16),
-        ],
+      appBar: AidAppBar(
+        title: l10n.livePlayer,
+        showBack: true,
+        showLogo: true,
+        showAvatar: true,
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.only(bottom: 24),

@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:aid_play/l10n/app_localizations.dart';
-import 'package:aid_play/shared/widgets/app_logo.dart';
+import 'package:aid_play/shared/widgets/aid_app_bar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -22,6 +22,7 @@ class ExploreScreen extends ConsumerStatefulWidget {
 
 class _ExploreScreenState extends ConsumerState<ExploreScreen> {
   final _searchController = TextEditingController();
+  final _searchFocusNode = FocusNode();
   Timer? _debounce;
   int _sort = 0; // 0 populares, 1 A-Z, 2 mais bem avaliados
 
@@ -29,6 +30,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
   void dispose() {
     _debounce?.cancel();
     _searchController.dispose();
+    _searchFocusNode.dispose();
     super.dispose();
   }
 
@@ -57,13 +59,20 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
         };
 
     return Scaffold(
-      appBar: AppBar(leading: const AppBarLogo(), title: Text(l10n.explore)),
+      appBar: AidAppBar(
+        title: l10n.explore,
+        showLogo: true,
+        showSearch: true,
+        showAvatar: true,
+        onSearch: () => _searchFocusNode.requestFocus(),
+      ),
       body: Column(
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
             child: TextField(
               controller: _searchController,
+              focusNode: _searchFocusNode,
               onChanged: _onSearchChanged,
               decoration: InputDecoration(
                 hintText: l10n.searchHint,

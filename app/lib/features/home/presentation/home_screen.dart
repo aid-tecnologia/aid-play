@@ -6,7 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../history/data/history_providers.dart';
 import '../../history/domain/history_entry.dart';
 import '../../../shared/utils/country_flag.dart';
-import '../../../shared/widgets/app_logo.dart';
+import '../../../shared/widgets/aid_app_bar.dart';
 import '../../../shared/widgets/channel_card.dart';
 import '../../../shared/widgets/live_badge.dart';
 import '../../../shared/widgets/section_header.dart';
@@ -38,36 +38,11 @@ class HomeScreen extends ConsumerWidget {
     final summaries = ref.watch(allRatingSummariesProvider);
 
     return Scaffold(
-      appBar: AppBar(
-        titleSpacing: 8,
-        leadingWidth: 52,
-        leading: Padding(
-          padding: const EdgeInsets.only(left: 12),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(8),
-            child: const AppLogo(size: 40),
-          ),
-        ),
-        title: Text(l10n.home),
-        actions: [
-          IconButton(
-            tooltip: l10n.explore,
-            icon: const Icon(Icons.search_rounded),
-            onPressed: () => context.push('/explore'),
-          ),
-          Padding(
-            padding: const EdgeInsets.only(right: 16),
-            child: CircleAvatar(
-              radius: 16,
-              backgroundColor: colors.surfaceContainerHigh,
-              child: Icon(
-                Icons.person_rounded,
-                size: 20,
-                color: colors.onSurfaceVariant,
-              ),
-            ),
-          ),
-        ],
+      appBar: AidAppBar(
+        title: l10n.home,
+        showLogo: true,
+        showSearch: true,
+        showAvatar: true,
       ),
       body: page.when(
         loading: () => const LoadingState(),
@@ -95,7 +70,8 @@ class HomeScreen extends ConsumerWidget {
                 SectionHeader(
                   title: l10n.featuredLive,
                   actionLabel: l10n.onAirNow,
-                  onAction: () => context.push('/explore'),
+                  showActionIcon: false,
+                  showLiveDot: true,
                 ),
                 SizedBox(
                   height: 240,
@@ -223,7 +199,7 @@ class HomeScreen extends ConsumerWidget {
                 SectionHeader(
                   key: const Key('recently-watched-section'),
                   title: l10n.recentlyWatched,
-                  actionLabel: l10n.seeAll,
+                  actionLabel: l10n.history,
                   onAction: () => context.push('/history'),
                 ),
                 if (recent.isEmpty)

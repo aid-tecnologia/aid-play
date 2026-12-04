@@ -7,7 +7,7 @@ import 'package:aid_play/features/history/data/history_providers.dart';
 import 'package:aid_play/features/ratings/data/rating_providers.dart';
 import 'package:aid_play/l10n/app_localizations.dart';
 import 'package:aid_play/shared/utils/app_version.dart';
-import 'package:aid_play/shared/widgets/app_logo.dart';
+import 'package:aid_play/shared/widgets/aid_app_bar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -36,16 +36,12 @@ class ProfileScreen extends ConsumerWidget {
     final ownReview = myComments.firstOrNull;
 
     return Scaffold(
-      appBar: AppBar(
-        leading: const AppBarLogo(),
-        title: Text(l10n.profile),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.search_rounded),
-            onPressed: () => context.push('/explore'),
-          ),
-          const SizedBox(width: 8),
-        ],
+      appBar: AidAppBar(
+        title: l10n.profile,
+        showLogo: true,
+        showSearch: true,
+        showAvatar: true,
+        onAvatar: () {},
       ),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 24),

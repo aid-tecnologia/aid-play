@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../shared/widgets/aid_app_bar.dart';
 import '../../../shared/widgets/state_widgets.dart';
 import '../data/playlist_providers.dart';
 import 'create_list_sheet.dart';
@@ -25,20 +26,15 @@ class ListsScreen extends ConsumerWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.myLists),
+      appBar: AidAppBar(
+        title: l10n.myLists,
+        showBack: true,
+        showAvatar: true,
         actions: [
           IconButton(
             icon: const Icon(Icons.add_rounded),
             tooltip: l10n.createList,
             onPressed: openCreateSheet,
-          ),
-          const Padding(
-            padding: EdgeInsets.only(right: 16),
-            child: CircleAvatar(
-              radius: 16,
-              child: Icon(Icons.person_rounded, size: 20),
-            ),
           ),
         ],
       ),

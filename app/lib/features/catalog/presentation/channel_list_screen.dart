@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:aid_play/l10n/app_localizations.dart';
-import 'package:aid_play/shared/widgets/app_logo.dart';
+import 'package:aid_play/shared/widgets/aid_app_bar.dart';
 import 'package:aid_play/shared/widgets/pulsing_dot.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -91,7 +91,7 @@ class _ChannelListScreenState extends ConsumerState<ChannelListScreen> {
         widget.category ?? widget.country?.toUpperCase() ?? l10n.liveChannels;
 
     return Scaffold(
-      appBar: AppBar(leading: const AppBarLogo(), title: Text(title)),
+      appBar: AidAppBar(title: title, showBack: true, showAvatar: true),
       body: page.when(
         loading: () => const LoadingState(),
         error: (error, _) => ErrorState(

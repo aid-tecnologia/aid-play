@@ -1,5 +1,5 @@
 import 'package:aid_play/l10n/app_localizations.dart';
-import 'package:aid_play/shared/widgets/app_logo.dart';
+import 'package:aid_play/shared/widgets/aid_app_bar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -248,9 +248,11 @@ class _ChannelDetailsScreenState extends ConsumerState<ChannelDetailsScreen> {
     final colors = Theme.of(context).colorScheme;
 
     return Scaffold(
-      appBar: AppBar(
-        leading: const AppBarLogo(),
-        title: Text(l10n.channelDetails),
+      appBar: AidAppBar(
+        title: l10n.channelDetails,
+        showBack: true,
+        showLogo: true,
+        showAvatar: true,
       ),
       body: channel.when(
         loading: () => const LoadingState(),
@@ -459,7 +461,10 @@ class _ChannelDetailsScreenState extends ConsumerState<ChannelDetailsScreen> {
               const SizedBox(height: 24),
               CommentsSection(channelId: data.id),
               const SizedBox(height: 24),
-              SectionHeader(title: l10n.similarChannels),
+              SectionHeader(
+                title: l10n.similarChannels,
+                padding: const EdgeInsets.symmetric(vertical: 8),
+              ),
               similar.when(
                 data: (page) {
                   final items = page.items

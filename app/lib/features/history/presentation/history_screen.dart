@@ -1,5 +1,5 @@
 import 'package:aid_play/l10n/app_localizations.dart';
-import 'package:aid_play/shared/widgets/app_logo.dart';
+import 'package:aid_play/shared/widgets/aid_app_bar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -119,22 +119,11 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
     final last = ref.watch(lastWatchedProvider);
 
     return Scaffold(
-      appBar: AppBar(
-        leading: const AppBarLogo(),
-        title: Text(l10n.history),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.search_rounded),
-            onPressed: () => context.push('/explore'),
-          ),
-          const Padding(
-            padding: EdgeInsets.only(right: 16),
-            child: CircleAvatar(
-              radius: 16,
-              child: Icon(Icons.person_rounded, size: 20),
-            ),
-          ),
-        ],
+      appBar: AidAppBar(
+        title: l10n.history,
+        showLogo: true,
+        showSearch: true,
+        showAvatar: true,
       ),
       body: history.when(
         loading: () => const LoadingState(),

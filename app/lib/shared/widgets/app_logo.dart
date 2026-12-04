@@ -25,21 +25,3 @@ class AppLogo extends StatelessWidget {
     );
   }
 }
-
-/// `leading` pronto para AppBars que seguem o protótipo com a marca à esquerda.
-class AppBarLogo extends StatelessWidget {
-  const AppBarLogo({super.key, this.size = 28});
-
-  final double size;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(left: 12),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(8),
-        child: AppLogo(size: size),
-      ),
-    );
-  }
-}

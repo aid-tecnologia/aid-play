@@ -42,3 +42,4 @@ __pycache__/
 
 # Cache do Gradle em plugins aninhados
 **/.gradle/
+app/test/goldens/failures/
