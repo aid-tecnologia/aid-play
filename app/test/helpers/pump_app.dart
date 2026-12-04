@@ -8,6 +8,7 @@ import 'package:aid_play/features/history/domain/history_entry.dart';
 import 'package:aid_play/features/player/application/player_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../features/local/fakes/memory_sources.dart';
@@ -61,4 +62,11 @@ Future<void> settle(WidgetTester tester) async {
   for (var i = 0; i < 20; i++) {
     await tester.pump(const Duration(milliseconds: 100));
   }
+}
+
+/// Toca no play do pôster da tela de canal (play por toque, ADR-011).
+Future<void> startPlayback(WidgetTester tester) async {
+  await tester.tap(find.byIcon(Icons.play_arrow_rounded).first);
+  await tester.pump();
+  await settle(tester);
 }

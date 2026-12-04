@@ -216,7 +216,7 @@ class HomeScreen extends ConsumerWidget {
                       itemBuilder: (_, index) => _RecentCard(
                         entry: recent[index],
                         onTap: () =>
-                            context.push('/player/${recent[index].channelId}'),
+                            context.push('/channel/${recent[index].channelId}'),
                       ),
                     ),
                   ),

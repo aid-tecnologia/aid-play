@@ -6,7 +6,6 @@ import '../../features/auth/presentation/email_verification_screen.dart';
 import '../../features/auth/presentation/forgot_password_screen.dart';
 import '../../features/auth/presentation/sign_in_screen.dart';
 import '../../features/auth/presentation/sign_up_screen.dart';
-import '../../features/catalog/presentation/channel_details_screen.dart';
 import '../../features/catalog/presentation/channel_list_screen.dart';
 import '../../features/favorites/presentation/favorites_screen.dart';
 import '../../features/history/presentation/history_screen.dart';
@@ -79,10 +78,13 @@ GoRouter createAppRouter({String initialLocation = '/splash'}) {
           ),
         ],
       ),
+      // Tela única de canal: player + detalhes (ADR-011).
       GoRoute(
         path: '/channel/:channelId',
-        builder: (_, state) =>
-            ChannelDetailsScreen(channelId: state.pathParameters['channelId']!),
+        builder: (_, state) => PlayerScreen(
+          key: ValueKey('channel-${state.pathParameters['channelId']}'),
+          channelId: state.pathParameters['channelId']!,
+        ),
       ),
       GoRoute(path: '/lists', builder: (_, _) => const ListsScreen()),
       GoRoute(
@@ -96,12 +98,10 @@ GoRouter createAppRouter({String initialLocation = '/splash'}) {
         builder: (_, state) =>
             RatingsReviewsScreen(channelId: state.pathParameters['channelId']!),
       ),
+      // Deep-links antigos do player continuam válidos (ADR-011).
       GoRoute(
         path: '/player/:channelId',
-        builder: (_, state) => PlayerScreen(
-          key: ValueKey('player-${state.pathParameters['channelId']}'),
-          channelId: state.pathParameters['channelId']!,
-        ),
+        redirect: (_, state) => '/channel/${state.pathParameters['channelId']}',
       ),
       GoRoute(
         path: '/category/:categoryId',

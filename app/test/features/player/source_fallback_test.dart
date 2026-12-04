@@ -19,6 +19,7 @@ void main() {
       ],
     );
     await settle(tester);
+    await startPlayback(tester);
 
     expect(port.preparedUrls, hasLength(2));
     expect(port.preparedUrls.last, contains('globo-backup'));
@@ -37,6 +38,7 @@ void main() {
       ],
     );
     await settle(tester);
+    await startPlayback(tester);
 
     // Troca manual para a Fonte 2, que falha; o fallback deve voltar.
     // (Sem pumpAndSettle: o ponto pulsante do LIVE anima infinitamente.)
@@ -62,6 +64,7 @@ void main() {
           videoPlayerPortProvider('Globo.br').overrideWith((ref) => port),
         ],
       );
+      await startPlayback(tester);
       // 3 rodadas × 2 fontes = 6 preparos; depois disso o erro permanece
       // em vez de girar em loop.
       for (var i = 0; i < 30; i++) {

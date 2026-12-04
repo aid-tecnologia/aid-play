@@ -11,15 +11,19 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../../../core/telemetry/app_telemetry.dart';
 import '../../../shared/utils/country_flag.dart';
+import '../../../shared/widgets/channel_card.dart';
 import '../../../shared/widgets/live_badge.dart';
 import '../../../shared/widgets/pulsing_dot.dart';
-import '../../../shared/widgets/state_widgets.dart';
+import '../../../shared/widgets/section_header.dart';
+import '../../../shared/widgets/unavailable_badge.dart';
 import '../../catalog/application/catalog_providers.dart';
 import '../../catalog/domain/catalog_models.dart';
+import '../../comments/presentation/comments_section.dart';
 import '../../favorites/data/favorites_providers.dart';
 import '../../favorites/domain/favorite_channel.dart';
 import '../../history/data/history_providers.dart';
 import '../../history/domain/history_entry.dart';
+import '../../lists/presentation/add_to_list_sheet.dart';
 import '../../ratings/data/rating_providers.dart';
 import '../../ratings/presentation/rate_review_modal.dart';
 import '../../ratings/presentation/star_row.dart';
@@ -50,6 +54,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
   PlayerState _playerState = const PlayerState(PlaybackStatus.initial);
   bool _isFullscreen = false;
   bool _historyRecorded = false;
+  bool _started = false;
   final _failedSources = <int>{};
 
   static const _fallbackTimeout = Duration(seconds: 8);
@@ -151,8 +156,18 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
     unawaited(_prepare(next));
   }
 
+  /// Inicia a reprodução sob demanda (play por toque, ADR-011).
+  void _startPlayback() {
+    if (_started) return;
+    setState(() => _started = true);
+    if (_streams.isNotEmpty) unawaited(_prepare(0));
+  }
+
   Future<void> _prepare(int index) async {
     if (index >= _streams.length) return;
+    if (!_started && mounted) {
+      setState(() => _started = true);
+    }
     _bufferingTimer?.cancel();
     _errorTimer?.cancel();
     final generation = ++_prepareGeneration;
@@ -228,9 +243,11 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
     if (streamsAsync case AsyncData(:final value)) {
       if (_streams.isEmpty && value.isNotEmpty) {
         _streams = value;
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (mounted) unawaited(_prepare(0));
-        });
+        if (_started) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted) unawaited(_prepare(0));
+          });
+        }
       }
     }
 
@@ -245,33 +262,39 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
       AsyncData(:final value) => value,
       _ => null,
     };
-    final related = ref.watch(
-      catalogPageProvider(const CatalogQuery(limit: 5)),
-    );
+    final streamsAsync = ref.watch(streamSourcesProvider(widget.channelId));
     final favorites = ref.watch(favoritesStreamProvider);
     final ratingSummary = ref.watch(ratingSummaryProvider(widget.channelId));
-    final upNextRatings = ref.watch(allRatingSummariesProvider).value;
+    final allSummaries = ref.watch(allRatingSummariesProvider).value;
     final isFavorite =
         favorites.value?.any((item) => item.id == widget.channelId) ?? false;
+    final firstCategory =
+        channelData != null && channelData.categories.isNotEmpty
+        ? channelData.categories.first
+        : null;
+    final similar = ref.watch(
+      catalogPageProvider(CatalogQuery(category: firstCategory, limit: 7)),
+    );
 
-    if (channelData != null && !_historyRecorded) {
+    // Histórico só entra quando o usuário dá play (ADR-011).
+    if (_started && channelData != null && !_historyRecorded) {
       _historyRecorded = true;
       unawaited(_recordHistory(channelData));
     }
 
     return Scaffold(
       appBar: AidAppBar(
-        title: l10n.livePlayer,
+        title: l10n.channelDetails,
         showBack: true,
         showLogo: true,
         showAvatar: true,
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.only(bottom: 24),
+        padding: const EdgeInsets.only(bottom: 32),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _buildVideo(l10n, channelData?.name ?? ''),
+            _buildVideo(l10n, channelData, streamsAsync.hasValue),
             const SizedBox(height: 16),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -284,69 +307,308 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
                 onToggleFavorite: () => unawaited(_toggleFavorite(channelData)),
               ),
             ),
-            const SizedBox(height: 20),
+            if (channelData != null) ...[
+              const SizedBox(height: 12),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: _buildChips(channelData),
+              ),
+              const SizedBox(height: 12),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: OutlinedButton.icon(
+                  onPressed: () =>
+                      AddToListSheet.show(context, channelId: channelData.id),
+                  icon: const Icon(Icons.playlist_add_rounded),
+                  label: Text(l10n.addToList),
+                ),
+              ),
+              const SizedBox(height: 20),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: _buildRatings(channelData, ratingSummary),
+              ),
+              const SizedBox(height: 20),
+            ],
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: _buildSources(l10n),
             ),
-            const SizedBox(height: 20),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Text(
-                l10n.upNext,
-                style: Theme.of(context).textTheme.titleLarge,
+            if (channelData != null) ...[
+              const SizedBox(height: 24),
+              CommentsSection(channelId: channelData.id),
+              const SizedBox(height: 24),
+              SectionHeader(
+                title: l10n.similarChannels,
+                padding: const EdgeInsets.symmetric(vertical: 8),
               ),
-            ),
-            const SizedBox(height: 8),
-            related.when(
-              data: (page) => Column(
-                children: page.items
-                    .where((item) => item.id != widget.channelId)
-                    .take(4)
-                    .map(
-                      (item) => Card(
-                        child: ListTile(
-                          leading: SizedBox(
-                            width: 56,
-                            height: 40,
-                            child: item.logo.isEmpty
-                                ? const Icon(Icons.live_tv_rounded)
-                                : Image.network(
-                                    item.logo,
-                                    fit: BoxFit.contain,
-                                    errorBuilder: (_, _, _) =>
-                                        const Icon(Icons.live_tv_rounded),
-                                  ),
-                          ),
-                          title: Row(
-                            children: [
-                              Flexible(child: Text(item.name)),
-                              if (item.active) const LiveBadge(),
-                            ],
-                          ),
-                          subtitle: Text(
-                            '${countryFlag(item.country)} ${item.categories.isEmpty ? '' : item.categories.first}'
-                            '${upNextRatings?[item.id]?.formattedAverage == null ? '' : '  ★ ${upNextRatings![item.id]!.formattedAverage}'}',
-                          ),
-                          trailing: const Icon(
-                            Icons.play_circle_outline_rounded,
-                          ),
-                          onTap: () => context.push('/player/${item.id}'),
-                        ),
+              similar.when(
+                data: (page) {
+                  final items = page.items
+                      .where((item) => item.id != channelData.id)
+                      .take(6)
+                      .toList();
+                  if (items.isEmpty) return const SizedBox.shrink();
+                  return SizedBox(
+                    height: 200,
+                    child: ListView.separated(
+                      scrollDirection: Axis.horizontal,
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      itemCount: items.length,
+                      separatorBuilder: (_, _) => const SizedBox(width: 12),
+                      itemBuilder: (_, index) => ChannelCard(
+                        channel: items[index],
+                        rating:
+                            allSummaries?[items[index].id]?.formattedAverage,
+                        width: 160,
+                        onTap: () =>
+                            context.push('/channel/${items[index].id}'),
                       ),
-                    )
-                    .toList(),
+                    ),
+                  );
+                },
+                loading: () => const SizedBox.shrink(),
+                error: (_, _) => const SizedBox.shrink(),
               ),
-              loading: () => const LoadingState(),
-              error: (error, _) => ErrorState(message: l10n.errorGeneric),
-            ),
+            ],
           ],
         ),
       ),
     );
   }
 
-  Widget _buildVideo(AppLocalizations l10n, String title) {
+  Widget _buildChips(CatalogChannel data) {
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        Chip(
+          label: Text(
+            '${countryFlag(data.country)} ${data.country.toUpperCase()}',
+          ),
+        ),
+        ...data.languages.map((item) => Chip(label: Text(item))),
+        ...data.categories.map(
+          (item) => ActionChip(
+            label: Text(item),
+            onPressed: () => context.push('/category/$item'),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildRatings(CatalogChannel data, RatingSummary summary) {
+    final l10n = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: colors.surfaceContainer,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.star_rate_rounded, color: colors.tertiary),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(l10n.viewerRatings, style: textTheme.titleMedium),
+                    Text(
+                      '${summary.average.toStringAsFixed(1)} ★ • ${summary.count} ${l10n.ratingCount}',
+                      style: textTheme.bodySmall?.copyWith(
+                        color: colors.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              TextButton(
+                onPressed: () => context.push('/channel/${data.id}/reviews'),
+                child: Text(l10n.reviews),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              Column(
+                children: [
+                  Text(
+                    summary.formattedAverage,
+                    style: textTheme.headlineMedium?.copyWith(
+                      color: colors.tertiary,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  Text(
+                    l10n.outOfFive,
+                    style: textTheme.labelSmall?.copyWith(
+                      color: colors.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  children: [
+                    for (var score = 5; score >= 1; score--)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 1.5),
+                        child: Row(
+                          children: [
+                            SizedBox(
+                              width: 10,
+                              child: Text(
+                                '$score',
+                                style: textTheme.labelSmall?.copyWith(
+                                  color: colors.onSurfaceVariant,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 6),
+                            Expanded(
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(999),
+                                child: LinearProgressIndicator(
+                                  value: summary.percentage(score),
+                                  minHeight: 5,
+                                  backgroundColor:
+                                      colors.surfaceContainerHighest,
+                                  color: colors.tertiary,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// Pôster do player antes do primeiro toque (play por toque, ADR-011).
+  Widget _buildPoster(
+    AppLocalizations l10n,
+    CatalogChannel? channel,
+    bool streamsResolved,
+  ) {
+    final colors = Theme.of(context).colorScheme;
+    final hasSource = _streams.isNotEmpty;
+    final active = channel?.active ?? true;
+    final canPlay = hasSource && active;
+    final Widget center;
+    if (channel == null || !streamsResolved) {
+      center = const CircularProgressIndicator();
+    } else if (!hasSource) {
+      center = Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(Icons.wifi_off_rounded, size: 32),
+          const SizedBox(height: 8),
+          Text(l10n.brokenStream),
+        ],
+      );
+    } else {
+      center = Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          IconButton.filled(
+            iconSize: 40,
+            onPressed: canPlay ? _startPlayback : null,
+            tooltip: l10n.watchLive,
+            icon: const Icon(Icons.play_arrow_rounded),
+          ),
+          const SizedBox(height: 8),
+          Text(l10n.watchLive),
+        ],
+      );
+    }
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(12),
+        child: AspectRatio(
+          aspectRatio: 16 / 9,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      colors.primaryContainer.withValues(alpha: 0.32),
+                      colors.surfaceContainer,
+                    ],
+                  ),
+                ),
+              ),
+              if ((channel?.logo ?? '').isNotEmpty)
+                Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(48),
+                    child: Opacity(
+                      opacity: 0.30,
+                      child: Image.network(
+                        channel!.logo,
+                        fit: BoxFit.contain,
+                        errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                      ),
+                    ),
+                  ),
+                ),
+              Positioned(
+                top: 12,
+                left: 12,
+                child: active ? const LiveBadge() : const UnavailableBadge(),
+              ),
+              Center(child: center),
+              if ((channel?.name ?? '').isNotEmpty)
+                Positioned(
+                  bottom: 12,
+                  left: 12,
+                  right: 12,
+                  child: Text(
+                    channel!.name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildVideo(
+    AppLocalizations l10n,
+    CatalogChannel? channel,
+    bool streamsResolved,
+  ) {
+    if (!_started) return _buildPoster(l10n, channel, streamsResolved);
+    final title = channel?.name ?? '';
     // Card de vídeo arredondado com margens, como no protótipo
     // (`aspect-video rounded-xl` dentro de `px-margin`). O fullscreen
     // permanece full-bleed.
@@ -715,10 +977,12 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
             spacing: 8,
             children: List.generate(_streams.length, (index) {
               final selected = index == _sourceIndex;
+              final stream = _streams[index];
+              final detail = stream.name.isNotEmpty
+                  ? stream.name
+                  : stream.format.toUpperCase();
               return ChoiceChip(
-                label: Text(
-                  '${l10n.source} ${index + 1} • ${_streams[index].format.toUpperCase()}',
-                ),
+                label: Text('${l10n.source} ${index + 1} • $detail'),
                 selected: selected,
                 onSelected: (_) {
                   _failedSources.clear();
