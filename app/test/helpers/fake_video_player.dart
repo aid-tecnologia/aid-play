@@ -29,6 +29,9 @@ class FakeVideoPlayerPort implements VideoPlayerPort {
   Duration get position => Duration.zero;
 
   @override
+  double get aspectRatio => 16 / 9;
+
+  @override
   Future<void> prepare(String url) async {
     preparedUrls.add(url);
     _state.add(const PlayerState(PlaybackStatus.loading));

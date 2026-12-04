@@ -30,6 +30,12 @@ class VideoPlayerAdapter implements VideoPlayerPort {
   Duration get position => _controller?.value.position ?? Duration.zero;
 
   @override
+  double get aspectRatio {
+    final ratio = _controller?.value.aspectRatio ?? 0;
+    return ratio > 0 ? ratio : 16 / 9;
+  }
+
+  @override
   Future<void> prepare(String url) async {
     _emit(const PlayerState(PlaybackStatus.loading));
     final previous = _controller;

@@ -21,6 +21,9 @@ abstract interface class VideoPlayerPort {
 
   Duration get position;
 
+  /// Proporção do vídeo (largura/altura); 16:9 quando desconhecida.
+  double get aspectRatio;
+
   Future<void> prepare(String url);
 
   Future<void> play();

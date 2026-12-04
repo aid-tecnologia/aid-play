@@ -1005,7 +1005,14 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          _port.buildView(),
+          Positioned.fill(
+            child: Center(
+              child: AspectRatio(
+                aspectRatio: _port.aspectRatio,
+                child: _port.buildView(),
+              ),
+            ),
+          ),
           Positioned.fill(
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
@@ -1035,8 +1042,8 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
             ),
           if (_controlsVisible)
             Positioned(
-              top: 24,
-              left: 24,
+              bottom: 24,
+              right: 24,
               child: IconButton(
                 tooltip: AppLocalizations.of(context)!.exitFullscreen,
                 color: Colors.white,
