@@ -19,6 +19,17 @@ abstract interface class CatalogLocalSource {
 
   Future<CatalogFacets> facets();
 
+  /// Substitui os nomes de países/idiomas/categorias usados como rótulo.
+  Future<void> replaceReferences({
+    required Map<String, String> countries,
+    required Map<String, String> countryFlags,
+    required Map<String, String> languages,
+    required Map<String, String> categories,
+  });
+
+  /// Nomes legíveis das facetas para exibição nas pills.
+  Future<CatalogLabels> labels();
+
   Future<CatalogChannel?> channelById(String channelId);
 
   Future<List<CatalogStream>> streamsFor(String channelId);
@@ -71,7 +82,7 @@ class SqliteCatalogSource implements CatalogLocalSource {
     final directory = await getApplicationDocumentsDirectory();
     final db = await openDatabase(
       p.join(directory.path, 'aid_play_catalog.db'),
-      version: 8,
+      version: 9,
       onCreate: (database, _) async {
         await _createSchema(database);
       },
@@ -138,9 +149,35 @@ class SqliteCatalogSource implements CatalogLocalSource {
           // relatório de saúde marque alguma fonte como falha.
           await database.execute(_recomputeActive);
         }
+        if (oldVersion < 9) {
+          // Nomes de países/idiomas/categorias para rótulo das pills.
+          await _createReferenceTables(database);
+        }
       },
     );
     return SqliteCatalogSource(db);
+  }
+
+  static Future<void> _createReferenceTables(Database database) async {
+    await database.execute('''
+      CREATE TABLE IF NOT EXISTS ref_countries (
+        code TEXT PRIMARY KEY,
+        name TEXT NOT NULL,
+        flag TEXT NOT NULL
+      )
+    ''');
+    await database.execute('''
+      CREATE TABLE IF NOT EXISTS ref_languages (
+        code TEXT PRIMARY KEY,
+        name TEXT NOT NULL
+      )
+    ''');
+    await database.execute('''
+      CREATE TABLE IF NOT EXISTS ref_categories (
+        id TEXT PRIMARY KEY,
+        name TEXT NOT NULL
+      )
+    ''');
   }
 
   static Future<void> _createSchema(Database database) async {
@@ -188,6 +225,7 @@ class SqliteCatalogSource implements CatalogLocalSource {
         reason TEXT NOT NULL
       )
     ''');
+    await _createReferenceTables(database);
   }
 
   @override
@@ -329,6 +367,68 @@ class SqliteCatalogSource implements CatalogLocalSource {
       categories: Map.fromEntries(
         categories.entries.toList()..sort((a, b) => b.value.compareTo(a.value)),
       ),
+    );
+  }
+
+  @override
+  Future<void> replaceReferences({
+    required Map<String, String> countries,
+    required Map<String, String> countryFlags,
+    required Map<String, String> languages,
+    required Map<String, String> categories,
+  }) async {
+    final batch = _db.batch();
+    batch.delete('ref_countries');
+    batch.delete('ref_languages');
+    batch.delete('ref_categories');
+    for (final entry in countries.entries) {
+      batch.insert('ref_countries', {
+        'code': entry.key,
+        'name': entry.value,
+        'flag': countryFlags[entry.key] ?? '',
+      }, conflictAlgorithm: ConflictAlgorithm.replace);
+    }
+    for (final entry in languages.entries) {
+      batch.insert('ref_languages', {
+        'code': entry.key,
+        'name': entry.value,
+      }, conflictAlgorithm: ConflictAlgorithm.replace);
+    }
+    for (final entry in categories.entries) {
+      batch.insert('ref_categories', {
+        'id': entry.key,
+        'name': entry.value,
+      }, conflictAlgorithm: ConflictAlgorithm.replace);
+    }
+    await batch.commit(noResult: true);
+  }
+
+  @override
+  Future<CatalogLabels> labels() async {
+    final countries = <String, String>{};
+    final countryFlags = <String, String>{};
+    for (final row in await _db.query('ref_countries')) {
+      final code = row['code'] as String?;
+      if (code == null) continue;
+      countries[code] = (row['name'] as String?) ?? code;
+      final flag = row['flag'] as String?;
+      if (flag != null && flag.isNotEmpty) countryFlags[code] = flag;
+    }
+    final languages = <String, String>{};
+    for (final row in await _db.query('ref_languages')) {
+      final code = row['code'] as String?;
+      if (code != null) languages[code] = (row['name'] as String?) ?? code;
+    }
+    final categories = <String, String>{};
+    for (final row in await _db.query('ref_categories')) {
+      final id = row['id'] as String?;
+      if (id != null) categories[id] = (row['name'] as String?) ?? id;
+    }
+    return CatalogLabels(
+      countries: countries,
+      countryFlags: countryFlags,
+      languages: languages,
+      categories: categories,
     );
   }
 

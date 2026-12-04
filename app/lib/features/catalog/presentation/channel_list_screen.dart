@@ -7,7 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../shared/utils/country_flag.dart';
+import '../../../shared/widgets/catalog_filter_row.dart';
 import '../../../shared/widgets/channel_card.dart';
 import '../../../shared/widgets/state_widgets.dart';
 import '../../favorites/data/favorites_providers.dart';
@@ -65,11 +65,9 @@ class _ChannelListScreenState extends ConsumerState<ChannelListScreen> {
     });
   }
 
-  void _clearFilters() {
+  void _selectLanguage(String? value) {
     setState(() {
-      _category = null;
-      _country = null;
-      _language = null;
+      _language = value;
       _limit = 20;
     });
   }
@@ -119,11 +117,17 @@ class _ChannelListScreenState extends ConsumerState<ChannelListScreen> {
     );
     final page = ref.watch(catalogPageProvider(query));
     final facets = ref.watch(catalogFacetsProvider);
+    final labels =
+        ref.watch(catalogLabelsProvider).value ?? CatalogLabels.empty;
     final popular = ref.watch(popularChannelIdsProvider).value;
     final topRated = ref.watch(topRatedChannelIdsProvider).value;
     final summaries = ref.watch(allRatingSummariesProvider);
     final favorites = ref.watch(favoritesStreamProvider);
-    final title = _category ?? _country?.toUpperCase() ?? l10n.liveChannels;
+    final title = _category != null
+        ? labels.categoryName(_category!)
+        : _country != null
+        ? '${labels.flag(_country!)} ${labels.countryName(_country!)}'
+        : l10n.liveChannels;
 
     return Scaffold(
       appBar: AidAppBar(title: title, showBack: true, showAvatar: true),
@@ -234,64 +238,35 @@ class _ChannelListScreenState extends ConsumerState<ChannelListScreen> {
               ),
               // Filtros rápidos e ordenação.
               SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-                  child: SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    child: Row(
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.only(right: 8),
-                          child: FilterChip(
-                            label: Text(l10n.all),
-                            selected:
-                                _category == null &&
-                                _country == null &&
-                                _language == null,
-                            onSelected: (_) => _clearFilters(),
-                          ),
-                        ),
-                        ...facets.when(
-                          data: (data) => data.categories.keys
-                              .take(6)
-                              .map(
-                                (category) => Padding(
-                                  padding: const EdgeInsets.only(right: 8),
-                                  child: FilterChip(
-                                    label: Text(category),
-                                    selected: _category == category,
-                                    onSelected: (_) => _selectCategory(
-                                      _category == category ? null : category,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                          loading: () => const <Widget>[],
-                          error: (_, _) => const <Widget>[],
-                        ),
-                        ...facets.when(
-                          data: (data) => data.countries.keys
-                              .take(6)
-                              .map(
-                                (country) => Padding(
-                                  padding: const EdgeInsets.only(right: 8),
-                                  child: FilterChip(
-                                    label: Text(
-                                      '${countryFlag(country)} ${country.toUpperCase()}',
-                                    ),
-                                    selected: _country == country,
-                                    onSelected: (_) => _selectCountry(
-                                      _country == country ? null : country,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                          loading: () => const <Widget>[],
-                          error: (_, _) => const <Widget>[],
-                        ),
-                      ],
-                    ),
+                child: facets.when(
+                  data: (data) => Column(
+                    children: [
+                      CatalogFilterRow(
+                        label: l10n.filterByCategory,
+                        values: data.categories.keys.toList(),
+                        labelFor: labels.categoryName,
+                        selected: _category,
+                        onSelected: _selectCategory,
+                      ),
+                      CatalogFilterRow(
+                        label: l10n.filterByCountry,
+                        values: data.countries.keys.toList(),
+                        labelFor: (code) =>
+                            '${labels.flag(code)} ${labels.countryName(code)}',
+                        selected: _country,
+                        onSelected: _selectCountry,
+                      ),
+                      CatalogFilterRow(
+                        label: l10n.filterByLanguage,
+                        values: data.languages.keys.toList(),
+                        labelFor: labels.languageName,
+                        selected: _language,
+                        onSelected: _selectLanguage,
+                      ),
+                    ],
                   ),
+                  loading: () => const SizedBox.shrink(),
+                  error: (_, _) => const SizedBox.shrink(),
                 ),
               ),
               SliverToBoxAdapter(

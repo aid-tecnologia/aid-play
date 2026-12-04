@@ -19,6 +19,13 @@ final catalogFacetsProvider = FutureProvider<CatalogFacets>((ref) async {
   return repository.facets();
 });
 
+/// Nomes legíveis (país/idioma/categoria) para as pills de filtro.
+final catalogLabelsProvider = FutureProvider<CatalogLabels>((ref) async {
+  final repository = await ref.watch(catalogRepositoryProvider.future);
+  await ref.watch(catalogManifestProvider.future);
+  return repository.labels();
+});
+
 final catalogManifestProvider = FutureProvider<CatalogManifest?>((ref) async {
   final repository = await ref.watch(catalogRepositoryProvider.future);
   return repository.sync();

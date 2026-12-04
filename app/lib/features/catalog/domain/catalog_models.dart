@@ -1,6 +1,8 @@
 // Modelos do catálogo. Os campos espelham `catalog/generated/manifest.json`
 // e os chunks gzip gerados pelo importador (ADR-002).
 
+import '../../../shared/utils/country_flag.dart';
+
 String _text(dynamic value) => value?.toString() ?? '';
 
 List<String> _stringList(dynamic value) => value is List
@@ -225,6 +227,40 @@ class CatalogFacets {
   final Map<String, int> countries;
   final Map<String, int> languages;
   final Map<String, int> categories;
+}
+
+/// Nomes legíveis das facetas, carregados dos catálogos de referência
+/// (`countries/languages/categories.json.gz`). Os canais guardam só os
+/// códigos; estas tabelas dão o rótulo exibido nas pills de filtro.
+class CatalogLabels {
+  const CatalogLabels({
+    this.countries = const {},
+    this.countryFlags = const {},
+    this.languages = const {},
+    this.categories = const {},
+  });
+
+  /// Código ISO 3166-1 do país → nome ("United States").
+  final Map<String, String> countries;
+
+  /// Código do país → emoji da bandeira, quando o catálogo o fornece.
+  final Map<String, String> countryFlags;
+
+  /// Código ISO 639 do idioma → nome ("English").
+  final Map<String, String> languages;
+
+  /// Id da categoria → nome ("General").
+  final Map<String, String> categories;
+
+  static const empty = CatalogLabels();
+
+  String countryName(String code) => countries[code] ?? code.toUpperCase();
+
+  String languageName(String code) => languages[code] ?? code.toUpperCase();
+
+  String categoryName(String id) => categories[id] ?? id;
+
+  String flag(String code) => countryFlags[code] ?? countryFlag(code);
 }
 
 class CatalogPage {

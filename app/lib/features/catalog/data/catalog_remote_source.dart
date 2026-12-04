@@ -12,6 +12,9 @@ abstract interface class CatalogRemoteSource {
 
   Future<List<dynamic>> fetchChunk(CatalogChunk chunk);
 
+  /// Baixa um catálogo de referência (países/idiomas/categorias) por checksum.
+  Future<List<dynamic>> fetchReference(String path, String checksum);
+
   Future<Map<String, String>> fetchAliases(String checksum);
 
   /// Retrato de saúde das fontes (URL → motivo da falha), publicado pelo job diário.
@@ -85,6 +88,16 @@ class HttpCatalogRemoteSource implements CatalogRemoteSource {
     final bytes = await _download('aliases.json.gz', checksum);
     final decoded = jsonDecode(utf8.decode(bytes)) as Map<String, dynamic>;
     return decoded.map((key, value) => MapEntry(key, value.toString()));
+  }
+
+  @override
+  Future<List<dynamic>> fetchReference(String path, String checksum) async {
+    final bytes = await _download(path, checksum);
+    final decoded = jsonDecode(utf8.decode(bytes));
+    if (decoded is! List<dynamic>) {
+      throw FormatException('Referência não é uma lista: $path');
+    }
+    return decoded;
   }
 
   Future<List<int>> _download(String path, String expectedChecksum) async {

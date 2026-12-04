@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../shared/widgets/catalog_filter_row.dart';
 import '../../../shared/widgets/channel_card.dart';
 import '../../../shared/widgets/state_widgets.dart';
 import '../../catalog/application/catalog_providers.dart';
@@ -104,6 +105,8 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
     final query = ref.watch(catalogQueryProvider).copyWith(limit: _limit);
     final page = ref.watch(catalogPageProvider(query));
     final facets = ref.watch(catalogFacetsProvider);
+    final labels =
+        ref.watch(catalogLabelsProvider).value ?? CatalogLabels.empty;
     final popular = ref.watch(popularChannelIdsProvider);
     final topRated = ref.watch(topRatedChannelIdsProvider);
     final summaries = ref.watch(allRatingSummariesProvider);
@@ -164,9 +167,10 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                           data: (data) => Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              _FilterRow(
+                              CatalogFilterRow(
                                 label: l10n.filterByCategory,
-                                values: data.categories.keys.take(5).toList(),
+                                values: data.categories.keys.toList(),
+                                labelFor: labels.categoryName,
                                 selected: query.category,
                                 onSelected: (value) => _selectFilter(
                                   () => ref
@@ -174,9 +178,11 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                                       .setCategory(value),
                                 ),
                               ),
-                              _FilterRow(
+                              CatalogFilterRow(
                                 label: l10n.filterByCountry,
-                                values: data.countries.keys.take(5).toList(),
+                                values: data.countries.keys.toList(),
+                                labelFor: (code) =>
+                                    '${labels.flag(code)} ${labels.countryName(code)}',
                                 selected: query.country,
                                 onSelected: (value) => _selectFilter(
                                   () => ref
@@ -184,9 +190,10 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                                       .setCountry(value),
                                 ),
                               ),
-                              _FilterRow(
+                              CatalogFilterRow(
                                 label: l10n.filterByLanguage,
-                                values: data.languages.keys.take(5).toList(),
+                                values: data.languages.keys.toList(),
+                                labelFor: labels.languageName,
                                 selected: query.language,
                                 onSelected: (value) => _selectFilter(
                                   () => ref
@@ -285,67 +292,6 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                   ),
                 );
               },
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _FilterRow extends StatelessWidget {
-  const _FilterRow({
-    required this.label,
-    required this.values,
-    required this.selected,
-    required this.onSelected,
-  });
-
-  final String label;
-  final List<String> values;
-  final String? selected;
-  final ValueChanged<String?> onSelected;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            label.toUpperCase(),
-            style: Theme.of(context).textTheme.labelLarge?.copyWith(
-              fontSize: 11,
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
-            ),
-          ),
-          const SizedBox(height: 6),
-          SizedBox(
-            height: 36,
-            child: ListView(
-              scrollDirection: Axis.horizontal,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.only(right: 8),
-                  child: FilterChip(
-                    label: Text(l10n.all),
-                    selected: selected == null,
-                    onSelected: (_) => onSelected(null),
-                  ),
-                ),
-                for (final value in values)
-                  Padding(
-                    padding: const EdgeInsets.only(right: 8),
-                    child: FilterChip(
-                      label: Text(value),
-                      selected: selected == value,
-                      onSelected: (_) =>
-                          onSelected(selected == value ? null : value),
-                    ),
-                  ),
-              ],
             ),
           ),
         ],

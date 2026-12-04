@@ -7,7 +7,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../history/data/history_providers.dart';
 import '../../history/domain/history_entry.dart';
-import '../../../shared/utils/country_flag.dart';
 import '../../../shared/widgets/aid_app_bar.dart';
 import '../../../shared/widgets/channel_card.dart';
 import '../../../shared/widgets/live_badge.dart';
@@ -31,6 +30,8 @@ class HomeScreen extends ConsumerWidget {
     final query = const CatalogQuery(limit: 10);
     final page = ref.watch(catalogPageProvider(query));
     final facets = ref.watch(catalogFacetsProvider);
+    final labels =
+        ref.watch(catalogLabelsProvider).value ?? CatalogLabels.empty;
     final topRated = switch (ref.watch(topRatedChannelIdsProvider)) {
       AsyncData(:final value) => value,
       _ => const <String>[],
@@ -96,7 +97,7 @@ class HomeScreen extends ConsumerWidget {
                               (category) => Padding(
                                 padding: const EdgeInsets.only(right: 8),
                                 child: ActionChip(
-                                  label: Text(category),
+                                  label: Text(labels.categoryName(category)),
                                   onPressed: () =>
                                       context.push('/category/$category'),
                                 ),
@@ -122,7 +123,7 @@ class HomeScreen extends ConsumerWidget {
                                 padding: const EdgeInsets.only(right: 8),
                                 child: ActionChip(
                                   label: Text(
-                                    '${countryFlag(country)} ${country.toUpperCase()}',
+                                    '${labels.flag(country)} ${labels.countryName(country)}',
                                   ),
                                   onPressed: () =>
                                       context.push('/country/$country'),

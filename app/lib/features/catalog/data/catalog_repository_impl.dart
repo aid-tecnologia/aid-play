@@ -43,6 +43,9 @@ class CatalogRepositoryImpl implements CatalogRepository {
     } catch (_) {
       // Sem relatório, mantém o último retrato de saúde conhecido.
     }
+    // Nomes de países/idiomas/categorias também mudam fora do versionamento do
+    // catálogo; mantê-los sempre atualizados dá rótulo às pills de filtro.
+    await _syncReferences(manifest);
     final cached = await local.manifestVersion();
     if (!force && cached == manifest.version) return manifest;
 
@@ -103,6 +106,65 @@ class CatalogRepositoryImpl implements CatalogRepository {
     return manifest;
   }
 
+  /// Baixa os catálogos de referência e persiste os nomes das facetas.
+  ///
+  /// Nunca falha o sync: sem referências, as pills caem para os códigos crus.
+  Future<void> _syncReferences(CatalogManifest manifest) async {
+    const names = [
+      'countries.json.gz',
+      'languages.json.gz',
+      'categories.json.gz',
+    ];
+    // Se o manifest não trouxer alguma referência, mantém a anterior em vez de
+    // apagar os rótulos já carregados.
+    for (final name in names) {
+      if (manifest.checksums[name] == null) return;
+    }
+    final countries = <String, String>{};
+    final countryFlags = <String, String>{};
+    final languages = <String, String>{};
+    final categories = <String, String>{};
+    try {
+      for (final item in await remote.fetchReference(
+        'countries.json.gz',
+        manifest.checksums['countries.json.gz']!,
+      )) {
+        if (item is! Map) continue;
+        final code = item['code']?.toString();
+        if (code == null || code.isEmpty) continue;
+        countries[code] = item['name']?.toString() ?? code.toUpperCase();
+        final flag = item['flag']?.toString();
+        if (flag != null && flag.isNotEmpty) countryFlags[code] = flag;
+      }
+      for (final item in await remote.fetchReference(
+        'languages.json.gz',
+        manifest.checksums['languages.json.gz']!,
+      )) {
+        if (item is! Map) continue;
+        final code = item['code']?.toString();
+        if (code == null || code.isEmpty) continue;
+        languages[code] = item['name']?.toString() ?? code.toUpperCase();
+      }
+      for (final item in await remote.fetchReference(
+        'categories.json.gz',
+        manifest.checksums['categories.json.gz']!,
+      )) {
+        if (item is! Map) continue;
+        final id = item['id']?.toString();
+        if (id == null || id.isEmpty) continue;
+        categories[id] = item['name']?.toString() ?? id;
+      }
+    } catch (_) {
+      return;
+    }
+    await local.replaceReferences(
+      countries: countries,
+      countryFlags: countryFlags,
+      languages: languages,
+      categories: categories,
+    );
+  }
+
   @override
   Future<CatalogManifest?> cachedManifest() async {
     final version = await local.manifestVersion();
@@ -116,6 +178,9 @@ class CatalogRepositoryImpl implements CatalogRepository {
 
   @override
   Future<CatalogFacets> facets() => local.facets();
+
+  @override
+  Future<CatalogLabels> labels() => local.labels();
 
   @override
   Future<CatalogChannel?> channelById(String channelId) =>

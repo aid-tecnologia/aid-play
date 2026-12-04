@@ -100,6 +100,14 @@ class FakeCatalogRepository implements CatalogRepository {
   );
 
   @override
+  Future<CatalogLabels> labels() async => const CatalogLabels(
+    countries: {'br': 'Brazil', 'us': 'United States'},
+    countryFlags: {'br': '🇧🇷', 'us': '🇺🇸'},
+    languages: {'por': 'Portuguese', 'eng': 'English'},
+    categories: {'news': 'News', 'general': 'General'},
+  );
+
+  @override
   Future<CatalogChannel?> channelById(String channelId) async {
     for (final channel in _channels) {
       if (channel.id == channelId) {

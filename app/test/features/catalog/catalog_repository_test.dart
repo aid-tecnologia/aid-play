@@ -25,7 +25,12 @@ final _manifest = CatalogManifest(
       checksum: 'b',
     ),
   ],
-  checksums: const {'aliases.json.gz': 'c'},
+  checksums: const {
+    'aliases.json.gz': 'c',
+    'countries.json.gz': 'd',
+    'languages.json.gz': 'e',
+    'categories.json.gz': 'f',
+  },
 );
 
 final _channels = [
@@ -84,6 +89,21 @@ class FakeRemote implements CatalogRemoteSource {
   };
 
   @override
+  Future<List<dynamic>> fetchReference(String path, String checksum) async =>
+      switch (path) {
+        'countries.json.gz' => const [
+          {'code': 'br', 'name': 'Brazil', 'flag': '🇧🇷'},
+        ],
+        'languages.json.gz' => const [
+          {'code': 'por', 'name': 'Portuguese'},
+        ],
+        'categories.json.gz' => const [
+          {'id': 'news', 'name': 'News'},
+        ],
+        _ => const [],
+      };
+
+  @override
   Future<Map<String, String>> fetchInvalidStreams() async => const {};
 }
 
@@ -92,6 +112,10 @@ class FakeLocal implements CatalogLocalSource {
   List<CatalogStream> streams = [];
   Map<String, String> aliases = {};
   Map<String, String> streamHealth = {};
+  Map<String, String> countries = {};
+  Map<String, String> countryFlags = {};
+  Map<String, String> languages = {};
+  Map<String, String> categories = {};
   int healthUpdates = 0;
   String? version;
   DateTime? syncedAt;
@@ -143,6 +167,27 @@ class FakeLocal implements CatalogLocalSource {
     countries: {'br': 1},
     languages: {'por': 1},
     categories: {'news': 1},
+  );
+
+  @override
+  Future<void> replaceReferences({
+    required Map<String, String> countries,
+    required Map<String, String> countryFlags,
+    required Map<String, String> languages,
+    required Map<String, String> categories,
+  }) async {
+    this.countries = countries;
+    this.countryFlags = countryFlags;
+    this.languages = languages;
+    this.categories = categories;
+  }
+
+  @override
+  Future<CatalogLabels> labels() async => CatalogLabels(
+    countries: countries,
+    countryFlags: countryFlags,
+    languages: languages,
+    categories: categories,
   );
 
   @override
@@ -249,5 +294,22 @@ void main() {
     final page = await offline.query(const CatalogQuery());
     expect(page.items.single.name, 'Globo');
     expect(local.channels, isNotEmpty);
+  });
+
+  test('persiste os nomes das facetas a partir das referências', () async {
+    final repository = CatalogRepositoryImpl(
+      remote: FakeRemote(),
+      local: FakeLocal(),
+    );
+    await repository.sync();
+
+    final labels = await repository.labels();
+    expect(labels.countryName('br'), 'Brazil');
+    expect(labels.flag('br'), '🇧🇷');
+    expect(labels.languageName('por'), 'Portuguese');
+    expect(labels.categoryName('news'), 'News');
+    // Código sem nome conhecido cai para o próprio código em maiúsculas.
+    expect(labels.languageName('jpn'), 'JPN');
+    expect(labels.countryName('zz'), 'ZZ');
   });
 }

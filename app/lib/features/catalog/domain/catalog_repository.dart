@@ -11,6 +11,8 @@ abstract interface class CatalogRepository {
 
   Future<CatalogFacets> facets();
 
+  Future<CatalogLabels> labels();
+
   Future<CatalogChannel?> channelById(String channelId);
 
   Future<List<CatalogStream>> streamsFor(String channelId);

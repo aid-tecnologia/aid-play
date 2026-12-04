@@ -116,8 +116,10 @@ void main() {
     // Sem filtro: os dois canais do catálogo fake.
     expect(find.textContaining('2 canais encontrados'), findsOneWidget);
 
-    // Filtra por país dos EUA: só a CNN.
-    await tester.tap(find.widgetWithText(FilterChip, 'us').first);
+    // Filtra por país dos EUA: só a CNN (pill com nome legível).
+    await tester.tap(
+      find.widgetWithText(FilterChip, '🇺🇸 United States').first,
+    );
     await settle(tester);
     expect(find.textContaining('1 canais encontrados'), findsOneWidget);
 
@@ -135,6 +137,81 @@ void main() {
 
     // Só o prefixIcon do TextField; a AppBar não repete o ícone (ADR-011).
     expect(find.byIcon(Icons.search_rounded), findsOneWidget);
+  });
+
+  testWidgets('pills de filtro mostram nomes legíveis e todas as facetas', (
+    tester,
+  ) async {
+    // 6 valores em cada eixo: o 6º prova que não há mais corte em 5.
+    await pumpApp(
+      tester,
+      location: '/explore',
+      overrides: [
+        catalogFacetsProvider.overrideWith(
+          (ref) async => const CatalogFacets(
+            categories: {
+              'news': 6,
+              'sports': 5,
+              'movies': 4,
+              'music': 3,
+              'kids': 2,
+              'culture': 1,
+            },
+            countries: {'br': 6, 'us': 5, 'pt': 4, 'fr': 3, 'de': 2, 'it': 1},
+            languages: {
+              'por': 6,
+              'eng': 5,
+              'spa': 4,
+              'fra': 3,
+              'deu': 2,
+              'ita': 1,
+            },
+          ),
+        ),
+        catalogLabelsProvider.overrideWith(
+          (ref) async => const CatalogLabels(
+            categories: {
+              'news': 'News',
+              'sports': 'Sports',
+              'movies': 'Movies',
+              'music': 'Music',
+              'kids': 'Kids',
+              'culture': 'Culture',
+            },
+            countries: {
+              'br': 'Brazil',
+              'us': 'United States',
+              'pt': 'Portugal',
+              'fr': 'France',
+              'de': 'Germany',
+              'it': 'Italy',
+            },
+            countryFlags: {'br': '🇧🇷', 'us': '🇺🇸'},
+            languages: {
+              'por': 'Portuguese',
+              'eng': 'English',
+              'spa': 'Spanish',
+              'fra': 'French',
+              'deu': 'German',
+              'ita': 'Italian',
+            },
+          ),
+        ),
+      ],
+    );
+    await settle(tester);
+
+    // Último valor de categoria (antes cortado) já cabe na linha.
+    expect(find.widgetWithText(FilterChip, 'Culture'), findsOneWidget);
+
+    // País e idioma: arrasta cada linha até o 6º valor provar que o corte saiu.
+    await tester.drag(find.byType(ListView).at(1), const Offset(-500, 0));
+    await settle(tester);
+    expect(find.widgetWithText(FilterChip, '🇮🇹 Italy'), findsOneWidget);
+
+    await tester.drag(find.byType(ListView).at(2), const Offset(-500, 0));
+    await settle(tester);
+    expect(find.widgetWithText(FilterChip, 'Italian'), findsOneWidget);
   });
 
   testWidgets('detalhes do canal exibem as transmissões', (tester) async {
@@ -200,8 +277,8 @@ void main() {
     await pumpApp(tester, location: '/category/news');
     await settle(tester);
 
-    // Título/hero vêm do filtro da rota.
-    expect(find.text('news'), findsWidgets);
+    // Título/hero vêm do filtro da rota, já com nome legível.
+    expect(find.text('News'), findsWidgets);
     expect(find.text('CNN International'), findsWidgets);
 
     // A pill "Todos" limpa o filtro e recarrega a mesma lista.
