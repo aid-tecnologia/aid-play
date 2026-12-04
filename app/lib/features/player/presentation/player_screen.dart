@@ -243,11 +243,14 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
     if (streamsAsync case AsyncData(:final value)) {
       if (_streams.isEmpty && value.isNotEmpty) {
         _streams = value;
-        if (_started) {
-          WidgetsBinding.instance.addPostFrameCallback((_) {
-            if (mounted) unawaited(_prepare(0));
-          });
-        }
+      }
+      // Autoplay: a tela de canal inicia a reprodução ao abrir. Sem fonte o
+      // pôster permanece no estado "indisponível".
+      if (!_started && _streams.isNotEmpty) {
+        _started = true;
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) unawaited(_prepare(0));
+        });
       }
     }
 

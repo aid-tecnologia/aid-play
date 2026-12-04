@@ -142,7 +142,6 @@ void main() {
     await settle(tester);
 
     expect(find.text('Detalhes do canal'), findsOneWidget);
-    expect(find.text('Assistir ao vivo'), findsWidgets);
     await tester.scrollUntilVisible(
       find.textContaining('Globo HD').first,
       200,
@@ -228,8 +227,6 @@ void main() {
     await settle(tester);
 
     expect(find.text('Detalhes do canal'), findsOneWidget);
-    expect(find.text('Assistir ao vivo'), findsWidgets);
-    await startPlayback(tester);
     expect(find.text('Globo'), findsWidgets);
     expect(find.textContaining('Fonte 1'), findsWidgets);
     expect(find.byKey(const Key('fake-video-view')), findsOneWidget);
@@ -245,7 +242,6 @@ void main() {
       ],
     );
     await settle(tester);
-    await startPlayback(tester);
 
     await tester.tap(find.byIcon(Icons.pause_rounded).first);
     await tester.pump();
@@ -268,7 +264,6 @@ void main() {
       ],
     );
     await settle(tester);
-    await startPlayback(tester);
 
     expect(find.byIcon(Icons.pause_rounded), findsOneWidget);
     expect(find.byIcon(Icons.fullscreen_rounded), findsOneWidget);
@@ -292,7 +287,6 @@ void main() {
       ],
     );
     await settle(tester);
-    await startPlayback(tester);
 
     await tester.tap(find.byIcon(Icons.fullscreen_rounded));
     await settle(tester);
@@ -312,8 +306,7 @@ void main() {
         videoPlayerPortProvider('Globo.br').overrideWith((ref) => port),
       ],
     );
-    await tester.tap(find.byIcon(Icons.play_arrow_rounded).first);
-    await tester.pump();
+    // Autoplay dispara o erro da Fonte 1; o fallback vem em ~500 ms.
     await tester.pump(const Duration(milliseconds: 100));
 
     expect(find.text('Fonte indisponível'), findsOneWidget);
@@ -336,7 +329,6 @@ void main() {
       ],
     );
     await settle(tester);
-    await startPlayback(tester);
     final primeira = port.preparedUrls.first;
 
     await tester.ensureVisible(find.textContaining('Fonte 2').first);
@@ -432,7 +424,6 @@ void main() {
       ],
     );
     await settle(tester);
-    await startPlayback(tester);
 
     expect(testHistory.entries, isNotEmpty);
     expect(testHistory.entries.first.channelId, 'Globo.br');
