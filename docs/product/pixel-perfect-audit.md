@@ -158,6 +158,7 @@ Mudanças **deliberadas** fora dos protótipos — não são regressões de fide
 - **Categoria/País:** as pills refiltram a mesma lista, com opção "Todos"; o filtro da rota continua como ponto de partida (deep-link).
 - **Explorar:** "Todos" volta a limpar os filtros (bug de `copyWith` com nulos), a busca da AppBar fica só na Home e a lista carrega por rolagem infinita.
 - **Canal único:** `/channel/:id` passou a concentrar player (autoplay) + detalhes; `/player/:id` redireciona. O histórico é gravado ao abrir a tela (quando há fonte).
+- **Filtros completos e com nome:** as facetas deixam de ser cortadas em 5/6 itens e passam a exibir nomes ("English", "🇺🇸 United States", "General"), baixados dos catálogos de referência. A lista de categoria/país ganha as três linhas de filtro (incluindo idioma) do Explorar.
 
 As capturas e a média de diff dessas telas serão atualizadas na próxima rodada no aparelho.
 
