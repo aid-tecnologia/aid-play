@@ -19,6 +19,7 @@ class ChannelCard extends StatelessWidget {
     this.rating,
     this.isFavorite,
     this.onToggleFavorite,
+    this.media,
   });
 
   final CatalogChannel channel;
@@ -33,6 +34,10 @@ class ChannelCard extends StatelessWidget {
 
   /// Coração no canto inferior direito da capa, como no protótipo.
   final VoidCallback? onToggleFavorite;
+
+  /// Conteúdo da capa; quando nulo, mostra a logo do canal. O hero da Home
+  /// passa a prévia de vídeo por aqui (ADR-011).
+  final Widget? media;
 
   @override
   Widget build(BuildContext context) {
@@ -56,7 +61,7 @@ class ChannelCard extends StatelessWidget {
                 children: [
                   AspectRatio(
                     aspectRatio: 16 / 9,
-                    child: _Cover(logo: channel.logo),
+                    child: media ?? ChannelCover(logo: channel.logo),
                   ),
                   // Scrim superior: garante legibilidade do badge.
                   Positioned.fill(
@@ -196,8 +201,10 @@ class _FavoriteButton extends StatelessWidget {
   }
 }
 
-class _Cover extends StatelessWidget {
-  const _Cover({required this.logo});
+/// Capa 16:9 com a logo do canal (usada pelo [ChannelCard] quando não há
+/// prévia de vídeo).
+class ChannelCover extends StatelessWidget {
+  const ChannelCover({super.key, required this.logo});
 
   final String logo;
 

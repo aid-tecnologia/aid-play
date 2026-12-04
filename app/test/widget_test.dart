@@ -80,6 +80,23 @@ void main() {
     expect(find.text('Globo'), findsWidgets);
   });
 
+  testWidgets('hero da home reproduz a prévia do destaque', (tester) async {
+    final port = FakeVideoPlayerPort();
+    await pumpApp(
+      tester,
+      location: '/',
+      heroPreview: true,
+      overrides: [
+        videoPlayerPortProvider('Globo.br').overrideWith((ref) => port),
+      ],
+    );
+    await settle(tester);
+
+    expect(port.preparedUrls, isNotEmpty);
+    expect(port.volume, 0, reason: 'prévia é muda');
+    expect(find.byKey(const Key('fake-video-view')), findsOneWidget);
+  });
+
   testWidgets('explore filtra resultados pela busca', (tester) async {
     await pumpApp(tester, location: '/explore');
     await settle(tester);

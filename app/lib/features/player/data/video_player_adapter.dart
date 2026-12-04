@@ -105,6 +105,11 @@ class VideoPlayerAdapter implements VideoPlayerPort {
   }
 
   @override
+  Future<void> setVolume(double volume) async {
+    await _controller?.setVolume(volume);
+  }
+
+  @override
   Widget buildView() {
     final controller = _controller;
     if (controller == null || !controller.value.isInitialized) {

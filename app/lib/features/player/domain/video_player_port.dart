@@ -29,6 +29,9 @@ abstract interface class VideoPlayerPort {
 
   Future<void> seekTo(Duration position);
 
+  /// Volume de 0 (mudo) a 1. Usado pela prévia do hero, que roda sem áudio.
+  Future<void> setVolume(double volume);
+
   /// Superfície de vídeo concreta (VideoPlayer no adapter real).
   Widget buildView();
 

@@ -5,6 +5,7 @@ import 'package:aid_play/features/favorites/data/favorites_providers.dart';
 import 'package:aid_play/features/favorites/domain/favorite_channel.dart';
 import 'package:aid_play/features/history/data/history_providers.dart';
 import 'package:aid_play/features/history/domain/history_entry.dart';
+import 'package:aid_play/features/player/application/player_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -21,6 +22,7 @@ Future<void> pumpApp(
   WidgetTester tester, {
   String location = '/',
   bool withCatalog = true,
+  bool heroPreview = false,
   List<dynamic> overrides = const [],
   List<FavoriteChannel> favorites = const [],
   List<HistoryEntry> history = const [],
@@ -44,6 +46,9 @@ Future<void> pumpApp(
           ),
         favoritesLocalSourceProvider.overrideWith((ref) async => testFavorites),
         historyLocalSourceProvider.overrideWith((ref) async => testHistory),
+        // Sem prévia de vídeo nos testes por padrão: evita abrir um controller
+        // real (goldens determinísticos). Ver ADR-011.
+        heroPreviewEnabledProvider.overrideWithValue(heroPreview),
         ...overrides,
       ],
       child: const AidPlayApp(),

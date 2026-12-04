@@ -53,6 +53,11 @@ class FakeVideoPlayerPort implements VideoPlayerPort {
   Future<void> seekTo(Duration position) async {}
 
   @override
+  Future<void> setVolume(double volume) async => this.volume = volume;
+
+  double volume = 1;
+
+  @override
   Widget buildView() =>
       const KeyedSubtree(key: Key('fake-video-view'), child: SizedBox.expand());
 

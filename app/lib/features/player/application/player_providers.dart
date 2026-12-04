@@ -12,3 +12,7 @@ final videoPlayerPortProvider = Provider.family<VideoPlayerPort, String>((
   ref.onDispose(port.dispose);
   return port;
 });
+
+/// Liga/desliga a prévia de vídeo do hero da Home (ADR-011). Desligada nos
+/// testes e em builds sem suporte, para não abrir um controller real.
+final heroPreviewEnabledProvider = Provider<bool>((ref) => true);
