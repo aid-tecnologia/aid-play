@@ -150,6 +150,17 @@ Legenda: **P** = parcial (seções/elementos faltando) · **E** = estruturalment
 
 **Veredito:** nenhum veredito muda — **0 PF · 13 E · 3 P · 2 ✅/⚠️**. A rodada fechou as divergências de CTA, segmentos, inputs, versão, header e `SectionHeader`; o que resta é estrutural (cards/seções) e depende de dados do catálogo.
 
+## Rodada de ajustes de UX (ADR-011, 04/12/2026)
+
+Mudanças **deliberadas** fora dos protótipos — não são regressões de fidelidade:
+
+- **Home:** o hero "No ar agora" reproduz a prévia **muda** do card centralizado (um stream por vez, liberado ao rolar ou sair da Home; falha cai para a logo).
+- **Categoria/País:** as pills refiltram a mesma lista, com opção "Todos"; o filtro da rota continua como ponto de partida (deep-link).
+- **Explorar:** "Todos" volta a limpar os filtros (bug de `copyWith` com nulos), a busca da AppBar fica só na Home e a lista carrega por rolagem infinita.
+- **Canal único:** `/channel/:id` passou a concentrar player (play por toque) + detalhes; `/player/:id` redireciona. O histórico só é gravado quando o usuário dá play.
+
+As capturas e a média de diff dessas telas serão atualizadas na próxima rodada no aparelho.
+
 ## Auditoria de 03/12/2026 — player ao vivo em dispositivo real
 
 **Escopo:** `aid_play_live_player` (`PlayerScreen`) versus `specs/aid_play_live_player/{code.html,screen.png}`.
