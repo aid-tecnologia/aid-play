@@ -383,6 +383,8 @@ class _HeroVideoState extends ConsumerState<_HeroVideo> {
     );
     if (!mounted || streams.isEmpty) return;
     await port.prepare(streams.first.url);
+    // O controller só existe após `prepare`; reforça o mudo da prévia.
+    await port.setVolume(0);
     if (!mounted || !widget.enabled) return;
     await port.play();
   }

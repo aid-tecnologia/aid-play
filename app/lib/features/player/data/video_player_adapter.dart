@@ -16,6 +16,10 @@ class VideoPlayerAdapter implements VideoPlayerPort {
   VideoPlayerController? _controller;
   PlayerState _last = const PlayerState(PlaybackStatus.initial);
 
+  /// Volume desejado; aplicado ao controller assim que ele é criado, já que
+  /// `setVolume` antes de `prepare` encontraria o controller nulo.
+  double _volume = 1;
+
   @override
   Stream<PlayerState> get state => _state.stream;
 
@@ -37,6 +41,7 @@ class VideoPlayerAdapter implements VideoPlayerPort {
     controller.addListener(_onControllerChanged);
     try {
       await controller.initialize();
+      await controller.setVolume(_volume);
       _emit(
         PlayerState(
           controller.value.isPlaying
@@ -106,6 +111,7 @@ class VideoPlayerAdapter implements VideoPlayerPort {
 
   @override
   Future<void> setVolume(double volume) async {
+    _volume = volume;
     await _controller?.setVolume(volume);
   }
 
