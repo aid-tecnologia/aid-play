@@ -12,7 +12,7 @@ Gerado por `scripts/diff_screens.py` (tolerância ≤ 24/255).
 | `aid_play_forgot_password` | 92.1% | 86.5% | 🟢 |
 | `aid_play_history` | 89.3% | 79.8% | 🟢 |
 | `aid_play_home` | 89.2% | 76.6% | 🟢 |
-| `aid_play_live_player` | 86.7% | 70.8% | 🟢 |
+| `aid_play_live_player` | 87.3% | 70.9% | 🟢 |
 | `aid_play_onboarding` | 90.0% | 78.5% | 🟢 |
 | `aid_play_profile` | 90.8% | 83.8% | 🟢 |
 | `aid_play_rate_review_modal` | 90.0% | 81.8% | 🟢 |

@@ -98,6 +98,26 @@ Legenda: **P** = parcial (seções/elementos faltando) · **E** = estruturalment
 
 **Contagem final (18 entradas):** **0 pixel-perfect · 13 estruturalmente fiéis · 3 parciais · 2 fiéis com ressalvas.**
 
+## Auditoria de 03/12/2026 — player ao vivo em dispositivo real
+
+**Escopo:** `aid_play_live_player` (`PlayerScreen`) versus `specs/aid_play_live_player/{code.html,screen.png}`.
+**Método:** captura no dispositivo real (Xiaomi 2303ERA42L, 1080×2400, APK release `1.0.1-dev` do flavor `dev`, canal Telecine Premium reproduzindo), comparação visual seção a seção e leitura do código em `app/lib/features/player/presentation/player_screen.dart`. `scripts/diff_screens.py`: **87,3% de similaridade / 70,9% dos pixels na tolerância (🟢)** — +0,6 p.p. em relação à captura anterior do emulador (86,7%/70,8%). A captura versionada em `docs/product/screenshots/aid_play_live_player.png` foi atualizada com a evidência do aparelho.
+
+**O que confere com a spec:** card de vídeo com margem e raio 12 (`player_screen.dart:360-364`); pílula LIVE do vídeo em `error/90` com ponto pulsante (`:437-457`); quality pill `HD 1080p • Fonte N` (`:458-482`); play/pause central e fullscreen (`:419-432`, `:515-534`); card de canal com `surfaceContainer` raio 16; bloco de nota com estrela `tertiary` e estrelas inline da média (`:650-688`); "Baixa latência" com ponto `secondary` (`:700-715`); gradiente/scrims de legibilidade; tipografia Inter e fundo `#111318` canônicos.
+
+**Divergências residuais (por seção):**
+
+| Seção | Spec | App | Causa |
+|---|---|---|---|
+| Header | voltar + logo h-8 + "Live Player" + foto | logo + título + avatar de ícone, sem voltar | `AppBar` padrão com `leading: AppBarLogo` (`:263-274`); foto de perfil depende de dado do usuário |
+| Vídeo (estado) | controles sempre visíveis | controles auto-ocultam após 4 s reproduzindo (`:110-118`) | decisão de player de TV — a captura pega o vídeo em reprodução; tocar revela pílulas/play/fullscreen |
+| Card do canal | logo 48 rounded-xl; favorito circular `w-10`; bloco de nota em `surface-container-low`; bandeira 🇬🇧 | logo círculo 40; `IconButton` sem fundo; bloco em `surface-container-high` (`:653`); sem bandeira | widgets/dimensões M3; bandeira não faz parte do modelo exibido |
+| Selo LIVE no card | não existe (só no vídeo, em `error`) | `LiveBadge` verde (`secondary`) ao lado do nome (`:636`) | design system compartilhado de listas (`live_badge.dart`), não o token `error` do vídeo |
+| Stream Sources | título `title-md` 16; chips `rounded-xl` com ícone e nomenclatura "Source N - Primary/Backup HD/SD" | título `titleLarge` 18 (`:704`); `ChoiceChip` pill "Fonte N • HLS" (`:724-736`) | chip global pill (`a26945f`); catálogo não expõe qualidade por fonte, só o formato |
+| Up Next | "Quick Switch"; thumb 80×48 com badge LIVE sobreposto; pill de nota (★ 4.7) à direita | sem "Quick Switch"; logo 56×40; `Card`+`ListTile`; badge ao lado do nome; play como ação; nota no subtítulo quando existe | sem thumbnails (limitação aceita); componentes M3 |
+
+**Veredito:** o player mantém **E — estruturalmente fiel** (`pixel-perfect-audit.md`), sem regressões nesta rodada. O caminho para PF continua o mesmo: componentes base da spec (header com blur, chips rounded-xl, pill de nota nos cards) e dados que o catálogo não tem (EPG/qualidade/foto).
+
 ## Atualização de 30/11/2026 — logo do projeto
 
 O usuário forneceu `specs/logo.jpeg` (1024×1024, marca "aid" em quatro quadrantes). A partir dele foram gerados:
